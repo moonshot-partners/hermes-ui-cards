@@ -2036,6 +2036,157 @@ function CodeBlock({ code, lang, prompt }) {
   })
 }
 
+// ── 51-apple-style.js ──
+// The opt-in Desktop card theme. Keep these styles together so the upstream card styles
+// and layout can stay in place while each card is adopted.
+const APPLE_CARD_CSS = `
+.huic.huic-apple[data-card-type] {
+  --huic-apple-surface: var(--ui-bg-editor, var(--ui-bg-chrome, var(--ui-chat-surface-background)));
+  --huic-apple-hairline: var(--ui-stroke-tertiary);
+  --huic-apple-control: color-mix(in srgb, var(--ui-bg-quaternary), var(--huic-apple-surface));
+  --huic-apple-focus: color-mix(in srgb, var(--huic-accent) 28%, var(--ui-text-primary));
+  --huic-apple-r: 14px;
+  --huic-apple-r-control: 8px;
+  --huic-apple-pad: 16px;
+  background: var(--huic-apple-surface);
+  border-color: var(--huic-apple-hairline);
+  border-radius: var(--huic-apple-r);
+  font-family: -apple-system, BlinkMacSystemFont, var(--dt-font-sans, system-ui);
+  line-height: 1.4;
+}
+
+.huic.huic-apple.huic-compact { --huic-apple-pad: 12px; }
+.huic.huic-apple .huic-title {
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+.huic.huic-apple :is(.huic-sub,.huic-hint) { color: var(--ui-text-secondary); }
+.huic.huic-apple .huic-btn { border-radius: var(--huic-apple-r-control); }
+.huic.huic-apple[data-card-type] :is(button,input,textarea,select,a):focus-visible,
+.huic.huic-apple[data-card-type="review"] .huic-rev-seg button:focus-visible {
+  outline: 2px solid var(--huic-apple-focus);
+  outline-offset: 2px;
+}
+
+.huic.huic-apple[data-card-type="review"] {
+  --huic-pad: var(--huic-apple-pad);
+  --huic-review-gutter: 14px;
+  --huic-review-quote-inset: 10px;
+  --huic-review-keep: var(--ui-green, var(--huic-accent));
+  --huic-review-drop: var(--ui-red, var(--ui-text-secondary));
+}
+
+.huic.huic-apple[data-card-type="review"] > :is(.huic-pin-head,.huic-foot) {
+  background: var(--huic-apple-surface);
+  border-color: var(--huic-apple-hairline);
+  padding-inline: var(--huic-pad);
+}
+.huic.huic-apple[data-card-type="review"] > .huic-pin-head {
+  border-radius: calc(var(--huic-apple-r) - 1px) calc(var(--huic-apple-r) - 1px) 0 0;
+  padding-block: 12px 8px;
+}
+.huic.huic-apple[data-card-type="review"] > .huic-foot {
+  border-radius: 0 0 calc(var(--huic-apple-r) - 1px) calc(var(--huic-apple-r) - 1px);
+  padding-block: 8px;
+}
+.huic.huic-apple[data-card-type="review"].huic-pinned > :is(.huic-pin-head,.huic-foot) {
+  box-shadow: none;
+}
+@supports (backdrop-filter: blur(4px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .huic.huic-apple[data-card-type="review"].huic-pinned > :is(.huic-pin-head,.huic-foot) {
+      background: color-mix(in srgb, var(--huic-apple-surface) 94%, transparent);
+      backdrop-filter: blur(4px);
+    }
+  }
+}
+
+.huic.huic-apple[data-card-type="review"] .huic-rev-counts {
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-counts b {
+  font-weight: 500;
+  color: var(--ui-text-secondary);
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-counts i { margin: 0; }
+
+.huic.huic-apple[data-card-type="review"] > .huic-body { padding-block: 0; }
+.huic.huic-apple[data-card-type="review"] .huic-rev-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-item {
+  grid-template-columns: minmax(0, 1fr) fit-content(48%);
+  margin: 0;
+  padding-block: 7px;
+  padding-inline: var(--huic-review-gutter) 0;
+  border-color: var(--huic-apple-hairline);
+}
+.huic.huic-apple.huic-compact[data-card-type="review"] .huic-rev-item { padding-block: 6px; }
+@container (max-width: 440px) {
+  .huic.huic-apple[data-card-type="review"] .huic-rev-item { grid-template-columns: minmax(0, 1fr); }
+}
+/* Inset native focus scrolling past the pinned regions. */
+.huic.huic-apple[data-card-type="review"].huic-pinned .huic-body :is(button,input) {
+  scroll-margin-block: 11rem 5rem;
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-item::before {
+  inset: auto;
+  inset-block: 7px;
+  inset-inline-start: 2px;
+  width: 3px;
+  border-radius: 999px;
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-main { gap: 2px; }
+.huic.huic-apple[data-card-type="review"] :is(.huic-rev-preview.is-prose,.huic-rev-note-text) {
+  margin: 2px 0 0;
+  border: 0;
+  border-inline-start: 2px solid var(--huic-apple-hairline);
+  padding: 0;
+  padding-inline-start: var(--huic-review-quote-inset);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-note-text { border-color: var(--huic-apple-focus); }
+.huic.huic-apple[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-preview { opacity: 1; }
+
+.huic.huic-apple[data-card-type="review"] .huic-rev-seg {
+  min-width: 0;
+  background: var(--huic-apple-control);
+  border: 1px solid var(--huic-apple-hairline);
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-seg button {
+  min-width: 0;
+  white-space: normal;
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-icon {
+  flex: none;
+  color: var(--ui-text-secondary);
+}
+.huic.huic-apple[data-card-type="review"] :is(.huic-rev-link,.huic-rev-icon.has-note,.huic-rev-icon[aria-expanded="true"]) {
+  color: var(--huic-apple-focus);
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-seg .is-keep[aria-checked="true"] {
+  background: color-mix(in srgb, var(--huic-review-keep) 22%, var(--huic-apple-surface));
+  box-shadow: inset 0 0 0 1px var(--huic-review-keep);
+  color: var(--ui-text-primary);
+}
+.huic.huic-apple[data-card-type="review"] .huic-rev-seg .is-drop[aria-checked="true"] {
+  background: color-mix(in srgb, var(--huic-review-drop) 22%, var(--huic-apple-surface));
+  box-shadow: inset 0 0 0 1px var(--huic-review-drop);
+  color: var(--ui-text-primary);
+}
+.huic.huic-apple[data-card-type="review"] :is(.huic-rev-stamp.is-keep,.huic-rev-stamp.is-drop,.huic-btn-danger-outline) {
+  color: var(--ui-text-primary);
+}
+.huic.huic-apple[data-card-type="review"] .huic-btn-danger-outline {
+  box-shadow: inset 0 0 0 1px var(--ui-orange, var(--ui-yellow, var(--huic-apple-focus)));
+}
+`
+
 // ── 55-answer.js ──
 // One answer per card: send it into the card's own chat, remember it, never send twice.
 
@@ -2061,7 +2212,7 @@ function undoDelayMs(display) {
   return (pick ? pick.undo : 4) * 1000
 }
 
-function useCardAnswer(card, sessionId, lang) {
+function useCardAnswer(card, sessionId, lang, uiLang = lang) {
   const owner = ownerScope()
   const key = sessionId ? cardKey(sessionId, card.cardId, owner) : null
   // A new chat's card stays mounted while the chat's runtime id becomes its stored id (CardView
@@ -2121,20 +2272,20 @@ function useCardAnswer(card, sessionId, lang) {
 
   const locked = answered
   const status = answered
-    ? jsx(AnsweredBar, { lang, record: record.answer, focus: focusAnswer })
+    ? jsx(AnsweredBar, { lang: uiLang, record: record.answer, focus: focusAnswer })
     : !sessionId || problem === 'failed'
       ? jsx(NoticeBar, {
-          text: t(lang, sessionId ? 'sendFailed' : 'inactive'),
-          action: jsx(Btn, { variant: 'ghost', onClick: () => setProblem(null), children: t(lang, 'retry') })
+          text: t(uiLang, sessionId ? 'sendFailed' : 'inactive'),
+          action: jsx(Btn, { variant: 'ghost', onClick: () => setProblem(null), children: t(uiLang, 'retry') })
         })
       : problem === 'oversize'
-        ? jsx(NoticeBar, { text: t(lang, 'oversize') })
+        ? jsx(NoticeBar, { text: t(uiLang, 'oversize') })
       : syncing && slowCheck
-        ? jsx(NoticeBar, { text: t(lang, 'checkingAnswer') })
+        ? jsx(NoticeBar, { text: t(uiLang, 'checkingAnswer') })
       : server.failed && !syncing
         ? jsx(NoticeBar, {
-            text: t(lang, 'checkFailed'),
-            action: jsx(Btn, { variant: 'ghost', onClick: server.recheck, children: t(lang, 'checkAgain') })
+            text: t(uiLang, 'checkFailed'),
+            action: jsx(Btn, { variant: 'ghost', onClick: server.recheck, children: t(uiLang, 'checkAgain') })
           })
       : null
 
@@ -5015,13 +5166,16 @@ REPLY_BUILDERS.plan = (card, answer, lang, data) => {
 Object.assign(STRINGS.en, {
   reviewKeep: 'Keep',
   reviewDrop: 'Drop',
+  reviewApprove: 'Approve',
+  reviewReject: 'Reject',
   reviewApply: 'Apply', reviewPending: 'Applying in {s} s',
-  reviewOpen: 'Open',
-  reviewKeepAll: 'Keep all',
-  reviewDropAll: 'Drop all',
-  reviewKeepRest: 'Keep the other {n}',
-  reviewAllAs: '{x} all',
-  reviewRestAs: '{x} the other {n}',
+  reviewApproved: '{n} approved',
+  reviewRejected: '{n} rejected',
+  reviewOpen: '{n} open',
+  reviewKeepAll: 'Approve all',
+  reviewDropAll: 'Reject all',
+  reviewKeepLast: 'Approve the other item',
+  reviewKeepRest: 'Approve the other {n}',
   reviewReset: 'Reset',
   reviewDecision: 'Decision for {x}',
   reviewComment: 'Comment',
@@ -5030,15 +5184,18 @@ Object.assign(STRINGS.en, {
   reviewMore: 'Show all',
   reviewLess: 'Show less',
   reviewStillOpen: '{n} still open',
+  reviewAskOne: '1 still open — send anyway? It goes to Hermes as undecided.',
   reviewAskOpen: '{n} still open — send anyway? They go to Hermes as undecided.',
   reviewSendAnyway: 'Send anyway',
   reviewBack: 'Back',
   reviewAllDecided: 'All {n} decided',
-  reviewBulkDone: 'All {n} set to {x}.',
-  reviewRestDone: '{n} more set to {x}.',
+  reviewBulkKeepDone: 'All {n} items approved.',
+  reviewBulkDropDone: 'All {n} items rejected.',
+  reviewLastDone: 'The remaining item was approved.',
+  reviewRestDone: '{n} more items approved.',
   reviewResetDone: 'Decisions reset.',
   reviewItemsLabel: 'Items to review',
-  reviewKept: 'Kept', reviewDropped: 'Dropped', reviewUndecided: 'Undecided',
+  reviewKept: 'Approved', reviewDropped: 'Rejected', reviewUndecided: 'Undecided',
   rReview: 'Review done: keep {keep}, drop {drop}',
   rReviewAs: 'Review done: {keepLabel} {keep}, {dropLabel} {drop}',
   rReviewOpen: ', {n} undecided'
@@ -5046,30 +5203,6 @@ Object.assign(STRINGS.en, {
 Object.assign(STRINGS.de, {
   reviewKeep: 'Behalten',
   reviewDrop: 'Verwerfen',
-  reviewApply: 'Übernehmen', reviewPending: 'Wird in {s} s übernommen',
-  reviewOpen: 'Offen',
-  reviewKeepAll: 'Alle behalten',
-  reviewDropAll: 'Alle verwerfen',
-  reviewKeepRest: 'Restliche {n} behalten',
-  reviewAllAs: 'Alle: {x}',
-  reviewRestAs: 'Restliche {n}: {x}',
-  reviewReset: 'Zurücksetzen',
-  reviewDecision: 'Entscheidung für {x}',
-  reviewComment: 'Kommentar',
-  reviewCommentFor: 'Kommentar zu {x}',
-  reviewCommentPlaceholder: 'Warum? (optional, für Hermes)',
-  reviewMore: 'Alles zeigen',
-  reviewLess: 'Weniger zeigen',
-  reviewStillOpen: '{n} noch offen',
-  reviewAskOpen: '{n} noch offen – trotzdem senden? Sie gehen als offen an Hermes.',
-  reviewSendAnyway: 'Trotzdem senden',
-  reviewBack: 'Zurück',
-  reviewAllDecided: 'Alle {n} entschieden',
-  reviewBulkDone: 'Alle {n} auf {x} gesetzt.',
-  reviewRestDone: 'Weitere {n} auf {x} gesetzt.',
-  reviewResetDone: 'Entscheidungen zurückgesetzt.',
-  reviewItemsLabel: 'Einträge zum Durchsehen',
-  reviewKept: 'Behalten', reviewDropped: 'Verworfen', reviewUndecided: 'Offen',
   rReview: 'Durchgesehen: {keep} behalten, {drop} verwerfen',
   rReviewAs: 'Durchgesehen: {keepLabel} {keep}, {dropLabel} {drop}',
   rReviewOpen: ', {n} offen'
@@ -5195,10 +5328,11 @@ function reviewIsCode(text) {
 }
 
 function ReviewCard({ card, sessionId, display, lang }) {
+  const uiLang = 'en'
   const labelId = useId()
   const frameRef = useRef(null)
   const pinned = planUsePinned(frameRef)
-  const ans = useCardAnswer(card, sessionId, lang)
+  const ans = useCardAnswer(card, sessionId, lang, uiLang)
   const [state, setState] = useState(() => reviewState(card, ans.draft))
   const view = (ans.answer && reviewFromAnswer(card, ans.answer)) || state
   const [openNotes, setOpenNotes] = useState(() => planDict())
@@ -5213,10 +5347,10 @@ function ReviewCard({ card, sessionId, display, lang }) {
   const backFocus = useRef(false)
   const editable = ans.showActions && !undo.pending
   const destructive = card.items.some(i => /delete|löschen/i.test(i.tag || '')) || [card.keepLabel, card.dropLabel, card.applyLabel].some(label => /^\s*(delete|remove|drop|löschen|entfernen)\b/i.test(label || ''))
-  // Custom labels are used everywhere: buttons, bulk actions, tally, announcements, stamps.
+  // Custom decision labels are shown verbatim on individual controls and stamps.
   const custom = Boolean(card.keepLabel || card.dropLabel)
-  const keepLabel = card.keepLabel || t(lang, 'reviewKeep')
-  const dropLabel = card.dropLabel || t(lang, 'reviewDrop')
+  const keepLabel = card.keepLabel || t(uiLang, 'reviewApprove')
+  const dropLabel = card.dropLabel || t(uiLang, 'reviewReject')
   const decisionLabel = d => (d === 'keep' ? keepLabel : dropLabel)
 
   useEffect(() => {
@@ -5245,18 +5379,18 @@ function ReviewCard({ card, sessionId, display, lang }) {
   const decide = (id, decision) => update({ ...state, decisions: planWith(state.decisions, id, decision) })
   const bulk = decision => {
     update({ ...state, decisions: planDict(card.items.map(i => [i.id, decision])) })
-    setAnnounce(t(lang, 'reviewBulkDone', { n: card.items.length, x: decisionLabel(decision) }))
+    setAnnounce(t(uiLang, decision === 'keep' ? 'reviewBulkKeepDone' : 'reviewBulkDropDone', { n: total }))
   }
   const keepRest = () => {
     const rest = card.items.filter(i => !state.decisions[i.id])
     const decisions = planDict(Object.entries(state.decisions))
     for (const i of rest) decisions[i.id] = 'keep'
     update({ ...state, decisions })
-    setAnnounce(t(lang, 'reviewRestDone', { n: rest.length, x: keepLabel }))
+    setAnnounce(t(uiLang, rest.length === 1 ? 'reviewLastDone' : 'reviewRestDone', { n: rest.length }))
   }
   const reset = () => {
     update({ ...state, decisions: reviewDefaults(card) })
-    setAnnounce(t(lang, 'reviewResetDone'))
+    setAnnounce(t(uiLang, 'reviewResetDone'))
   }
   const setNote = (id, text) => update({ ...state, notes: planWith(state.notes, id, limitText(text, REVIEW_NOTE_MAX) || undefined) })
   const noteButton = (id, isOpen) => {
@@ -5286,7 +5420,7 @@ function ReviewCard({ card, sessionId, display, lang }) {
     }, value)
     return jsxs('div', {
       className: 'huic-rev-seg', role: 'radiogroup',
-      'aria-label': t(lang, 'reviewDecision', { x: item.title }),
+      'aria-label': t(uiLang, 'reviewDecision', { x: item.title }),
       'aria-describedby': titleId,
       children: [radio('keep', keepLabel, 'check'), radio('drop', dropLabel, 'cross')]
     })
@@ -5316,19 +5450,19 @@ function ReviewCard({ card, sessionId, display, lang }) {
           long ? jsx('button', {
             type: 'button', className: 'huic-rev-link', 'aria-expanded': isOpen, 'aria-controls': previewId,
             onClick: () => setExpanded(prev => planWith(prev, item.id, isOpen ? undefined : true)),
-            children: t(lang, isOpen ? 'reviewLess' : 'reviewMore')
+            children: t(uiLang, isOpen ? 'reviewLess' : 'reviewMore')
           }) : null,
           noteOpen
             ? jsx('input', {
                 id: noteId, className: 'huic-input huic-rev-note', type: 'text', value: note, maxLength: REVIEW_NOTE_MAX * 2,
-                placeholder: t(lang, 'reviewCommentPlaceholder'), 'aria-label': t(lang, 'reviewCommentFor', { x: item.title }),
+                placeholder: t(uiLang, 'reviewCommentPlaceholder'), 'aria-label': t(uiLang, 'reviewCommentFor', { x: item.title }),
                 onChange: e => setNote(item.id, e.target.value),
                 onKeyDown: e => {
                   if (e.key === 'Escape' && !note) { e.preventDefault(); setOpenNotes(prev => planWith(prev, item.id, undefined)); rowRefs.current.get(item.id)?.querySelector('.huic-rev-icon')?.focus() }
                 }
               })
             : !editable && note
-              ? jsxs('p', { className: 'huic-rev-note-text', children: [jsx('span', { className: 'huic-sr', children: t(lang, 'reviewComment') + ': ' }), note] })
+              ? jsxs('p', { className: 'huic-rev-note-text', children: [jsx('span', { className: 'huic-sr', children: t(uiLang, 'reviewComment') + ': ' }), note] })
               : null
         ] }),
         editable
@@ -5336,7 +5470,7 @@ function ReviewCard({ card, sessionId, display, lang }) {
               segment(item, decision),
               jsx('button', {
                 type: 'button', className: cx('huic-rev-icon', note && 'has-note'),
-                'aria-label': t(lang, 'reviewCommentFor', { x: item.title }), title: t(lang, 'reviewComment'),
+                'aria-label': t(uiLang, 'reviewCommentFor', { x: item.title }), title: t(uiLang, 'reviewComment'),
                 'aria-expanded': noteOpen, 'aria-controls': noteOpen ? noteId : undefined,
                 onClick: () => noteButton(item.id, noteOpen),
                 children: planIcon('note')
@@ -5345,8 +5479,8 @@ function ReviewCard({ card, sessionId, display, lang }) {
           : jsx('div', { className: 'huic-rev-side', children: jsxs('span', {
               className: cx('huic-rev-stamp', decision && `is-${decision}`),
               children: decision
-                ? [planIcon(decision === 'keep' ? 'check' : 'cross'), custom ? decisionLabel(decision) : t(lang, decision === 'keep' ? 'reviewKept' : 'reviewDropped')]
-                : [t(lang, 'reviewUndecided')]
+                ? [planIcon(decision === 'keep' ? 'check' : 'cross'), custom ? decisionLabel(decision) : t(uiLang, decision === 'keep' ? 'reviewKept' : 'reviewDropped')]
+                : [t(uiLang, 'reviewUndecided')]
             }) })
       ]
     }, item.id)
@@ -5382,38 +5516,38 @@ function ReviewCard({ card, sessionId, display, lang }) {
         jsx('span', { className: 'is-drop', style: { width: pct(drop.length) } })
       ] }),
       jsxs('div', { className: 'huic-rev-counts', children: [
-        jsxs('span', { className: 'is-keep', children: [jsx('i', {}), keepLabel, ' ', jsx('b', { children: keep.length })] }),
-        jsxs('span', { className: 'is-drop', children: [jsx('i', {}), dropLabel, ' ', jsx('b', { children: drop.length })] }),
-        jsxs('span', { className: 'is-open', children: [jsx('i', {}), t(lang, 'reviewOpen'), ' ', jsx('b', { children: open })] })
+        jsxs('span', { className: 'is-keep', children: [jsx('i', {}), jsx('b', { children: t(uiLang, 'reviewApproved', { n: keep.length }) })] }),
+        jsxs('span', { className: 'is-drop', children: [jsx('i', {}), jsx('b', { children: t(uiLang, 'reviewRejected', { n: drop.length }) })] }),
+        jsxs('span', { className: 'is-open', children: [jsx('i', {}), jsx('b', { children: t(uiLang, 'reviewOpen', { n: open }) })] })
       ] })
     ] }),
     editable && total > 1 ? jsxs('div', { className: 'huic-rev-bulk', children: [
-      jsx(Btn, { onClick: () => bulk('keep'), children: card.keepLabel ? t(lang, 'reviewAllAs', { x: keepLabel }) : t(lang, 'reviewKeepAll') }),
-      jsx(Btn, { onClick: () => bulk('drop'), children: card.dropLabel ? t(lang, 'reviewAllAs', { x: dropLabel }) : t(lang, 'reviewDropAll') }),
-      open && open < total ? jsx(Btn, { variant: 'ghost', onClick: keepRest, children: card.keepLabel ? t(lang, 'reviewRestAs', { x: keepLabel, n: open }) : t(lang, 'reviewKeepRest', { n: open }) }) : null,
-      changed ? jsx('span', { className: 'huic-rev-reset', children: jsx(Btn, { variant: 'ghost', onClick: reset, children: t(lang, 'reviewReset') }) }) : null
+      jsx(Btn, { onClick: () => bulk('keep'), children: t(uiLang, 'reviewKeepAll') }),
+      jsx(Btn, { onClick: () => bulk('drop'), children: t(uiLang, 'reviewDropAll') }),
+      open && open < total ? jsx(Btn, { variant: 'ghost', onClick: keepRest, children: t(uiLang, open === 1 ? 'reviewKeepLast' : 'reviewKeepRest', { n: open }) }) : null,
+      changed ? jsx('span', { className: 'huic-rev-reset', children: jsx(Btn, { variant: 'ghost', onClick: reset, children: t(uiLang, 'reviewReset') }) }) : null
     ] }) : null
   ] })
 
   const askId = `${labelId}-ask`
   const footer = !ans.showActions ? null
-    : undo.pending ? jsx(Footer, { children: jsxs('div', { className: 'huic-rev-pending', role: 'status', 'aria-live': 'polite', children: [jsx('span', { children: jsx(Countdown, { ms: undo.pending.ms, say: s => t(lang, 'reviewPending', { s }) }) }), jsx(Btn, { ref: undo.undoRef, variant: 'ghost', onClick: undo.cancel, children: t(lang, 'planUndo') })] }) })
+    : undo.pending ? jsx(Footer, { children: jsxs('div', { className: 'huic-rev-pending', role: 'status', 'aria-live': 'polite', children: [jsx('span', { children: jsx(Countdown, { ms: undo.pending.ms, say: s => t(uiLang, 'reviewPending', { s }) }) }), jsx(Btn, { ref: undo.undoRef, variant: 'ghost', onClick: undo.cancel, children: t(uiLang, 'planUndo') })] }) })
     : asking
       ? jsxs('div', { className: 'huic-foot huic-rev-ask', role: 'group', 'aria-labelledby': askId, children: [
-          jsx('span', { id: askId, className: 'huic-hint huic-rev-ask-text', children: t(lang, 'reviewAskOpen', { n: open }) }),
-          jsx(Btn, { variant: 'ghost', onClick: back, children: t(lang, 'reviewBack') }),
-          jsx(Btn, { ref: goRef, variant: destructive ? 'danger-outline' : 'primary', onClick: send, children: t(lang, 'reviewSendAnyway') })
+          jsx('span', { id: askId, className: 'huic-hint huic-rev-ask-text', children: t(uiLang, open === 1 ? 'reviewAskOne' : 'reviewAskOpen', { n: open }) }),
+          jsx(Btn, { variant: 'ghost', onClick: back, children: t(uiLang, 'reviewBack') }),
+          jsx(Btn, { ref: goRef, variant: destructive ? 'danger-outline' : 'primary', onClick: send, children: t(uiLang, 'reviewSendAnyway') })
         ] })
       : jsx(Footer, {
-          hint: open ? t(lang, 'reviewStillOpen', { n: open }) : t(lang, 'reviewAllDecided', { n: total }),
-          children: jsx(Btn, { ref: applyRef, variant: destructive ? 'danger-outline' : 'primary', onClick: apply, children: card.applyLabel || t(lang, 'reviewApply') })
+          hint: open ? t(uiLang, 'reviewStillOpen', { n: open }) : t(uiLang, 'reviewAllDecided', { n: total }),
+          children: jsx(Btn, { ref: applyRef, variant: destructive ? 'danger-outline' : 'primary', onClick: apply, children: card.applyLabel || t(uiLang, 'reviewApply') })
         })
 
   return jsx(PlanFrame, {
-    card, display, labelId, frameRef, pinned, css: REVIEW_CSS, head, onKeyDown,
-    className: ans.answered && 'is-answered',
+    card, display, labelId, frameRef, pinned, css: REVIEW_CSS + APPLE_CARD_CSS, head, onKeyDown,
+    className: cx('huic-apple', ans.answered && 'is-answered'),
     children: [
-      jsx('ul', { className: 'huic-rev-list', 'aria-label': t(lang, 'reviewItemsLabel'), children: rows }, 'list'),
+      jsx('ul', { className: 'huic-rev-list', 'aria-label': t(uiLang, 'reviewItemsLabel'), children: rows }, 'list'),
       jsx('div', { className: 'huic-sr', role: 'status', 'aria-live': 'polite', children: announce }, 'live')
     ],
     footer,

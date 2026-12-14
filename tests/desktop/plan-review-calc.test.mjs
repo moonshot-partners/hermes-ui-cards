@@ -185,16 +185,16 @@ test('review: bulk, individual decisions, comment, Apply reply with titles', asy
   const c = m.container
   assert.equal(decisionOf(c, 'r1'), 'none')
   assert.match(c.querySelector('.huic-foot').textContent, /3 still open/)
-  await click(buttonByText(c, 'Keep all'))
+  await click(buttonByText(c, 'Approve all'))
   assert.deepEqual(['r1', 'r2', 'r3'].map(id => decisionOf(c, id)), ['keep', 'keep', 'keep'])
-  assert.equal(live(c), 'All 3 set to Keep.')
+  assert.equal(live(c), 'All 3 items approved.')
   assert.match(c.querySelector('.huic-foot').textContent, /All 3 decided/)
   const drop2 = c.querySelector('[data-item="r2"] [role="radio"].is-drop')
   await click(drop2)
   assert.equal(drop2.getAttribute('aria-checked'), 'true')
   assert.equal(drop2.tabIndex, 0)
   assert.equal(c.querySelector('[data-item="r2"] [role="radio"].is-keep').tabIndex, -1, 'one tab stop per row')
-  assert.match(c.querySelector('.huic-rev-counts').textContent, /Keep 2.*Drop 1.*Open 0/)
+  assert.match(c.querySelector('.huic-rev-counts').textContent, /2 approved.*1 rejected.*0 open/)
 
   // Long previews are clamped behind a disclosure; short ones are not.
   assert.ok((c.querySelector('[data-item="r1"] .huic-rev-link')) === (null))
@@ -218,8 +218,8 @@ test('review: bulk, individual decisions, comment, Apply reply with titles', asy
   assert.deepEqual(r.json.titles, { r1: 'Reply to Anna', r2: 'Reply to newsletter', r3: 'Reply to landlord' })
   // Locked: stamps instead of controls.
   assert.equal(c.querySelectorAll('[role="radio"]').length, 0)
-  assert.ok((buttonByText(c, 'Keep all')) === (undefined))
-  assert.deepEqual([...c.querySelectorAll('.huic-rev-stamp')].map(e => e.textContent), ['Kept', 'Dropped', 'Kept'])
+  assert.ok((buttonByText(c, 'Approve all')) === (undefined))
+  assert.deepEqual([...c.querySelectorAll('.huic-rev-stamp')].map(e => e.textContent), ['Approved', 'Rejected', 'Approved'])
   assert.match(c.textContent, /they never read it/)
   await m.unmount()
 })
@@ -232,17 +232,17 @@ test('review: arrow keys switch, keep-the-rest, reset, undecided count and Germa
   await press(keep1, 'ArrowRight')
   assert.equal(decisionOf(c, 'r1'), 'drop')
   assert.ok((document.activeElement) === (c.querySelector('[data-item="r1"] [role="radio"].is-drop')))
-  await click(buttonByText(c, 'Restliche 2 behalten'))
+  await click(buttonByText(c, 'Approve the other 2'))
   assert.deepEqual(['r1', 'r2', 'r3'].map(id => decisionOf(c, id)), ['drop', 'keep', 'keep'])
-  await click(buttonByText(c, 'Zurücksetzen'))
+  await click(buttonByText(c, 'Reset'))
   assert.deepEqual(['r1', 'r2', 'r3'].map(id => decisionOf(c, id)), ['none', 'none', 'none'])
-  assert.ok((buttonByText(c, 'Zurücksetzen')) === (undefined))
+  assert.ok((buttonByText(c, 'Reset')) === (undefined))
   await click(c.querySelector('[data-item="r3"] [role="radio"].is-drop'))
-  await click(buttonByText(c, 'Übernehmen'))
+  await click(buttonByText(c, 'Apply'))
   assert.equal(testHost.submissions.length, 0, 'undecided items: ask first')
-  assert.match(c.querySelector('.huic-foot').textContent, /2 noch offen – trotzdem senden\?/)
-  assert.ok((document.activeElement) === (buttonByText(c, 'Trotzdem senden')))
-  await click(buttonByText(c, 'Trotzdem senden'))
+  assert.match(c.querySelector('.huic-foot').textContent, /2 still open — send anyway\?/)
+  assert.ok((document.activeElement) === (buttonByText(c, 'Send anyway')))
+  await click(buttonByText(c, 'Send anyway'))
   const r = lastReply()
   assert.equal(r.line1, '✓ Durchgesehen: 0 behalten, 1 verwerfen, 2 offen')
   assert.deepEqual(r.json.undecided, ['r1', 'r2'])
@@ -251,7 +251,7 @@ test('review: arrow keys switch, keep-the-rest, reset, undecided count and Germa
 
 test('review: defaultDecision, custom labels and draft restore', async () => {
   const registration = registerPlugin(makeStorage())
-  const result = toolResult({ ...review, defaultDecision: 'keep', keepLabel: 'Send', dropLabel: 'Skip', applyLabel: 'Send replies' })
+  const result = toolResult({ ...review, defaultDecision: 'keep', lang: 'es', keepLabel: 'Aprobar', dropLabel: 'Rechazar', applyLabel: 'Enviar respuestas' })
   let m = await mount(result, { registration })
   assert.deepEqual(['r1', 'r2', 'r3'].map(id => decisionOf(m.container, id)), ['keep', 'keep', 'keep'])
   await click(m.container.querySelector('[data-item="r2"] [role="radio"].is-drop'))
@@ -262,15 +262,15 @@ test('review: defaultDecision, custom labels and draft restore', async () => {
   const c = m.container
   assert.deepEqual(['r1', 'r2', 'r3'].map(id => decisionOf(c, id)), ['keep', 'drop', 'keep'])
   assert.equal(c.querySelector('[data-item="r1"] .huic-rev-note').value, 'shorter please')
-  assert.equal(c.querySelector('[data-item="r2"] [role="radio"].is-drop').textContent, 'Skip')
-  assert.ok(buttonByText(c, 'Send all') && buttonByText(c, 'Skip all'), 'bulk actions use the custom labels')
-  assert.match(c.querySelector('.huic-rev-counts').textContent, /Send 2.*Skip 1.*Open 0/)
+  assert.equal(c.querySelector('[data-item="r2"] [role="radio"].is-drop').textContent, 'Rechazar')
+  assert.ok(buttonByText(c, 'Approve all') && buttonByText(c, 'Reject all'), 'bulk actions use English chrome')
+  assert.match(c.querySelector('.huic-rev-counts').textContent, /2 approved.*1 rejected.*0 open/)
   await click(c.querySelector('[data-item="r3"] [role="radio"].is-drop'))
-  await click(buttonByText(c, 'Send replies'))
-  assert.equal(lastReply().line1, '✓ Review done: Send 1, Skip 2')
+  await click(buttonByText(c, 'Enviar respuestas'))
+  assert.equal(lastReply().line1, '✓ Review done: Aprobar 1, Rechazar 2')
   assert.deepEqual(lastReply().json.notes, { r1: 'shorter please' })
-  // The receipt keeps the card's own words: "Send" / "Skip", never "Kept" / "Dropped".
-  assert.deepEqual([...c.querySelectorAll('.huic-rev-stamp')].map(e => e.textContent), ['Send', 'Skip', 'Skip'])
+  // Individual stamps keep the card's own words.
+  assert.deepEqual([...c.querySelectorAll('.huic-rev-stamp')].map(e => e.textContent), ['Aprobar', 'Rechazar', 'Rechazar'])
   await m.unmount()
 })
 
@@ -278,7 +278,7 @@ test('review: 30 long items still send, without the titles map when it would not
   const long = 'x'.repeat(76)
   const card = { type: 'review', title: 'Files to delete', items: Array.from({ length: 30 }, (_, i) => ({ title: `${i + 1} ${long}` })) }
   const m = await mount(toolResult(card))
-  await click(buttonByText(m.container, 'Drop all'))
+  await click(buttonByText(m.container, 'Reject all'))
   for (const i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     await click(m.container.querySelector(`[data-item="r${i}"] .huic-rev-icon`))
     await type(m.container.querySelector(`[data-item="r${i}"] .huic-rev-note`), 'n'.repeat(250))
@@ -522,7 +522,7 @@ test('plan and review: ids like constructor and toString are ordinary ids', asyn
   await click(c.querySelector('[data-item="toString"] [role="radio"].is-drop'))
   await click(c.querySelector('[data-item="constructor"] .huic-rev-icon'))
   await type(c.querySelector('[data-item="constructor"] .huic-rev-note'), 'why')
-  await click(buttonByText(c, 'Keep the other 2'))
+  await click(buttonByText(c, 'Approve the other 2'))
   await click(buttonByText(c, 'Apply'))
   const r = lastReply()
   assert.deepEqual(r.json.keep, ['constructor', 'hasOwnProperty'])
@@ -531,7 +531,7 @@ test('plan and review: ids like constructor and toString are ordinary ids', asyn
   await m.unmount()
 })
 
-test('review: open items ask first (Back, Escape, deciding the rest), custom labels everywhere, prose vs code previews', async () => {
+test('review: open items ask first (Back, Escape, deciding the rest), custom row labels, prose vs code previews', async () => {
   const card = {
     type: 'review', title: 'Drafts', keepLabel: 'Send', dropLabel: 'Skip',
     items: [
@@ -550,8 +550,8 @@ test('review: open items ask first (Back, Escape, deciding the rest), custom lab
   for (const id of ['r2', 'r3', 'r4']) assert.ok(kind(id).classList.contains('is-code'), id)
 
   await click(c.querySelector('[data-item="r2"] [role="radio"].is-drop'))
-  assert.ok(buttonByText(c, 'Send the other 4'), 'rest action uses the custom label')
-  assert.match(c.querySelector('.huic-rev-counts').textContent, /Send 0.*Skip 1.*Open 4/)
+  assert.ok(buttonByText(c, 'Approve the other 4'), 'rest action uses English chrome')
+  assert.match(c.querySelector('.huic-rev-counts').textContent, /0 approved.*1 rejected.*4 open/)
   const apply = buttonByText(c, 'Apply')
   await click(apply)
   assert.equal(testHost.submissions.length, 0)
@@ -564,9 +564,16 @@ test('review: open items ask first (Back, Escape, deciding the rest), custom lab
   assert.ok((buttonByText(c, 'Send anyway')) === (undefined), 'Escape inside the card goes back')
   await click(buttonByText(c, 'Apply'))
   // Deciding everything while asked: the question goes away, Apply sends at once.
-  await click(buttonByText(c, 'Send the other 4'))
+  await click(buttonByText(c, 'Approve the other 4'))
   assert.ok((buttonByText(c, 'Send anyway')) === (undefined))
-  assert.equal(live(c), '4 more set to Send.')
+  assert.equal(live(c), '4 more items approved.')
+  await click(buttonByText(c, 'Reset'))
+  for (const id of ['r1', 'r2', 'r3', 'r4']) {
+    await click(c.querySelector(`[data-item="${id}"] [role="radio"].is-${id === 'r2' ? 'drop' : 'keep'}`))
+  }
+  assert.match(c.querySelector('.huic-rev-counts').textContent, /1 open/)
+  await click(buttonByText(c, 'Approve the other item'))
+  assert.equal(live(c), 'The remaining item was approved.')
   await click(buttonByText(c, 'Apply'))
   assert.equal(lastReply().line1, '✓ Review done: Send 4, Skip 1')
   assert.deepEqual([...c.querySelectorAll('.huic-rev-stamp')].map(e => e.textContent), ['Send', 'Skip', 'Send', 'Send', 'Send'])
@@ -658,7 +665,7 @@ test('review: destructive actions have risk styling, accessible names and undo',
     const m = await mount(toolResult(card, { display: { undo: 4 } }))
     const c = m.container
     assert.equal(c.querySelector('[role="radiogroup"]').getAttribute('aria-label'), 'Decision for Old file')
-    assert.equal(c.querySelector('[role="radio"].is-keep').getAttribute('aria-label'), 'Keep Old file')
+    assert.equal(c.querySelector('[role="radio"].is-keep').getAttribute('aria-label'), 'Approve Old file')
     assert.ok(buttonByText(c, 'Apply').classList.contains('huic-btn-danger-outline'))
     await click(buttonByText(c, 'Apply'))
     assert.ok(document.activeElement === buttonByText(c, 'Undo'))
@@ -687,7 +694,7 @@ test('review: destructive custom labels use danger styling through open-item con
   assert.equal(testHost.submissions.length, 1)
   await english.unmount()
   const german = await mount(toolResult({ type: 'review', title: 'Dateien', lang: 'de', keepLabel: 'Löschen', items: [{ title: 'Alte Datei' }] }))
-  assert.ok(buttonByText(german.container, 'Übernehmen').classList.contains('huic-btn-danger-outline'))
+  assert.ok(buttonByText(german.container, 'Apply').classList.contains('huic-btn-danger-outline'))
   await german.unmount()
   const apply = await mount(toolResult({ type: 'review', title: 'Files', applyLabel: 'Remove files', items: [{ title: 'Old file' }] }))
   assert.ok(buttonByText(apply.container, 'Remove files').classList.contains('huic-btn-danger-outline'))

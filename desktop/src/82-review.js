@@ -5,13 +5,16 @@
 Object.assign(STRINGS.en, {
   reviewKeep: 'Keep',
   reviewDrop: 'Drop',
+  reviewApprove: 'Approve',
+  reviewReject: 'Reject',
   reviewApply: 'Apply', reviewPending: 'Applying in {s} s',
-  reviewOpen: 'Open',
-  reviewKeepAll: 'Keep all',
-  reviewDropAll: 'Drop all',
-  reviewKeepRest: 'Keep the other {n}',
-  reviewAllAs: '{x} all',
-  reviewRestAs: '{x} the other {n}',
+  reviewApproved: '{n} approved',
+  reviewRejected: '{n} rejected',
+  reviewOpen: '{n} open',
+  reviewKeepAll: 'Approve all',
+  reviewDropAll: 'Reject all',
+  reviewKeepLast: 'Approve the other item',
+  reviewKeepRest: 'Approve the other {n}',
   reviewReset: 'Reset',
   reviewDecision: 'Decision for {x}',
   reviewComment: 'Comment',
@@ -20,15 +23,18 @@ Object.assign(STRINGS.en, {
   reviewMore: 'Show all',
   reviewLess: 'Show less',
   reviewStillOpen: '{n} still open',
+  reviewAskOne: '1 still open — send anyway? It goes to Hermes as undecided.',
   reviewAskOpen: '{n} still open — send anyway? They go to Hermes as undecided.',
   reviewSendAnyway: 'Send anyway',
   reviewBack: 'Back',
   reviewAllDecided: 'All {n} decided',
-  reviewBulkDone: 'All {n} set to {x}.',
-  reviewRestDone: '{n} more set to {x}.',
+  reviewBulkKeepDone: 'All {n} items approved.',
+  reviewBulkDropDone: 'All {n} items rejected.',
+  reviewLastDone: 'The remaining item was approved.',
+  reviewRestDone: '{n} more items approved.',
   reviewResetDone: 'Decisions reset.',
   reviewItemsLabel: 'Items to review',
-  reviewKept: 'Kept', reviewDropped: 'Dropped', reviewUndecided: 'Undecided',
+  reviewKept: 'Approved', reviewDropped: 'Rejected', reviewUndecided: 'Undecided',
   rReview: 'Review done: keep {keep}, drop {drop}',
   rReviewAs: 'Review done: {keepLabel} {keep}, {dropLabel} {drop}',
   rReviewOpen: ', {n} undecided'
@@ -36,30 +42,6 @@ Object.assign(STRINGS.en, {
 Object.assign(STRINGS.de, {
   reviewKeep: 'Behalten',
   reviewDrop: 'Verwerfen',
-  reviewApply: 'Übernehmen', reviewPending: 'Wird in {s} s übernommen',
-  reviewOpen: 'Offen',
-  reviewKeepAll: 'Alle behalten',
-  reviewDropAll: 'Alle verwerfen',
-  reviewKeepRest: 'Restliche {n} behalten',
-  reviewAllAs: 'Alle: {x}',
-  reviewRestAs: 'Restliche {n}: {x}',
-  reviewReset: 'Zurücksetzen',
-  reviewDecision: 'Entscheidung für {x}',
-  reviewComment: 'Kommentar',
-  reviewCommentFor: 'Kommentar zu {x}',
-  reviewCommentPlaceholder: 'Warum? (optional, für Hermes)',
-  reviewMore: 'Alles zeigen',
-  reviewLess: 'Weniger zeigen',
-  reviewStillOpen: '{n} noch offen',
-  reviewAskOpen: '{n} noch offen – trotzdem senden? Sie gehen als offen an Hermes.',
-  reviewSendAnyway: 'Trotzdem senden',
-  reviewBack: 'Zurück',
-  reviewAllDecided: 'Alle {n} entschieden',
-  reviewBulkDone: 'Alle {n} auf {x} gesetzt.',
-  reviewRestDone: 'Weitere {n} auf {x} gesetzt.',
-  reviewResetDone: 'Entscheidungen zurückgesetzt.',
-  reviewItemsLabel: 'Einträge zum Durchsehen',
-  reviewKept: 'Behalten', reviewDropped: 'Verworfen', reviewUndecided: 'Offen',
   rReview: 'Durchgesehen: {keep} behalten, {drop} verwerfen',
   rReviewAs: 'Durchgesehen: {keepLabel} {keep}, {dropLabel} {drop}',
   rReviewOpen: ', {n} offen'
@@ -185,10 +167,11 @@ function reviewIsCode(text) {
 }
 
 function ReviewCard({ card, sessionId, display, lang }) {
+  const uiLang = 'en'
   const labelId = useId()
   const frameRef = useRef(null)
   const pinned = planUsePinned(frameRef)
-  const ans = useCardAnswer(card, sessionId, lang)
+  const ans = useCardAnswer(card, sessionId, lang, uiLang)
   const [state, setState] = useState(() => reviewState(card, ans.draft))
   const view = (ans.answer && reviewFromAnswer(card, ans.answer)) || state
   const [openNotes, setOpenNotes] = useState(() => planDict())
@@ -203,10 +186,10 @@ function ReviewCard({ card, sessionId, display, lang }) {
   const backFocus = useRef(false)
   const editable = ans.showActions && !undo.pending
   const destructive = card.items.some(i => /delete|löschen/i.test(i.tag || '')) || [card.keepLabel, card.dropLabel, card.applyLabel].some(label => /^\s*(delete|remove|drop|löschen|entfernen)\b/i.test(label || ''))
-  // Custom labels are used everywhere: buttons, bulk actions, tally, announcements, stamps.
+  // Custom decision labels are shown verbatim on individual controls and stamps.
   const custom = Boolean(card.keepLabel || card.dropLabel)
-  const keepLabel = card.keepLabel || t(lang, 'reviewKeep')
-  const dropLabel = card.dropLabel || t(lang, 'reviewDrop')
+  const keepLabel = card.keepLabel || t(uiLang, 'reviewApprove')
+  const dropLabel = card.dropLabel || t(uiLang, 'reviewReject')
   const decisionLabel = d => (d === 'keep' ? keepLabel : dropLabel)
 
   useEffect(() => {
@@ -235,18 +218,18 @@ function ReviewCard({ card, sessionId, display, lang }) {
   const decide = (id, decision) => update({ ...state, decisions: planWith(state.decisions, id, decision) })
   const bulk = decision => {
     update({ ...state, decisions: planDict(card.items.map(i => [i.id, decision])) })
-    setAnnounce(t(lang, 'reviewBulkDone', { n: card.items.length, x: decisionLabel(decision) }))
+    setAnnounce(t(uiLang, decision === 'keep' ? 'reviewBulkKeepDone' : 'reviewBulkDropDone', { n: total }))
   }
   const keepRest = () => {
     const rest = card.items.filter(i => !state.decisions[i.id])
     const decisions = planDict(Object.entries(state.decisions))
     for (const i of rest) decisions[i.id] = 'keep'
     update({ ...state, decisions })
-    setAnnounce(t(lang, 'reviewRestDone', { n: rest.length, x: keepLabel }))
+    setAnnounce(t(uiLang, rest.length === 1 ? 'reviewLastDone' : 'reviewRestDone', { n: rest.length }))
   }
   const reset = () => {
     update({ ...state, decisions: reviewDefaults(card) })
-    setAnnounce(t(lang, 'reviewResetDone'))
+    setAnnounce(t(uiLang, 'reviewResetDone'))
   }
   const setNote = (id, text) => update({ ...state, notes: planWith(state.notes, id, limitText(text, REVIEW_NOTE_MAX) || undefined) })
   const noteButton = (id, isOpen) => {
@@ -276,7 +259,7 @@ function ReviewCard({ card, sessionId, display, lang }) {
     }, value)
     return jsxs('div', {
       className: 'huic-rev-seg', role: 'radiogroup',
-      'aria-label': t(lang, 'reviewDecision', { x: item.title }),
+      'aria-label': t(uiLang, 'reviewDecision', { x: item.title }),
       'aria-describedby': titleId,
       children: [radio('keep', keepLabel, 'check'), radio('drop', dropLabel, 'cross')]
     })
@@ -306,19 +289,19 @@ function ReviewCard({ card, sessionId, display, lang }) {
           long ? jsx('button', {
             type: 'button', className: 'huic-rev-link', 'aria-expanded': isOpen, 'aria-controls': previewId,
             onClick: () => setExpanded(prev => planWith(prev, item.id, isOpen ? undefined : true)),
-            children: t(lang, isOpen ? 'reviewLess' : 'reviewMore')
+            children: t(uiLang, isOpen ? 'reviewLess' : 'reviewMore')
           }) : null,
           noteOpen
             ? jsx('input', {
                 id: noteId, className: 'huic-input huic-rev-note', type: 'text', value: note, maxLength: REVIEW_NOTE_MAX * 2,
-                placeholder: t(lang, 'reviewCommentPlaceholder'), 'aria-label': t(lang, 'reviewCommentFor', { x: item.title }),
+                placeholder: t(uiLang, 'reviewCommentPlaceholder'), 'aria-label': t(uiLang, 'reviewCommentFor', { x: item.title }),
                 onChange: e => setNote(item.id, e.target.value),
                 onKeyDown: e => {
                   if (e.key === 'Escape' && !note) { e.preventDefault(); setOpenNotes(prev => planWith(prev, item.id, undefined)); rowRefs.current.get(item.id)?.querySelector('.huic-rev-icon')?.focus() }
                 }
               })
             : !editable && note
-              ? jsxs('p', { className: 'huic-rev-note-text', children: [jsx('span', { className: 'huic-sr', children: t(lang, 'reviewComment') + ': ' }), note] })
+              ? jsxs('p', { className: 'huic-rev-note-text', children: [jsx('span', { className: 'huic-sr', children: t(uiLang, 'reviewComment') + ': ' }), note] })
               : null
         ] }),
         editable
@@ -326,7 +309,7 @@ function ReviewCard({ card, sessionId, display, lang }) {
               segment(item, decision),
               jsx('button', {
                 type: 'button', className: cx('huic-rev-icon', note && 'has-note'),
-                'aria-label': t(lang, 'reviewCommentFor', { x: item.title }), title: t(lang, 'reviewComment'),
+                'aria-label': t(uiLang, 'reviewCommentFor', { x: item.title }), title: t(uiLang, 'reviewComment'),
                 'aria-expanded': noteOpen, 'aria-controls': noteOpen ? noteId : undefined,
                 onClick: () => noteButton(item.id, noteOpen),
                 children: planIcon('note')
@@ -335,8 +318,8 @@ function ReviewCard({ card, sessionId, display, lang }) {
           : jsx('div', { className: 'huic-rev-side', children: jsxs('span', {
               className: cx('huic-rev-stamp', decision && `is-${decision}`),
               children: decision
-                ? [planIcon(decision === 'keep' ? 'check' : 'cross'), custom ? decisionLabel(decision) : t(lang, decision === 'keep' ? 'reviewKept' : 'reviewDropped')]
-                : [t(lang, 'reviewUndecided')]
+                ? [planIcon(decision === 'keep' ? 'check' : 'cross'), custom ? decisionLabel(decision) : t(uiLang, decision === 'keep' ? 'reviewKept' : 'reviewDropped')]
+                : [t(uiLang, 'reviewUndecided')]
             }) })
       ]
     }, item.id)
@@ -372,38 +355,38 @@ function ReviewCard({ card, sessionId, display, lang }) {
         jsx('span', { className: 'is-drop', style: { width: pct(drop.length) } })
       ] }),
       jsxs('div', { className: 'huic-rev-counts', children: [
-        jsxs('span', { className: 'is-keep', children: [jsx('i', {}), keepLabel, ' ', jsx('b', { children: keep.length })] }),
-        jsxs('span', { className: 'is-drop', children: [jsx('i', {}), dropLabel, ' ', jsx('b', { children: drop.length })] }),
-        jsxs('span', { className: 'is-open', children: [jsx('i', {}), t(lang, 'reviewOpen'), ' ', jsx('b', { children: open })] })
+        jsxs('span', { className: 'is-keep', children: [jsx('i', {}), jsx('b', { children: t(uiLang, 'reviewApproved', { n: keep.length }) })] }),
+        jsxs('span', { className: 'is-drop', children: [jsx('i', {}), jsx('b', { children: t(uiLang, 'reviewRejected', { n: drop.length }) })] }),
+        jsxs('span', { className: 'is-open', children: [jsx('i', {}), jsx('b', { children: t(uiLang, 'reviewOpen', { n: open }) })] })
       ] })
     ] }),
     editable && total > 1 ? jsxs('div', { className: 'huic-rev-bulk', children: [
-      jsx(Btn, { onClick: () => bulk('keep'), children: card.keepLabel ? t(lang, 'reviewAllAs', { x: keepLabel }) : t(lang, 'reviewKeepAll') }),
-      jsx(Btn, { onClick: () => bulk('drop'), children: card.dropLabel ? t(lang, 'reviewAllAs', { x: dropLabel }) : t(lang, 'reviewDropAll') }),
-      open && open < total ? jsx(Btn, { variant: 'ghost', onClick: keepRest, children: card.keepLabel ? t(lang, 'reviewRestAs', { x: keepLabel, n: open }) : t(lang, 'reviewKeepRest', { n: open }) }) : null,
-      changed ? jsx('span', { className: 'huic-rev-reset', children: jsx(Btn, { variant: 'ghost', onClick: reset, children: t(lang, 'reviewReset') }) }) : null
+      jsx(Btn, { onClick: () => bulk('keep'), children: t(uiLang, 'reviewKeepAll') }),
+      jsx(Btn, { onClick: () => bulk('drop'), children: t(uiLang, 'reviewDropAll') }),
+      open && open < total ? jsx(Btn, { variant: 'ghost', onClick: keepRest, children: t(uiLang, open === 1 ? 'reviewKeepLast' : 'reviewKeepRest', { n: open }) }) : null,
+      changed ? jsx('span', { className: 'huic-rev-reset', children: jsx(Btn, { variant: 'ghost', onClick: reset, children: t(uiLang, 'reviewReset') }) }) : null
     ] }) : null
   ] })
 
   const askId = `${labelId}-ask`
   const footer = !ans.showActions ? null
-    : undo.pending ? jsx(Footer, { children: jsxs('div', { className: 'huic-rev-pending', role: 'status', 'aria-live': 'polite', children: [jsx('span', { children: jsx(Countdown, { ms: undo.pending.ms, say: s => t(lang, 'reviewPending', { s }) }) }), jsx(Btn, { ref: undo.undoRef, variant: 'ghost', onClick: undo.cancel, children: t(lang, 'planUndo') })] }) })
+    : undo.pending ? jsx(Footer, { children: jsxs('div', { className: 'huic-rev-pending', role: 'status', 'aria-live': 'polite', children: [jsx('span', { children: jsx(Countdown, { ms: undo.pending.ms, say: s => t(uiLang, 'reviewPending', { s }) }) }), jsx(Btn, { ref: undo.undoRef, variant: 'ghost', onClick: undo.cancel, children: t(uiLang, 'planUndo') })] }) })
     : asking
       ? jsxs('div', { className: 'huic-foot huic-rev-ask', role: 'group', 'aria-labelledby': askId, children: [
-          jsx('span', { id: askId, className: 'huic-hint huic-rev-ask-text', children: t(lang, 'reviewAskOpen', { n: open }) }),
-          jsx(Btn, { variant: 'ghost', onClick: back, children: t(lang, 'reviewBack') }),
-          jsx(Btn, { ref: goRef, variant: destructive ? 'danger-outline' : 'primary', onClick: send, children: t(lang, 'reviewSendAnyway') })
+          jsx('span', { id: askId, className: 'huic-hint huic-rev-ask-text', children: t(uiLang, open === 1 ? 'reviewAskOne' : 'reviewAskOpen', { n: open }) }),
+          jsx(Btn, { variant: 'ghost', onClick: back, children: t(uiLang, 'reviewBack') }),
+          jsx(Btn, { ref: goRef, variant: destructive ? 'danger-outline' : 'primary', onClick: send, children: t(uiLang, 'reviewSendAnyway') })
         ] })
       : jsx(Footer, {
-          hint: open ? t(lang, 'reviewStillOpen', { n: open }) : t(lang, 'reviewAllDecided', { n: total }),
-          children: jsx(Btn, { ref: applyRef, variant: destructive ? 'danger-outline' : 'primary', onClick: apply, children: card.applyLabel || t(lang, 'reviewApply') })
+          hint: open ? t(uiLang, 'reviewStillOpen', { n: open }) : t(uiLang, 'reviewAllDecided', { n: total }),
+          children: jsx(Btn, { ref: applyRef, variant: destructive ? 'danger-outline' : 'primary', onClick: apply, children: card.applyLabel || t(uiLang, 'reviewApply') })
         })
 
   return jsx(PlanFrame, {
-    card, display, labelId, frameRef, pinned, css: REVIEW_CSS, head, onKeyDown,
-    className: ans.answered && 'is-answered',
+    card, display, labelId, frameRef, pinned, css: REVIEW_CSS + APPLE_CARD_CSS, head, onKeyDown,
+    className: cx('huic-apple', ans.answered && 'is-answered'),
     children: [
-      jsx('ul', { className: 'huic-rev-list', 'aria-label': t(lang, 'reviewItemsLabel'), children: rows }, 'list'),
+      jsx('ul', { className: 'huic-rev-list', 'aria-label': t(uiLang, 'reviewItemsLabel'), children: rows }, 'list'),
       jsx('div', { className: 'huic-sr', role: 'status', 'aria-live': 'polite', children: announce }, 'live')
     ],
     footer,

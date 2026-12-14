@@ -22,7 +22,7 @@ function undoDelayMs(display) {
   return (pick ? pick.undo : 4) * 1000
 }
 
-function useCardAnswer(card, sessionId, lang) {
+function useCardAnswer(card, sessionId, lang, uiLang = lang) {
   const owner = ownerScope()
   const key = sessionId ? cardKey(sessionId, card.cardId, owner) : null
   // A new chat's card stays mounted while the chat's runtime id becomes its stored id (CardView
@@ -82,20 +82,20 @@ function useCardAnswer(card, sessionId, lang) {
 
   const locked = answered
   const status = answered
-    ? jsx(AnsweredBar, { lang, record: record.answer, focus: focusAnswer })
+    ? jsx(AnsweredBar, { lang: uiLang, record: record.answer, focus: focusAnswer })
     : !sessionId || problem === 'failed'
       ? jsx(NoticeBar, {
-          text: t(lang, sessionId ? 'sendFailed' : 'inactive'),
-          action: jsx(Btn, { variant: 'ghost', onClick: () => setProblem(null), children: t(lang, 'retry') })
+          text: t(uiLang, sessionId ? 'sendFailed' : 'inactive'),
+          action: jsx(Btn, { variant: 'ghost', onClick: () => setProblem(null), children: t(uiLang, 'retry') })
         })
       : problem === 'oversize'
-        ? jsx(NoticeBar, { text: t(lang, 'oversize') })
+        ? jsx(NoticeBar, { text: t(uiLang, 'oversize') })
       : syncing && slowCheck
-        ? jsx(NoticeBar, { text: t(lang, 'checkingAnswer') })
+        ? jsx(NoticeBar, { text: t(uiLang, 'checkingAnswer') })
       : server.failed && !syncing
         ? jsx(NoticeBar, {
-            text: t(lang, 'checkFailed'),
-            action: jsx(Btn, { variant: 'ghost', onClick: server.recheck, children: t(lang, 'checkAgain') })
+            text: t(uiLang, 'checkFailed'),
+            action: jsx(Btn, { variant: 'ghost', onClick: server.recheck, children: t(uiLang, 'checkAgain') })
           })
       : null
 
