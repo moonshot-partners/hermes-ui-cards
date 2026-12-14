@@ -1,0 +1,48 @@
+@meta {"type":"decision","does":"Weigh 2–8 criteria with sliders; 2–6 options re-rank live from their scores. Send the weights, or pick an option directly.","gets":"Your weights and the resulting ranking, or the option you picked."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Where should we move?</h3></div></header>
+  <div class="ac-body">
+    <div><h4 class="ac-h" style="margin-bottom:8px">What matters to you</h4>
+      <div class="ac-weights">
+        <span>Rent</span><div class="ac-slider" style="--v:80%"><i></i><b></b></div><span class="v">8</span>
+        <span>Commute</span><div class="ac-slider" style="--v:60%"><i></i><b></b></div><span class="v">6</span>
+        <span>Schools</span><div class="ac-slider" style="--v:50%"><i></i><b></b></div><span class="v">5</span>
+        <span>Parks nearby</span><div class="ac-slider" style="--v:40%"><i></i><b></b></div><span class="v">4</span>
+      </div></div>
+    <div><h4 class="ac-h" style="margin-bottom:8px">Ranking</h4>
+      <div class="ac-list">
+        <div class="ac-rankrow is-lead"><span class="ac-idx">1</span><span class="lbl">Suburb</span><span class="score">7.5<small> /10</small></span><div class="ac-progress" style="--v:75%"><i></i></div></div>
+        <div class="ac-rankrow"><span class="ac-idx">2</span><span class="lbl">Riverside</span><span class="score">6.8<small> /10</small></span><div class="ac-progress" style="--v:68%"><i></i></div></div>
+        <div class="ac-rankrow"><span class="ac-idx">3</span><span class="lbl">City centre</span><span class="score">5.4<small> /10</small></span><div class="ac-progress" style="--v:54%"><i></i></div></div>
+      </div></div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">Change the weights to re-rank, or pick an option directly.</span><button class="ac-btn is-primary">Send weights</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Where should we move?</h3></div></header>
+  <div class="ac-body">
+    <div><h4 class="ac-h" style="margin-bottom:8px">What matters to you</h4>
+      <div class="ac-weights">
+        <span>Rent</span><div class="ac-slider" style="--v:80%"><i></i><b></b></div><span class="v">8</span>
+        <span>Commute</span><div class="ac-slider" style="--v:60%"><i></i><b></b></div><span class="v">6</span>
+        <span>Schools</span><div class="ac-slider" style="--v:50%"><i></i><b></b></div><span class="v">5</span>
+        <span>Parks nearby</span><div class="ac-slider" style="--v:40%"><i></i><b></b></div><span class="v">4</span>
+      </div></div>
+    <div><h4 class="ac-h" style="margin-bottom:8px">Ranking</h4>
+      <div class="ac-list">
+        <div class="ac-rankrow is-lead"><span class="ac-idx">1</span><span class="lbl">Suburb</span><span class="score">7.5<small> /10</small></span><div class="ac-progress" style="--v:75%"><i></i></div></div>
+        <div class="ac-rankrow"><span class="ac-idx">2</span><span class="lbl">Riverside</span><span class="score">6.8<small> /10</small></span><div class="ac-progress" style="--v:68%"><i></i></div></div>
+        <div class="ac-rankrow"><span class="ac-idx">3</span><span class="lbl">City centre</span><span class="score">5.4<small> /10</small></span><div class="ac-progress" style="--v:54%"><i></i></div></div>
+      </div></div>
+  </div>
+  {{receipt check|Top pick: Suburb (7.5), ahead of Riverside (6.8)}}
+</section>
+@rationale
+Two halves, cause and effect: the weights you set and the ranking that follows. In the ranking only the leader's bar takes the accent; the others are grey, so first place is visible before you read a number. Scores are rounded tabular figures aligned on the right edge.
+@removed
+- The "Leader" badge. Position 1, semibold type and the only coloured bar already say it. "Tied" stays as text when two options share the top.
+- A border around each ranked option, and the accent border on the first.
+- Accent-coloured bold weight numbers beside the sliders; they are values, not actions.
+- The blue bars on options that are not leading.

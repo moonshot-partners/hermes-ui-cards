@@ -1,0 +1,41 @@
+@meta {"type":"rating","does":"Rate with stars (up to 5) or numbers (up to 10), with optional end labels and comment.","gets":"The rating and the comment."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">How useful was this summary?</h3></div></header>
+  <div class="ac-body">
+    <div style="display:flex;flex-direction:column;gap:6px;align-self:flex-start">{{stars 0}}<div class="ac-ends"><span>Not at all</span><span>Very</span></div></div>
+    <div class="ac-input is-area is-empty">Comment (optional)</div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary" disabled>Send</button></footer>
+</section>
+@state picked | Rated | picked
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">How useful was this summary?</h3></div><span class="ac-head-aside">4 of 5</span></header>
+  <div class="ac-body">
+    <div style="display:flex;flex-direction:column;gap:6px;align-self:flex-start">{{stars 4}}<div class="ac-ends"><span>Not at all</span><span>Very</span></div></div>
+    <div class="ac-input is-area is-empty">Comment (optional)</div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary">Send</button></footer>
+</section>
+@state variant | Numbers, 1 to 10 | variant
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">How likely are you to recommend the new editor?</h3></div></header>
+  <div class="ac-body">
+    <div style="display:flex;flex-direction:column;gap:6px"><div class="ac-scale" role="radiogroup"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div><div class="ac-ends"><span>Not likely</span><span>Very likely</span></div></div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary" disabled>Send</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">How useful was this summary?</h3></div><span class="ac-head-aside">4 of 5</span></header>
+  <div class="ac-body">
+    <div style="display:flex;flex-direction:column;gap:6px;align-self:flex-start">{{stars 4}}<div class="ac-ends"><span>Not at all</span><span>Very</span></div></div>
+  </div>
+  {{receipt check|Rated 4 of 5}}
+</section>
+@rationale
+Stars are the whole card, so they get room: larger, filled in the accent when chosen and pale grey when not, with the end labels pinned under the first and last star. The number scale becomes ten separate keys rather than a ruled strip, each a comfortable target. The comment field explains itself with its placeholder.
+@removed
+- The separate "Comment (optional)" label above the field; the same words are the placeholder and remain the field's accessible name.
+- Blue outlines on unchosen stars, which made an unrated card look half-rated.
+- The empty comment box on the answered card when no comment was written.

@@ -1,0 +1,36 @@
+@meta {"type":"calc","does":"Change up to 8 inputs (number, slider, select, toggle) and watch up to 4 results update live.","gets":"The inputs and the results."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Loan calculator</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-calc">
+      <div class="ac-calc-in">
+        <div class="ac-field"><label class="ac-label">Loan amount</label><div class="ac-input ac-num">250,000<span class="unit">€</span></div></div>
+        <div class="ac-field"><div class="ac-setrow" style="min-height:0"><label class="ac-label">Interest rate</label><div class="ac-input ac-num" style="width:84px;min-height:28px;padding:3px 8px;justify-content:flex-end">3.8<span class="unit" style="margin-left:0">%</span></div></div><div class="ac-slider" style="--v:38%"><i></i><b></b></div><div class="ac-ends"><span>0 %</span><span>10 %</span></div></div>
+        <div class="ac-field"><label class="ac-label">Term</label><div class="ac-seg"><span>15 years</span><span>20 years</span><span class="is-on">25 years</span><span>30 years</span></div></div>
+      </div>
+      <div class="ac-result" aria-live="polite"><span class="ac-h">Monthly payment</span><span class="ac-hero">€1,292.14</span><dl class="ac-kv"><dt>Total interest</dt><dd>€137,642</dd></dl></div>
+    </div>
+    <p class="ac-note">Fixed rate, monthly payments, no fees included.</p>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary">Use these numbers</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Loan calculator</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-calc">
+      <dl class="ac-kv" style="align-content:start"><dt>Loan amount</dt><dd>250,000 €</dd><dt>Interest rate</dt><dd>3.8 %</dd><dt>Term</dt><dd>25 years</dd></dl>
+      <div class="ac-result"><span class="ac-h">Monthly payment</span><span class="ac-hero">€1,292.14</span><dl class="ac-kv"><dt>Total interest</dt><dd>€137,642</dd></dl></div>
+    </div>
+    <p class="ac-note">Fixed rate, monthly payments, no fees included.</p>
+  </div>
+  {{receipt check|Monthly payment: €1,292.14}}
+</section>
+@rationale
+The result is the reason the card exists, so it is set like the primary field of a Wallet pass: one large rounded figure with its label above and the secondary result beneath a hairline. Inputs use the same field, slider and segmented control as every other card. After sending, the inputs become a short summary of the numbers used.
+@removed
+- The "LIVE" badge with its dot. The figure changing as you drag is the feedback; the region is still announced to screen readers.
+- The border and accent tint of the result panel; a grey group is enough.
+- The "SENT" badge on the answered card, which repeated the receipt below it.
+- Dashed, greyed-out inputs after sending.

@@ -1,0 +1,62 @@
+@meta {"type":"recipe","does":"Scale the servings (quantities follow), tick the ingredients you already have, read the steps with times.","gets":"A shopping list for what is missing, for the chosen servings."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Pancakes</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-stepper" role="group" aria-label="Servings"><button aria-label="Fewer servings">{{i minus}}</button><span>4 servings</span><button aria-label="More servings">{{i plus}}</button></div>
+    <div><div class="ac-sec-head" style="margin-bottom:8px"><h4 class="ac-h">Ingredients</h4><span class="ac-cap">Tick what you already have</span></div>
+      <div class="ac-cols">
+        <section><h5 class="ac-cap ac-strong">Batter</h5><ul class="ac-ing">
+          <li><span class="ac-check">{{i check}}</span><span class="n">Flour</span><span class="q">250 g</span></li>
+          <li><span class="ac-check">{{i check}}</span><span class="n">Milk</span><span class="q">500 ml</span></li>
+          <li><span class="ac-check">{{i check}}</span><span class="n">Eggs</span><span class="q">3</span></li>
+          <li><span class="ac-check">{{i check}}</span><span class="n">Salt</span><span class="q">½ tsp</span></li></ul></section>
+        <section><h5 class="ac-cap ac-strong">For the pan</h5><ul class="ac-ing">
+          <li><span class="ac-check">{{i check}}</span><span class="n">Butter</span><span class="q">30 g</span></li></ul></section>
+        <section><h5 class="ac-cap ac-strong">Topping</h5><ul class="ac-ing">
+          <li><span class="ac-check">{{i check}}</span><span class="n">Maple syrup<small>to serve</small></span></li>
+          <li><span class="ac-check">{{i check}}</span><span class="n">Berries</span><span class="q">200 g</span></li></ul></section>
+      </div></div>
+    <div><div class="ac-sec-head" style="margin-bottom:8px"><h4 class="ac-h">Steps</h4><span class="ac-cap">about 40 min</span></div>
+      <ol class="ac-method">
+        <li><span class="ac-idx">1</span><span>Whisk flour, milk, eggs and salt into a smooth batter.</span><span class="min">5 min</span></li>
+        <li><span class="ac-idx">2</span><span>Let the batter rest.</span><span class="min">15 min</span></li>
+        <li><span class="ac-idx">3</span><span>Fry thin pancakes in a little butter, about a minute per side.</span><span class="min">20 min</span></li>
+      </ol></div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">7 of 7 still to buy</span><button class="ac-btn is-primary">Make a shopping list</button></footer>
+</section>
+@state answered | Answered, two ticked | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Pancakes</h3><p class="ac-sub">4 servings</p></div></header>
+  <div class="ac-body">
+    <div><div class="ac-sec-head" style="margin-bottom:8px"><h4 class="ac-h">Ingredients</h4><span class="ac-cap">5 of 7 still to buy</span></div>
+      <div class="ac-cols">
+        <section><h5 class="ac-cap ac-strong">Batter</h5><ul class="ac-ing">
+          <li class="is-have"><span class="ac-check is-on">{{i check}}</span><span class="n">Flour</span><span class="q">250 g</span></li>
+          <li class="is-have"><span class="ac-check is-on">{{i check}}</span><span class="n">Milk</span><span class="q">500 ml</span></li>
+          <li><span class="ac-check">{{i check}}</span><span class="n">Eggs</span><span class="q">3</span></li>
+          <li><span class="ac-check">{{i check}}</span><span class="n">Salt</span><span class="q">½ tsp</span></li></ul></section>
+        <section><h5 class="ac-cap ac-strong">For the pan</h5><ul class="ac-ing">
+          <li><span class="ac-check">{{i check}}</span><span class="n">Butter</span><span class="q">30 g</span></li></ul></section>
+        <section><h5 class="ac-cap ac-strong">Topping</h5><ul class="ac-ing">
+          <li><span class="ac-check">{{i check}}</span><span class="n">Maple syrup<small>to serve</small></span></li>
+          <li><span class="ac-check">{{i check}}</span><span class="n">Berries</span><span class="q">200 g</span></li></ul></section>
+      </div></div>
+    <div><div class="ac-sec-head" style="margin-bottom:8px"><h4 class="ac-h">Steps</h4><span class="ac-cap">about 40 min</span></div>
+      <ol class="ac-method">
+        <li><span class="ac-idx">1</span><span>Whisk flour, milk, eggs and salt into a smooth batter.</span><span class="min">5 min</span></li>
+        <li><span class="ac-idx">2</span><span>Let the batter rest.</span><span class="min">15 min</span></li>
+        <li><span class="ac-idx">3</span><span>Fry thin pancakes in a little butter, about a minute per side.</span><span class="min">20 min</span></li>
+      </ol></div>
+  </div>
+  {{receipt check|Shopping list for 4 servings: 3 Eggs, ½ tsp Salt, 30 g Butter, Maple syrup, 200 g Berries}}
+</section>
+@rationale
+A recipe is read with full hands, so it is set like a page: ingredient names lead and quantities line up on the right in tabular figures, where the eye finds them as the servings change. The servings control is a single capsule stepper. Ingredients you already have fade back but stay legible.
+@removed
+- Strike-through on ticked ingredients.
+- The clock icon before every step time; "5 min" is already a time.
+- The filled circles behind step numbers.
+- The outline of the servings control and the rules under group names.
+- The greyed-out stepper on the answered card; the servings move under the title as text.

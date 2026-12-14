@@ -1,0 +1,54 @@
+@meta {"type":"plan","does":"Review up to 15 steps before a job runs: switch optional steps off, reorder (drag or Alt+↑/↓), add a note per step, then Run. Run waits out the undo time.","gets":"The steps to run, in your order, with skipped steps and notes."}
+@state default | Default (pointer on step 4) | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Move the blog to the new server</h3><p class="ac-sub">6 steps, about 20 minutes of downtime. Switch off what you don't want, reorder, or leave a note before I start.</p></div></header>
+  <div class="ac-body">
+    <ol class="ac-plan">
+      <li><span class="ac-idx">1</span><div class="main"><span class="t">Announce the maintenance window</span><span class="d">Banner on the site and a post in the newsletter.</span></div><div class="ctl"><span class="ac-switch is-on" role="switch" aria-checked="true"></span></div></li>
+      <li><span class="ac-idx">2</span><div class="main"><span class="t">Back up the database</span><div class="ac-code"><code>pg_dump -Fc blog &gt; /backups/blog-$(date +%F).dump</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-idx">3</span><div class="main"><span class="t">Copy uploads to the new server</span><div class="ac-code"><code>rsync -a /srv/blog/uploads/ new:/srv/blog/uploads/</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li class="is-hover"><span class="ac-idx">4</span><div class="main"><span class="t">Switch DNS to the new server <span class="ac-risk is-inline is-medium">{{i alert}}Medium risk</span></span><span class="d">Takes up to an hour to reach everyone.</span></div><div class="ctl"><button class="ac-iconbtn ac-reveal" aria-label="Note">{{i pencil}}</button><button class="ac-iconbtn ac-reveal" aria-label="Move up">{{i up}}</button><button class="ac-iconbtn ac-reveal" aria-label="Move down">{{i down}}</button></div></li>
+      <li><span class="ac-idx">5</span><div class="main"><span class="t">Run the smoke test</span><div class="ac-code"><code>./scripts/smoke.sh https://blog.example.org</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-idx">6</span><div class="main"><span class="t">Shut down the old server <span class="ac-risk is-inline is-high">{{i octagon}}High risk</span></span><span class="d">Only after a day without problems.</span></div><div class="ctl"><span class="ac-switch is-on" role="switch" aria-checked="true"></span></div></li>
+    </ol>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">6 of 6 steps will run · <span style="color:var(--ac-red)">includes a high-risk step</span></span><button class="ac-btn is-destructive">Start the move</button></footer>
+</section>
+@state pending | Undo window | pending
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Move the blog to the new server</h3><p class="ac-sub">6 steps, about 20 minutes of downtime. Switch off what you don't want, reorder, or leave a note before I start.</p></div></header>
+  <div class="ac-body">
+    <ol class="ac-plan">
+      <li><span class="ac-idx">1</span><div class="main"><span class="t">Announce the maintenance window</span><span class="d">Banner on the site and a post in the newsletter.</span></div><div class="ctl"></div></li>
+      <li><span class="ac-idx">2</span><div class="main"><span class="t">Back up the database</span><div class="ac-code"><code>pg_dump -Fc blog &gt; /backups/blog-$(date +%F).dump</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-idx">3</span><div class="main"><span class="t">Copy uploads to the new server</span><div class="ac-code"><code>rsync -a /srv/blog/uploads/ new:/srv/blog/uploads/</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-idx">4</span><div class="main"><span class="t">Switch DNS to the new server <span class="ac-risk is-inline is-medium">{{i alert}}Medium risk</span></span><span class="d">Takes up to an hour to reach everyone.</span></div><div class="ctl"></div></li>
+      <li><span class="ac-idx">5</span><div class="main"><span class="t">Run the smoke test</span><div class="ac-code"><code>./scripts/smoke.sh https://blog.example.org</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-idx">6</span><div class="main"><span class="t">Shut down the old server <span class="ac-risk is-inline is-high">{{i octagon}}High risk</span></span><span class="d">Only after a day without problems.</span></div><div class="ctl"></div></li>
+    </ol>
+  </div>
+  <div class="ac-pending" style="--v:72%"><span>Running 6 of 6 steps in <span class="ac-num">4</span> s</span><button class="ac-btn">{{i undo}}Undo</button></div>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Move the blog to the new server</h3><p class="ac-sub">6 steps, about 20 minutes of downtime. Switch off what you don't want, reorder, or leave a note before I start.</p></div></header>
+  <div class="ac-body">
+    <ol class="ac-plan">
+      <li><span class="ac-done-mark">{{i check}}</span><div class="main"><span class="t">Announce the maintenance window</span><span class="d">Banner on the site and a post in the newsletter.</span></div><div class="ctl"></div></li>
+      <li><span class="ac-done-mark">{{i check}}</span><div class="main"><span class="t">Back up the database</span><div class="ac-code"><code>pg_dump -Fc blog &gt; /backups/blog-$(date +%F).dump</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-done-mark">{{i check}}</span><div class="main"><span class="t">Copy uploads to the new server</span><div class="ac-code"><code>rsync -a /srv/blog/uploads/ new:/srv/blog/uploads/</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-done-mark">{{i check}}</span><div class="main"><span class="t">Switch DNS to the new server <span class="ac-risk is-inline is-medium">{{i alert}}Medium risk</span></span><span class="d">Takes up to an hour to reach everyone.</span></div><div class="ctl"></div></li>
+      <li><span class="ac-done-mark">{{i check}}</span><div class="main"><span class="t">Run the smoke test</span><div class="ac-code"><code>./scripts/smoke.sh https://blog.example.org</code>{{copy}}</div></div><div class="ctl"></div></li>
+      <li><span class="ac-done-mark">{{i check}}</span><div class="main"><span class="t">Shut down the old server <span class="ac-risk is-inline is-high">{{i octagon}}High risk</span></span><span class="d">Only after a day without problems.</span></div><div class="ctl"></div></li>
+    </ol>
+  </div>
+  {{receipt check|Go ahead with the plan (6 steps)}}
+</section>
+@rationale
+Today's plan shows about thirty controls and twelve pills before you have read a step. Here a resting plan is a numbered list of what will happen, with a switch only on the steps you may skip. The note and move buttons belong to the row you are pointing at or have focused (step 4 in the frame) and are always shown on touch screens, so reordering without dragging is never lost. Risk is marked only where it is raised.
+@removed
+- "Low risk" pills. Four of six steps carried one; unmarked now means low, and medium and high stand out because they are the exception. If explicit "Low risk" matters to you, it can return as plain grey text.
+- The "optional" pill and the padlock: a step with a switch is optional, a step without one always runs (still announced to screen readers as "Required, always runs").
+- The circled numbers joined by a rail and tinted by risk; plain figures keep the order.
+- Pencil and two arrows on every row at rest (18 icons in this plan).
+- The filled red Run button. It stays red when a high-risk step is included, as a tinted destructive button.

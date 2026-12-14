@@ -1,0 +1,53 @@
+@meta {"type":"steps","does":"Follow 2–12 steps with Back and Next, each with text, a command to copy and optionally a picture; say when you are done or stuck.","gets":"Done, or the step you got stuck at and what happened."}
+@state default | Default (step 1) | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Set up SSH keys</h3></div><span class="ac-head-aside">Step 1 of 3</span></header>
+  <div class="ac-body">
+    <div class="ac-stepbar" role="group" aria-label="Guide steps"><i class="is-on"></i><i></i><i></i></div>
+    <div><p class="ac-step-title">Create a key</p><p class="ac-2" style="margin-top:4px">Press Enter to accept the default file.</p></div>
+    <div class="ac-code"><code>ssh-keygen -t ed25519</code>{{copy}}</div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-plain is-quiet ac-lead">{{i help}}Stuck here</button><button class="ac-btn is-primary">Next</button></footer>
+</section>
+@state last | Last step | last
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Set up SSH keys</h3></div><span class="ac-head-aside">Step 3 of 3</span></header>
+  <div class="ac-body">
+    <div class="ac-stepbar"><i class="is-done"></i><i class="is-done"></i><i class="is-on"></i></div>
+    <div><p class="ac-step-title">Test the login</p><p class="ac-2" style="margin-top:4px">You should get in without a password.</p></div>
+    <div class="ac-code"><code>ssh you@server</code>{{copy}}</div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-plain is-quiet ac-lead">{{i help}}Stuck here</button><button class="ac-btn">Back</button><button class="ac-btn is-primary">Done</button></footer>
+</section>
+@state stuck | Stuck here opened | stuck
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Set up SSH keys</h3></div><span class="ac-head-aside">Step 2 of 3</span></header>
+  <div class="ac-body">
+    <div class="ac-stepbar"><i class="is-done"></i><i class="is-on"></i><i></i></div>
+    <div><p class="ac-step-title">Copy it to the server</p></div>
+    <div class="ac-code"><code>ssh-copy-id you@server</code>{{copy}}</div>
+  </div>
+  <div class="ac-editor">
+    <label class="ac-label">What happened? <small>Optional</small></label>
+    <div class="ac-input is-focus"><span class="ph">Tell Hermes where you got stuck</span></div>
+    <div class="ac-editor-actions"><button class="ac-btn">Cancel</button><button class="ac-btn is-primary">Send</button></div>
+  </div>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Set up SSH keys</h3></div><span class="ac-head-aside">Step 3 of 3</span></header>
+  <div class="ac-body">
+    <div class="ac-stepbar"><i class="is-done"></i><i class="is-done"></i><i class="is-on"></i></div>
+    <div><p class="ac-step-title">Test the login</p><p class="ac-2" style="margin-top:4px">You should get in without a password.</p></div>
+    <div class="ac-code"><code>ssh you@server</code>{{copy}}</div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn">Back</button></footer>
+  {{receipt check|Done with all 3 steps}}
+</section>
+@rationale
+A walkthrough shows one step at a time, so the step is the content and the map of steps shrinks to a segmented bar, as in an onboarding flow. Each segment is still a button that jumps to its step. The step title is set in full-strength type; today it is grey and weaker than the card title above it. The stuck editor opens as a calm inset rather than a salmon panel with a side rail.
+@removed
+- The numbered circles joined by a line. The same three targets remain as bar segments, and "Step 1 of 3" states the position in words.
+- The arrow inside the Next button.
+- The coloured background and rail of the "Stuck here" editor.
+- The upper-case "STEP 1 OF 3" line above the step title; it moves beside the card title.

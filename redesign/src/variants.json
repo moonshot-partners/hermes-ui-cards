@@ -1,0 +1,35 @@
+{
+ "compare": {"type":"compare","id":"laptops","title":"Which laptop for travel?","asOf":"8 Nov 2026","selectLabel":"Pick this one","columns":[
+   {"title":"MacBook Air 13","subtitle":"Lightest, silent","badge":"Lightest","pros":["1.24 kg","18 h battery"],"cons":["Two ports"],"source":{"label":"apple.com","url":"https://www.apple.com/macbook-air/"}},
+   {"title":"MacBook Pro 14","subtitle":"Best screen, most ports","best":true,"pros":["HDMI and SD slot","120 Hz display"],"cons":["1.55 kg","Costs €500 more"],"source":{"label":"apple.com","url":"https://www.apple.com/macbook-pro/"}},
+   {"title":"ThinkPad X1 Carbon","subtitle":"Matte screen, great keyboard","pros":["1.12 kg","Repairable"],"cons":["11 h battery"],"source":{"label":"lenovo.com","url":"https://www.lenovo.com/thinkpad-x1-carbon"}}],
+  "rows":[{"label":"Price","values":["€1,299","€1,799","€1,649"],"best":0,"sources":["https://www.apple.com/macbook-air/","https://www.apple.com/macbook-pro/","https://www.lenovo.com/thinkpad-x1-carbon"]},
+   {"label":"Weight","values":["1.24 kg","1.55 kg","1.12 kg"],"best":2},
+   {"label":"Battery","values":["18 h","22 h","11 h"],"best":1},
+   {"label":"Display","values":["13.6″, 60 Hz","14.2″, 120 Hz","14″, 60 Hz"],"best":1},
+   {"label":"HDMI port","values":[false,true,true]}]},
+ "choice": {"type":"choice","id":"toppings","question":"Which sessions should I book for you?","multiple":true,"min":1,"max":3,"options":[
+   {"label":"Opening keynote","description":"Tue 09:00, main hall","badge":"Filling up"},
+   {"label":"Postgres at scale","description":"Tue 11:30, room B"},
+   {"label":"Design systems in practice","description":"Wed 10:00, room A"},
+   {"label":"Hallway track dinner","description":"Wed 19:00, old town","badge":"€45"}],"allowOther":true,"submitLabel":"Book these"},
+ "confirm": {"type":"confirm","id":"drop-db","title":"Drop the staging database?","action":"Drop database blog_staging on db-staging-2","reason":"The migration test needs a clean database","risk":{"level":"high","text":"All staging data is lost; the last dump is 3 days old"},"command":"dropdb --host db-staging-2 blog_staging","details":[{"label":"Size","value":"4.1 GB"},{"label":"Last backup","value":"5 Nov 2026, 02:00"},{"label":"Dump file","value":"/backups/staging/blog_staging-2026-11-05.dump"}],"confirmLabel":"Drop database","cancelLabel":"Keep it"},
+ "schedule": {"type":"schedule","id":"dentist","title":"Which appointments could work?","timezone":"Europe/Vienna","multiple":true,"slots":[
+   {"start":"2026-11-16T08:30","end":"2026-11-16T09:00","label":"Dr. Huber","note":"Check-up"},
+   {"start":"2026-11-16T17:15","end":"2026-11-16T17:45","label":"Dr. Huber","note":"Check-up"},
+   {"start":"2026-11-18T12:00","end":"2026-11-18T12:30","label":"Dr. Lang","note":"Check-up and cleaning"},
+   {"start":"2026-11-19T07:45","end":"2026-11-19T08:15","label":"Dr. Lang","unavailable":true}],"noneLabel":"None of these"},
+ "rating": {"type":"rating","id":"nps","question":"How likely are you to recommend the new editor?","scale":10,"style":"numbers","lowLabel":"Not likely","highLabel":"Very likely"},
+ "form": {"type":"form","id":"bug","title":"Report the bug","description":"I'll file it in the tracker with these details.","fields":[
+   {"name":"summary","label":"Summary","kind":"text","required":true,"placeholder":"One line","maxLength":80},
+   {"name":"steps","label":"Steps to reproduce","kind":"textarea","required":true,"help":"Numbered steps work best"},
+   {"name":"email","label":"Contact email","kind":"email","required":true,"default":"mia@example.org"},
+   {"name":"severity","label":"Severity","kind":"select","options":["Low","Normal","High","Blocker"],"default":"Normal"},
+   {"name":"seen","label":"First seen at","kind":"time","default":"14:05"},
+   {"name":"users","label":"Users affected","kind":"number","min":1,"max":5000,"default":12,"unit":"users"}],"submitLabel":"File bug"},
+ "checklist": {"type":"checklist","id":"japan","title":"Packing for Japan in January","items":[
+   {"text":"Passport","note":"Valid until at least July 2027","checked":true},
+   {"text":"Rail pass voucher","note":"Exchange it at Narita, bring the passport"},
+   {"text":"Thermal layers"},{"text":"Plug adapter (type A)"},{"text":"Yen in cash","note":"Small shrines and some ramen bars are cash only"}],"doneLabel":"Packed"},
+ "slider": {"type":"slider","id":"spice","question":"How long should the summary be?","min":50,"max":500,"step":50,"default":200,"unit":"words","minLabel":"Short","maxLabel":"Detailed","submitLabel":"Set length"}
+}
