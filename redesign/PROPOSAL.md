@@ -135,8 +135,8 @@ geometry, Calendar's colour bar, Weather's headers.
 1. **The card is content. Leave glass to the app.** Opaque elevated surface, one hairline, a faint shadow
    in light. No blur or translucency inside a card.
 2. **One prominent action.** Exactly one filled button, bottom right. Everything else is grey or plain text.
-3. **Destructive is a role, not the default.** A high-risk Yes is red and semibold but never the filled
-   accent button; the safe answer sits beside it at equal size.
+3. **Destructive is a role, not the default.** A risky Yes is never the filled button: tinted accent at
+   medium risk, tinted red at high. The safe answer sits beside it at equal size.
 4. **Group, don't box.** Options, steps and items sit in one grouped container with inset hairlines
    instead of a border per row.
 5. **Type carries the hierarchy.** Five text styles and two weights. Sentence-case headings replace
@@ -173,7 +173,9 @@ tablets. Body grows from today's 13 px to 14 px.
 ### Spacing, radii, targets
 
 - 4 pt grid: 4, 8, 12, 16, 20, 24. Card padding 16 (compact 12); 12 between blocks (compact 8).
-- Rows are at least 44 px high with 10 × 12 inside. Buttons are 30 px high with a 44 px hit region on touch.
+- Option rows (choice, quiz, rank) are at least 44 px high with 10 × 12 inside. To-do, step and ingredient
+  rows are denser for pointer use, at least 32 px, with a 44 px hit region on touch. Buttons are 30 px
+  high with a 44 px hit region on touch.
 - Radii are concentric: card 16, group 12, control 8, capsule for buttons and tags.
 
 ### Colour
@@ -206,7 +208,8 @@ The `ac-` names are the board's. In production these values would live in the ex
 - **Lists:** one grouped container, inset hairlines. Radio circle for one answer, rounded checkbox for
   several, round checkbox for to-dos. Selected row gets the accent tint.
 - **Buttons:** filled accent capsule for the one main action; grey capsule for alternatives; plain accent
-  text for side paths (Change…, Stuck here); red text on a red tint for a destructive Yes. A button that
+  text for side paths (Change…, Stuck here); accent text on an accent tint for a medium-risk Yes; red text
+  on a red tint for a high-risk one. A button that
   cannot act yet is grey and stays in place.
 - **Footer:** no rule above it. Hint on the left, buttons on the right, main action last.
 - **Status and risk:** a word with an icon. Low risk is plain, medium has a triangle, high has an octagon.
@@ -239,7 +242,7 @@ chevron on open categories; upper-case category labels.
 
 **03 compare.** The recommended column is one soft band from heading to button, and its button is the
 only filled one. Best value per row is semibold accent ink. Sources shrink to a link mark beside the
-value. Below 440 px it shows one option at a time behind a segmented picker, as today. *Removed:* the
+value, and the footer names the distinct hosts once. Below 440 px it shows one option at a time behind a segmented picker, as today. *Removed:* the
 bullet before best values; source chips repeated in headings and cells; the star and top bar on the
 recommended column; the boxed "No sources linked" row; "Your pick" and "Recommended" shown together.
 
@@ -247,8 +250,8 @@ recommended column; the boxed "No sources linked" row; "Your pick" and "Recommen
 start. After sending, fields become a label and value summary. *Removed:* the numbered rail with tick
 badges; the dashes above the required count; a rule under every field; disabled inputs on the answered card.
 
-**05 confirm.** Reads like an alert: question, what and why, command, risk, answer. The asked-for answer
-is the filled button; at high risk it turns red and loses the fill. *Removed:* the "COMMAND" label; the
+**05 confirm.** Reads like an alert: question, what and why, command, risk, answer. Yes and No are capsules
+of equal size. Yes is filled only at low risk, tinted accent at medium, tinted red at high. *Removed:* the "COMMAND" label; the
 coloured rail on the command and the tinted risk box; rules between detail rows; the pill behind
 Approved and Declined.
 
@@ -277,7 +280,7 @@ decision 1); the "optional" pill and padlock; circled numbers on a rail; pencil 
 at rest; the filled red Run button.
 
 **12 review.** Each draft is a message row: subject, recipient and tag on one line, then the text. Keep
-or drop is a two-part control at the right. *Removed:* the three-colour bar and legend; tag pills; the
+or drop is a two-part control at the right. The keep, drop and open counts move into the footer. *Removed:* the three-colour bar and legend; tag pills; the
 quote bar; strike-through and tint on dropped items; the coloured edge on decided rows.
 
 **13 calc.** The result is one large figure with the secondary result under a hairline. After sending,
@@ -312,8 +315,10 @@ These are judgement calls where the proposal takes a side. Each can be reversed 
 2. **Controls revealed on hover or focus (plan, rank).** Calmer at rest, but less discoverable with a
    mouse. They stay always visible on touch and appear on keyboard focus, so reordering without dragging
    is never lost (WCAG 2.5.7). The alternative is to keep them visible in a lighter grey.
-3. **High-risk Yes as tinted red instead of solid red.** Follows the HIG rule on destructive actions.
-   Today's solid red is louder; some may prefer that for safety.
+3. **A risky Yes is tinted, never filled.** Medium risk gets an accent tint (today: an orange outline),
+   high risk a red tint (today: solid red). This follows the HIG rule on destructive actions. It also
+   means a medium- or high-risk confirm has no filled button at all; some may want one for clarity, or
+   solid red for alarm. The board does not show a low-risk confirm, where Yes is the filled button.
 4. **Answered form and calc show a summary instead of locked inputs.** Cleaner, but a different rendering
    path for the answered state.
 5. **Rating comment: placeholder instead of a visible label.** This is a deliberate exception to the HIG's

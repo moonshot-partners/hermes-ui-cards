@@ -6,8 +6,10 @@ function freeze(container) {
   for (const el of container.querySelectorAll('input,textarea,select')) {
     if (el.tagName === 'INPUT') { if (el.type === 'checkbox' || el.type === 'radio') { el.checked ? el.setAttribute('checked', '') : el.removeAttribute('checked') } else el.setAttribute('value', el.value) }
     else if (el.tagName === 'TEXTAREA') el.textContent = el.value
-    else for (const o of el.options) o.selected ? o.setAttribute('selected', '') : o.removeAttribute('selected')
+    else { const opts = [...el.options], sel = opts.map(o => o.selected); opts.forEach((o, i) => sel[i] ? o.setAttribute('selected', '') : o.removeAttribute('selected')) }
   }
+  // Form state is synced to attributes on the live nodes (a clone drops it), then the clone is cleaned.
+  container = container.cloneNode(true)
   const styles = new Set()
   for (const s of container.querySelectorAll('style')) { styles.add(s.textContent); s.remove() }
   return { html: container.innerHTML, styles: [...styles] }
@@ -27,7 +29,7 @@ for (const [type_, card] of Object.entries(demos)) {
         if (s.type) await type(m.container.querySelectorAll(s.type)[s.n || 0], s.value)
         if (s.wait) await act(async () => { await new Promise(r => setTimeout(r, s.wait)) })
       }
-      const f = freeze(m.container.cloneNode(true)); f.styles.forEach(x => css.add(x))
+      const f = freeze(m.container); f.styles.forEach(x => css.add(x))
       out[type_][state] = f.html
       if (state !== 'default') console.log(type_, state, 'ok', lastReply() ? lastReply().line1 : '')
     } catch (e) { console.log(type_, state, 'FAIL', e.message, [...m.container.querySelectorAll('button')].map(b => b.textContent.trim() || b.getAttribute('aria-label')).join(' | ').slice(0, 600)) }
@@ -36,7 +38,7 @@ for (const [type_, card] of Object.entries(demos)) {
 }
 for (const [type_, card] of Object.entries(variants)) {
   resetHost()
-  try { const m = await mount(toolResult(card)); const f = freeze(m.container.cloneNode(true)); f.styles.forEach(x => css.add(x)); out[type_].variant = f.html; await m.unmount() } catch (e) { console.log(type_, 'variant FAIL', e.message) }
+  try { const m = await mount(toolResult(card)); const f = freeze(m.container); f.styles.forEach(x => css.add(x)); out[type_].variant = f.html; await m.unmount() } catch (e) { console.log(type_, 'variant FAIL', e.message) }
 }
 fs.writeFileSync(new URL('./before.json', import.meta.url), JSON.stringify({ css: [...css], cards: out }))
 console.log('css blocks', css.size, [...css].map(c => c.length))

@@ -7,7 +7,7 @@
     <div class="ac-code"><code>find ~/logs -name '*.log' -mtime +30 -delete</code>{{copy}}</div>
     <div class="ac-risk is-medium">{{i alert}}<span><b>Medium risk</b> · Deleted files can't be restored</span></div>
   </div>
-  <footer class="ac-foot"><button class="ac-btn is-plain ac-lead">Change…</button><button class="ac-btn">No</button><button class="ac-btn is-primary">Yes, go ahead</button></footer>
+  <footer class="ac-foot"><button class="ac-btn is-plain ac-lead">Change…</button><button class="ac-btn">No</button><button class="ac-btn is-tinted">Yes, go ahead</button></footer>
   <div class="ac-foot-sub">{{i shield}}Hermes may still ask for its own approval before running it.</div>
 </section>
 @state variant | High risk, details, own button labels | variant
@@ -89,7 +89,7 @@
   <div class="ac-foot-sub">{{i shield}}Hermes may still ask for its own approval before running it.</div>
 </section>
 @rationale
-This is the card where a wrong click costs something, so it reads top to bottom like an alert: the question, what will happen and why, the exact command, the risk, then the answer. Today the approving button is the outlined one and looks weaker than No; here the answer you are being asked for is the filled button. When the risk is high the Yes turns red and loses the fill, so the dangerous action is never the loudest thing on the card, following Apple's rule that a destructive action does not get the primary role.
+It reads top to bottom like an alert: question, what and why, the exact command, the risk, then the answer. Yes and No are capsules of equal size. Yes is filled only at low risk; it is tinted at medium and red at high, so a risky action is never the loudest thing on the card.
 @removed
 - The "COMMAND" label above the command: the monospace block with a $ prompt is unmistakable.
 - The coloured rail on the command block and the tinted box around the risk. Risk is one line with an icon whose shape changes with the level.

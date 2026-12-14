@@ -5,7 +5,7 @@
   <div class="ac-body">
     <div class="ac-form">
       <div class="ac-field is-wide"><label class="ac-label">Name</label><div class="ac-input is-empty">&nbsp;</div></div>
-      <div class="ac-field"><label class="ac-label">Date</label><div class="ac-input is-empty">dd/mm/yyyy{{i calendar}}</div></div>
+      <div class="ac-field"><label class="ac-label">Date</label><div class="ac-input is-empty">mm/dd/yyyy{{i calendar}}</div></div>
       <div class="ac-field"><label class="ac-label">Guests <small>optional</small></label><div class="ac-input ac-num">2</div></div>
       <div class="ac-field is-wide"><label class="ac-label">Area <small>optional</small></label><div class="ac-input is-empty">Please choose{{i chevrons}}</div></div>
       <div class="ac-setrow is-wide"><label class="ac-label">High chair needed</label><span class="ac-switch"></span></div>
@@ -19,7 +19,7 @@
   <div class="ac-body">
     <div class="ac-form">
       <div class="ac-field is-wide"><label class="ac-label">Name</label><div class="ac-input is-invalid is-empty">&nbsp;</div><span class="ac-err">{{i alert}}Please fill this in.</span></div>
-      <div class="ac-field"><label class="ac-label">Date</label><div class="ac-input is-invalid is-empty">dd/mm/yyyy{{i calendar}}</div><span class="ac-err">{{i alert}}Please fill this in.</span></div>
+      <div class="ac-field"><label class="ac-label">Date</label><div class="ac-input is-invalid is-empty">mm/dd/yyyy{{i calendar}}</div><span class="ac-err">{{i alert}}Please fill this in.</span></div>
       <div class="ac-field"><label class="ac-label">Guests <small>optional</small></label><div class="ac-input ac-num">2</div></div>
       <div class="ac-field is-wide"><label class="ac-label">Area <small>optional</small></label><div class="ac-input is-empty">Please choose{{i chevrons}}</div></div>
       <div class="ac-setrow is-wide"><label class="ac-label">High chair needed</label><span class="ac-switch"></span></div>
@@ -36,7 +36,7 @@
       <div class="ac-field is-wide"><label class="ac-label">Steps to reproduce</label><div class="ac-input is-area is-empty">&nbsp;</div><span class="ac-help">Numbered steps work best</span></div>
       <div class="ac-field is-wide"><label class="ac-label">Contact email</label><div class="ac-input">mia@example.org</div></div>
       <div class="ac-field"><label class="ac-label">Severity <small>optional</small></label><div class="ac-input">Normal{{i chevrons}}</div></div>
-      <div class="ac-field"><label class="ac-label">First seen at <small>optional</small></label><div class="ac-input ac-num">14:05{{i clock}}</div></div>
+      <div class="ac-field"><label class="ac-label">First seen at <small>optional</small></label><div class="ac-input ac-num">02:05 PM{{i clock}}</div></div>
       <div class="ac-field"><label class="ac-label">Users affected <small>optional</small></label><div class="ac-input ac-num">12<span class="unit">users</span></div></div>
     </div>
   </div>
@@ -57,7 +57,7 @@
   {{receipt check|Book a table — Name: Mia Berger · Date: Sat 21 Nov 2026 · Guests: 2 · High chair needed: no}}
 </section>
 @rationale
-A form is a set of labelled fields, so the label sits directly above its field and short fields share a row. The numbered rail and tick badges on the left are gone: fields are not steps, and the footer already counts what is still required. The button is filled from the start, because pressing it is how you find out what is missing. Once sent, the fields turn into a plain summary instead of greyed-out inputs.
+Labels sit directly above their fields and short fields share a row. The button is filled from the start, because pressing it is how you find out what is missing. Once sent, the fields turn into a plain summary.
 @removed
 - The numbered rail with a tick per filled field: a second progress display next to the footer count.
 - The row of dashes above "0 of 2 required filled"; the sentence says it.

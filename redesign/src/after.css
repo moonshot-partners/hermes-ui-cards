@@ -60,6 +60,7 @@
   transition:background .15s var(--ac-ease),transform .1s var(--ac-ease)}
 .ac-btn:active{transform:scale(.97)}
 .ac-btn.is-primary{background:var(--ac-accent);color:var(--ac-on-accent)}
+.ac-btn.is-tinted{background:var(--ac-accent-tint);color:var(--ac-accent-ink);font-weight:600}
 .ac-btn.is-destructive{background:color-mix(in srgb,var(--ac-red) 14%,transparent);color:var(--ac-red);font-weight:600}
 .ac-btn.is-plain{background:transparent;color:var(--ac-accent-ink);padding:0 6px}
 .ac-btn.is-plain.is-quiet{color:var(--ac-label-2)}
@@ -181,7 +182,7 @@
 
 /* ── per card ── */
 /* compare */
-.ac-cmp{display:grid;grid-template-columns:minmax(88px,.62fr) repeat(var(--n),minmax(0,1fr));font-size:13px;line-height:18px;position:relative}
+.ac-cmp{display:grid;grid-template-columns:minmax(96px,.8fr) repeat(var(--n),minmax(0,1fr));font-size:13px;line-height:18px;position:relative}
 .ac-cmp>div{padding:9px 10px;border-top:1px solid var(--ac-sep);display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
 .ac-cmp>.is-h{border-top:0;flex-direction:column;align-items:flex-start;gap:2px;padding-top:12px;padding-bottom:12px}
 .ac-cmp>.is-l{color:var(--ac-label-3);padding-left:0}
@@ -304,7 +305,7 @@ li:hover>.ctl .ac-reveal,.ac-row:hover .ac-reveal,.is-hover .ac-reveal{opacity:1
 @container (max-width:440px){
   .ac-form,.ac-calc{grid-template-columns:1fr}
   .ac-cols{columns:1}
-  .ac-foot .ac-btn.is-primary,.ac-foot .ac-btn.is-destructive{flex:1}
+  .ac-foot .ac-btn.is-primary,.ac-foot .ac-btn.is-tinted,.ac-foot .ac-btn.is-destructive{flex:1}
   .ac-kv{grid-template-columns:1fr}.ac-kv dd{text-align:left;margin-bottom:4px}
 }
 @media (prefers-reduced-motion:reduce){.ac,.ac *{transition:none!important;animation:none!important}}
