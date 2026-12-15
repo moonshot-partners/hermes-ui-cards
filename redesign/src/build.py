@@ -7,7 +7,7 @@ before.json holds the current cards as the real plugin draws them (see snap.mjs)
 cards/*.html hold the proposal, one file per card type, each state written once and
 stamped into a light and a dark frame by the board.
 """
-import html, json, pathlib, re
+import html, json, pathlib, re, sys
 
 SRC = pathlib.Path(__file__).parent
 OUT = SRC.parent / 'board.html'
@@ -88,7 +88,15 @@ def parse_card(path):
 
 
 def main():
-    before = json.loads((SRC / 'before.json').read_text())
+    # --verify CAPTURE.json OUT.html: the same board with the left column drawn from a fresh
+    # capture of the plugin (snap.mjs), to compare the shipped cards with the proposal frames.
+    global OUT
+    verify = '--verify' in sys.argv
+    src_before = SRC / 'before.json'
+    if verify:
+        i = sys.argv.index('--verify')
+        src_before, OUT = pathlib.Path(sys.argv[i + 1]), pathlib.Path(sys.argv[i + 2])
+    before = json.loads(src_before.read_text())
     cards = [parse_card(p) for p in sorted((SRC / 'cards').glob('*.html'))]
     host_css = (SRC / 'host.css').read_text()
     page = (SRC / 'board.tpl.html').read_text()
@@ -120,7 +128,7 @@ def main():
             f'<section class="card-sec" id="{t}"><header class="card-head"><span class="no">{n:02d}</span>'
             f'<div><h2>{t}</h2><p class="does">{html.escape(card["does"])}</p></div>'
             f'<dl><dt>Hermes gets</dt><dd>{html.escape(card["gets"])}</dd></dl></header>'
-            f'<div class="cols-head"><span></span><span>Before <em>today, drawn by the shipped plugin</em></span><span>After <em>proposal</em></span></div>'
+            f'<div class="cols-head"><span></span><span>{"Plugin <em>as built now</em>" if verify else "Before <em>today, drawn by the shipped plugin</em>"}</span><span>After <em>proposal</em></span></div>'
             + ''.join(rows) +
             f'<div class="why"><div><h3>Why</h3><p>{html.escape(card["rationale"].strip())}</p></div>'
             f'<div><h3>Removed, and why</h3><ul>{removed}</ul></div></div></section>')

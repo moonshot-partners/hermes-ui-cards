@@ -40,5 +40,9 @@ for (const [type_, card] of Object.entries(variants)) {
   resetHost()
   try { const m = await mount(toolResult(card)); const f = freeze(m.container); f.styles.forEach(x => css.add(x)); out[type_].variant = f.html; await m.unmount() } catch (e) { console.log(type_, 'variant FAIL', e.message) }
 }
-fs.writeFileSync(new URL('./before.json', import.meta.url), JSON.stringify({ css: [...css], cards: out }))
+// before.json is the frozen "before" of the board (plugin as of main, baf6af4). It is only
+// rewritten on request; a capture of the current plugin goes to the path given as argument.
+const target = process.argv[2]
+if (!target) { console.error('usage: snap.mjs <out.json>   (redesign/src/before.json is frozen; pass it explicitly to overwrite)'); process.exit(2) }
+fs.writeFileSync(target, JSON.stringify({ css: [...css], cards: out }))
 console.log('css blocks', css.size, [...css].map(c => c.length))
