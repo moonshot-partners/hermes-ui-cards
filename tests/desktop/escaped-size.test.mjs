@@ -40,7 +40,7 @@ test('flashcards: the real Send result of 13 @mention fronts marked Again for th
   const view = await mount(toolResult({ type: 'flashcards', title: 'Practise', cards: Array.from({ length: 13 }, () => ({ front: '@alice ' + 'x'.repeat(281), back: 'B' })) }))
   for (let i = 0; i < 39; i++) {
     await click(buttonByText(view.container, 'Show answer'))
-    await click(buttonByText(view.container, '↺ Again'))
+    await click(buttonByText(view.container, 'Again'))
   }
   await click(buttonByText(view.container, 'Send result'))
   assert.equal(testHost.submissions.length, 1, 'sent, not refused as too long')

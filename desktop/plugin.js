@@ -1808,6 +1808,7 @@ const ICON_PATHS = {
   alert: ['M8 2.5 14 13H2z', 'M8 6.5v3', 'M8 11.2v.1'],
   picture: ['M2.75 3.75h10.5v8.5H2.75z', 'm2.75 10.5 3-3 2.5 2.5 1.75-1.75 3.25 3', 'M10.25 6.25v.01'],
   undo: ['M5.5 4.5 3 7l2.5 2.5', 'M3 7h6.5a3 3 0 0 1 0 6H7'],
+  again: ['M3 8a5 5 0 1 0 1.6-3.7', 'M3 3v3h3'],
   plus: ['M8 3.5v9M3.5 8h9'],
   octagon: ['M5.6 2h4.8L14 5.6v4.8L10.4 14H5.6L2 10.4V5.6z', 'M8 5.2v3.3', 'M8 10.8v.1'],
   shield: ['M8 1.75 3 3.5v4c0 3.1 2.1 5.4 5 6.75 2.9-1.35 5-3.65 5-6.75v-4z', 'm5.75 8 1.6 1.6 2.9-3.2'],
@@ -5954,45 +5955,46 @@ Object.assign(STRINGS.de, {
   rDecisionNone: 'Keine Rangfolge: alle Gewichte sind 0'
 })
 
+// Two halves, cause and effect: the weights you set and the ranking that follows. Only the
+// leader's bar takes the accent, so first place shows before a number is read.
 const DECISION_CSS = `
-.huic[data-card-type="decision"] .huic-dec-section{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:2px;min-width:0}
-.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 4px;padding:0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr) 3ch;align-items:center;gap:4px 12px;padding:4px 0}
-.huic[data-card-type="decision"] .huic-dec-crit-label{font-weight:500;min-width:0}
-.huic[data-card-type="decision"] .huic-dec-crit-val{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:var(--huic-accent)}
-.huic[data-card-type="decision"] .huic-dec-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:8px 0;padding:0;border-radius:999px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--ui-bg-quaternary) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
-.huic[data-card-type="decision"] .huic-dec-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent);transition:transform .1s}
-.huic[data-card-type="decision"] .huic-dec-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent)}
+.huic[data-card-type="decision"] .huic-dec-section{margin:0;padding:0;border:0;display:flex;flex-direction:column;min-width:0}
+.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 8px;padding:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,14fr) 2ch;align-items:center;gap:0 12px;min-height:30px}
+.huic[data-card-type="decision"] .huic-dec-crit-label{min-width:0}
+.huic[data-card-type="decision"] .huic-dec-crit-val{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;color:var(--huic-label-2)}
+.huic[data-card-type="decision"] .huic-dec-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:9px 0;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
+.huic[data-card-type="decision"] .huic-dec-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08);transition:transform .1s var(--huic-ease)}
+.huic[data-card-type="decision"] .huic-dec-range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08)}
 .huic[data-card-type="decision"] .huic-dec-range::-moz-range-track{background:transparent}
-.huic[data-card-type="decision"] .huic-dec-range:hover:not(:disabled)::-webkit-slider-thumb{transform:scale(1.12)}
+.huic[data-card-type="decision"] .huic-dec-range:active:not(:disabled)::-webkit-slider-thumb{transform:scale(1.08)}
 .huic[data-card-type="decision"] .huic-dec-range:disabled{cursor:default}
-.huic[data-card-type="decision"] .huic-dec-range:focus-visible{outline-offset:6px}
-.huic[data-card-type="decision"] .huic-dec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.huic[data-card-type="decision"] .huic-dec-range:focus-visible{outline-offset:10px}
+.huic[data-card-type="decision"] .huic-dec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill);overflow:hidden}
 .huic[data-card-type="decision"] .huic-dec-list>li{margin:0;padding:0;display:block}
-.huic[data-card-type="decision"] .huic-dec-opt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--ui-stroke-tertiary);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s,border-color .12s}
-.huic[data-card-type="decision"] .huic-dec-opt:hover:not([disabled]){background:var(--ui-control-hover-background)}
+.huic[data-card-type="decision"] .huic-dec-list>li+li{border-top:1px solid var(--huic-line)}
+.huic[data-card-type="decision"] .huic-dec-opt{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:baseline;gap:4px 10px;width:100%;padding:10px 12px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s var(--huic-ease)}
+.huic[data-card-type="decision"] .huic-dec-opt:hover:not([disabled]){background:var(--huic-fill)}
 .huic[data-card-type="decision"] .huic-dec-opt[disabled]{cursor:default}
-.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"]{border-color:var(--huic-accent);background:color-mix(in srgb,var(--huic-accent) 10%,transparent)}
-.huic[data-card-type="decision"] .huic-dec-lead{border-color:color-mix(in srgb,var(--huic-accent) 55%,var(--ui-stroke-tertiary))}
-.huic[data-card-type="decision"] .huic-dec-rank{grid-row:1/3;align-self:start;display:inline-grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1px solid var(--ui-stroke-secondary);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ui-text-tertiary)}
-.huic[data-card-type="decision"] .huic-dec-lead .huic-dec-rank{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent)}
-.huic[data-card-type="decision"] .huic-dec-name{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0;font-weight:600}
-.huic[data-card-type="decision"] .huic-dec-score{font-size:18px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;text-align:right}
-.huic[data-card-type="decision"] .huic-dec-score small{font-size:11px;font-weight:500;color:var(--ui-text-tertiary)}
-.huic[data-card-type="decision"] .huic-dec-lead .huic-dec-score{color:var(--huic-accent)}
-.huic[data-card-type="decision"] .huic-dec-bar{grid-column:2/4;height:6px;border-radius:999px;background:var(--ui-bg-quaternary);overflow:hidden;margin-top:2px}
-.huic[data-card-type="decision"] .huic-dec-bar>span{display:block;height:100%;border-radius:999px;background:color-mix(in srgb,var(--huic-accent) 45%,var(--ui-text-tertiary));transition:width .25s ease}
+.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"]{background:var(--huic-accent-tint)}
+.huic[data-card-type="decision"] .huic-dec-opt:focus-visible{outline-offset:-2px;border-radius:var(--huic-r-md)}
+.huic[data-card-type="decision"] .huic-dec-rank{color:var(--huic-label-3);font-variant-numeric:tabular-nums}
+.huic[data-card-type="decision"] .huic-dec-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+.huic[data-card-type="decision"] .huic-dec-lead .huic-dec-name,.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"] .huic-dec-name{font-weight:600}
+.huic[data-card-type="decision"] .huic-dec-tied{color:var(--huic-label-3);font-size:13px;font-weight:400}
+.huic[data-card-type="decision"] .huic-dec-score{font-family:var(--huic-round);font-size:17px;font-weight:600;line-height:20px;font-variant-numeric:tabular-nums;text-align:right}
+.huic[data-card-type="decision"] .huic-dec-score small{font-family:inherit;font-size:12px;font-weight:400;color:var(--huic-label-3)}
+.huic[data-card-type="decision"] .huic-dec-bar{grid-column:2 / -1;height:4px;border-radius:2px;background:var(--huic-fill-2);overflow:hidden}
+.huic[data-card-type="decision"] .huic-dec-bar>span{display:block;height:100%;border-radius:2px;background:var(--huic-label-4);transition:width .35s var(--huic-ease)}
 .huic[data-card-type="decision"] .huic-dec-lead .huic-dec-bar>span{background:var(--huic-accent)}
-.huic[data-card-type="decision"] .huic-dec-note{grid-column:2/4;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="decision"] .huic-dec-warn{margin:0;color:var(--ui-text-tertiary);font-size:12px}
+.huic[data-card-type="decision"] .huic-dec-note{grid-column:2 / -1;color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic[data-card-type="decision"] .huic-dec-warn{margin:0 0 8px;color:var(--huic-label-3);font-size:13px;line-height:18px}
 @container (max-width: 440px){
-  .huic[data-card-type="decision"] .huic-dec-crit{grid-template-columns:minmax(0,1fr) 3ch}
+  .huic[data-card-type="decision"] .huic-dec-crit{grid-template-columns:minmax(0,1fr) 2ch;padding:2px 0}
   .huic[data-card-type="decision"] .huic-dec-crit-label{grid-column:1}
   .huic[data-card-type="decision"] .huic-dec-crit-val{grid-column:2;grid-row:1}
-  .huic[data-card-type="decision"] .huic-dec-range{grid-column:1/3;grid-row:2;margin:4px 0 6px}
-  .huic[data-card-type="decision"] .huic-dec-score{font-size:16px}
+  .huic[data-card-type="decision"] .huic-dec-range{grid-column:1 / 3;grid-row:2;margin:9px 0}
 }
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="decision"] .huic-dec-bar>span,.huic[data-card-type="decision"] .huic-dec-range::-webkit-slider-thumb{transition:none !important}}
 `
 
 function decScoreNumber(value) { return Math.round(value * 10) / 10 }
@@ -6127,9 +6129,10 @@ function DecisionCard({ card, sessionId, display, lang }) {
                     jsx('span', { className: 'huic-dec-rank', 'aria-hidden': true, children: i + 1 }),
                     jsxs('span', { className: 'huic-dec-name', children: [
                       jsx('span', { children: o.label }),
-                      lead ? jsx('span', { className: 'huic-badge huic-best', children: t(lang, 'decLeader') }) : null,
-                      i === 0 && tied ? jsx('span', { className: 'huic-badge', children: t(lang, 'decTied') }) : null,
-                      picked === o.id ? jsx('span', { className: 'huic-badge huic-best', children: `✓ ${t(lang, 'decPicked')}` }) : null
+                      // First place, semibold type and the only accent bar say "leader"; the word stays for screen readers.
+                      lead ? jsx('span', { className: 'huic-sr', children: ` (${t(lang, 'decLeader')})` }) : null,
+                      i === 0 && tied ? jsx('span', { className: 'huic-dec-tied', children: t(lang, 'decTied') }) : null,
+                      picked === o.id ? jsxs('span', { className: 'huic-badge huic-best', children: [jsx('span', { 'aria-hidden': true, children: '✓ ' }), t(lang, 'decPicked')] }) : null
                     ] }),
                     jsxs('span', { className: 'huic-dec-score', 'aria-hidden': true, children: [
                       decScoreText(r.raw, lang), jsx('small', { children: ' /10' })
@@ -6212,33 +6215,33 @@ Object.assign(STRINGS.de, {
   rRanked: 'Meine Reihenfolge: {x}'
 })
 
+// One list, numbered, with the handle at the right edge where reorderable lists on a Mac or
+// iPhone have it. The move buttons fade in on the row in use (hover, keyboard focus, drag) and
+// are always shown on touch; they are only transparent at rest, so they stay in the tab order.
 const RANK_CSS = `
-.huic[data-card-type="rank"] .huic-rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:8px 8px 8px 6px;border:1px solid var(--ui-stroke-tertiary);border-radius:10px;background:var(--ui-chat-surface-background,var(--ui-base,Canvas));transition:border-color .12s,box-shadow .12s}
-.huic[data-card-type="rank"] .huic-rank-item:focus-within{border-color:var(--ui-stroke-secondary)}
-.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag{z-index:2;border-color:var(--huic-accent);box-shadow:0 6px 18px color-mix(in srgb,var(--ui-text-primary) 18%,transparent);transition:none}
-.huic[data-card-type="rank"] .huic-rank-grip{flex:none;display:grid;place-items:center;width:22px;align-self:stretch;margin:-2px 0;border-radius:6px;color:var(--ui-text-quaternary,var(--ui-text-tertiary));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.huic[data-card-type="rank"] .huic-rank-grip:hover{color:var(--ui-text-secondary);background:var(--ui-control-hover-background)}
-.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-grip{cursor:grabbing}
-.huic[data-card-type="rank"] .huic-rank-grip svg{width:12px;height:16px}
-.huic[data-card-type="rank"] .huic-rank-pos{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.huic[data-card-type="rank"] .huic-rank-item[data-pos="1"] .huic-rank-pos{background:var(--huic-accent);color:var(--huic-on-accent)}
-.huic[data-card-type="rank"] .huic-rank-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.huic[data-card-type="rank"] .huic-rank-label{font-weight:500}
-.huic[data-card-type="rank"] .huic-rank-detail{color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity .12s}
+.huic[data-card-type="rank"] .huic-rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill)}
+.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:8px 12px;background:transparent}
+.huic[data-card-type="rank"] .huic-rank-item+.huic-rank-item::before{content:"";position:absolute;top:0;right:0;left:42px;border-top:1px solid var(--huic-line)}
+.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag{z-index:2;border-radius:var(--huic-r-md);background:var(--huic-surface);box-shadow:var(--huic-shadow),0 0 0 1px var(--huic-line);transition:none}
+.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag::before,.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag+.huic-rank-item::before{content:none}
+.huic[data-card-type="rank"] .huic-rank-grip{order:9;flex:none;display:grid;place-items:center;width:24px;align-self:stretch;margin:-4px -4px -4px 0;border-radius:6px;color:var(--huic-label-3);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:color .2s var(--huic-ease)}
+.huic[data-card-type="rank"] .huic-rank-grip:hover{color:var(--ui-text-primary)}
+.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-grip{cursor:grabbing;color:var(--ui-text-primary)}
+.huic[data-card-type="rank"] .huic-rank-grip svg{width:16px;height:16px}
+.huic[data-card-type="rank"] .huic-rank-pos{flex:none;width:20px;text-align:center;color:var(--huic-label-3);font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.huic[data-card-type="rank"] .huic-rank-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.huic[data-card-type="rank"] .huic-rank-detail{color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;gap:2px;opacity:0;transition:opacity .2s var(--huic-ease)}
 .huic[data-card-type="rank"] .huic-rank-item:hover .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-item:focus-within .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-moves{opacity:1}
-@media (hover:none){.huic[data-card-type="rank"] .huic-rank-moves{opacity:1}}
-.huic[data-card-type="rank"] .huic-rank-move{display:grid;place-items:center;width:28px;height:22px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ui-text-secondary);cursor:pointer}
-.huic[data-card-type="rank"] .huic-rank-move:hover:not([aria-disabled="true"]){background:var(--ui-control-hover-background);color:var(--ui-text-primary)}
-.huic[data-card-type="rank"] .huic-rank-move[aria-disabled="true"]{opacity:.3;cursor:default}
-.huic[data-card-type="rank"] .huic-rank-move svg{width:12px;height:12px}
-.huic[data-card-type="rank"] .huic-rank-locked .huic-rank-item{padding-left:10px}
+@media (hover:none),(pointer:coarse){.huic[data-card-type="rank"] .huic-rank-moves{opacity:1}}
+.huic[data-card-type="rank"] .huic-rank-move{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--huic-label-3);cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic[data-card-type="rank"] .huic-rank-move:hover:not([aria-disabled="true"]){background:var(--huic-fill);color:var(--ui-text-primary)}
+.huic[data-card-type="rank"] .huic-rank-move[aria-disabled="true"]{color:var(--huic-label-4);cursor:default}
+.huic[data-card-type="rank"] .huic-rank-move svg{width:16px;height:16px}
 @container (max-width: 440px){
-  .huic[data-card-type="rank"] .huic-rank-item{gap:8px}
-  .huic[data-card-type="rank"] .huic-rank-move{width:32px;height:24px}
+  .huic[data-card-type="rank"] .huic-rank-moves{opacity:1}
+  .huic[data-card-type="rank"] .huic-rank-move{width:32px;height:32px}
 }
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="rank"] .huic-rank-item{transition:none !important}}
 `
 
 // A saved or sent order must be a permutation of the card's items; anything else falls back to the card order.
@@ -6256,12 +6259,6 @@ function rankMoved(order, id, to) {
   return next
 }
 
-function RankChevron({ down }) {
-  return jsx('svg', {
-    viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true,
-    children: jsx('path', { d: down ? 'm2.5 4.5 3.5 3.5 3.5-3.5' : 'm2.5 7.5 3.5-3.5 3.5 3.5', strokeLinecap: 'round', strokeLinejoin: 'round' })
-  })
-}
 
 function RankCard({ card, sessionId, display, lang }) {
   const labelId = useId()
@@ -6418,10 +6415,7 @@ function RankCard({ card, sessionId, display, lang }) {
               interactive ? jsx('div', {
                 className: 'huic-rank-grip', 'aria-hidden': true,
                 onPointerDown: e => dragStart(e, id),
-                children: jsx('svg', {
-                  viewBox: '0 0 12 16', fill: 'currentColor',
-                  children: [3, 8, 13].flatMap(y => [3, 9].map(x => jsx('circle', { cx: x, cy: y, r: 1.3 }, `${x}-${y}`)))
-                })
+                children: jsx(Icon, { name: 'grip' })
               }) : null,
               jsx('span', { className: 'huic-rank-pos', 'aria-hidden': true, children: i + 1 }),
               jsxs('span', { className: 'huic-rank-text', children: [
@@ -6433,13 +6427,13 @@ function RankCard({ card, sessionId, display, lang }) {
                   type: 'button', className: 'huic-rank-move', 'data-move': 'up',
                   'aria-label': t(lang, 'rankMoveUp', { x: item.label }), 'aria-disabled': i === 0 ? 'true' : undefined,
                   onClick: e => { if (i > 0) moveTo(id, i - 1, e) },
-                  children: jsx(RankChevron, {})
+                  children: jsx(Icon, { name: 'up' })
                 }),
                 jsx('button', {
                   type: 'button', className: 'huic-rank-move', 'data-move': 'down',
                   'aria-label': t(lang, 'rankMoveDown', { x: item.label }), 'aria-disabled': i === shown.length - 1 ? 'true' : undefined,
                   onClick: e => { if (i < shown.length - 1) moveTo(id, i + 1, e) },
-                  children: jsx(RankChevron, { down: true })
+                  children: jsx(Icon, { name: 'down' })
                 })
               ] }) : null,
               jsx('span', { className: 'huic-sr', children: t(lang, 'rankRank', { n: i + 1, total: shown.length }) })
@@ -6520,45 +6514,44 @@ Object.assign(STRINGS.de, {
   rHaveAll: 'Alles da für {servings}'
 })
 
+// Set like a page for full hands: ingredient names lead, quantities line up at the right in
+// tabular figures. A ticked ingredient fades back but stays readable (no strike-through).
 const RECIPE_CSS = `
-.huic[data-card-type="recipe"] .huic-rcp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-.huic[data-card-type="recipe"] .huic-rcp-stepper{display:inline-flex;align-items:center;border:1px solid var(--ui-stroke-secondary);border-radius:999px;overflow:hidden}
-.huic[data-card-type="recipe"] .huic-rcp-step{display:grid;place-items:center;width:34px;height:32px;padding:0;border:0;background:transparent;color:var(--ui-text-primary);font:inherit;font-size:18px;line-height:1;cursor:pointer}
-.huic[data-card-type="recipe"] .huic-rcp-step:hover:not([disabled]){background:var(--ui-control-hover-background)}
-.huic[data-card-type="recipe"] .huic-rcp-step[disabled]{opacity:.35;cursor:default}
-.huic[data-card-type="recipe"] .huic-rcp-count{min-width:13ch;padding:0 6px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.huic[data-card-type="recipe"] .huic-rcp-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:6px 0 0;padding:0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-.huic[data-card-type="recipe"] .huic-rcp-h span{letter-spacing:0;text-transform:none;font-weight:400;font-size:12px}
-.huic[data-card-type="recipe"] .huic-rcp-groups{columns:2 250px;column-gap:20px}
-.huic[data-card-type="recipe"] .huic-rcp-group{break-inside:avoid;margin:0 0 8px}
-.huic[data-card-type="recipe"] .huic-rcp-gname{margin:0 0 2px;padding:0 0 3px;border-bottom:1px solid var(--ui-stroke-tertiary);font-size:12px;font-weight:600;color:var(--ui-text-secondary)}
+.huic[data-card-type="recipe"] .huic-rcp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.huic[data-card-type="recipe"] .huic-rcp-stepper{display:inline-flex;align-items:center;height:30px;border-radius:999px;background:var(--huic-fill-2)}
+.huic[data-card-type="recipe"] .huic-rcp-step{display:grid;place-items:center;width:34px;height:30px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ui-text-primary);font:inherit;cursor:pointer;transition:background .2s var(--huic-ease)}
+.huic[data-card-type="recipe"] .huic-rcp-step svg{width:16px;height:16px}
+.huic[data-card-type="recipe"] .huic-rcp-step:hover:not([disabled]){background:var(--huic-fill-2)}
+.huic[data-card-type="recipe"] .huic-rcp-step[disabled]{color:var(--huic-label-4);cursor:default}
+.huic[data-card-type="recipe"] .huic-rcp-count{min-width:86px;padding:0 6px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.huic[data-card-type="recipe"] .huic-rcp-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0;padding:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+.huic[data-card-type="recipe"] .huic-rcp-h span{font-weight:400;font-size:12px;line-height:16px;color:var(--huic-label-3)}
+.huic[data-card-type="recipe"] .huic-rcp-groups{columns:2 230px;column-gap:20px;margin-top:-4px}
+.huic[data-card-type="recipe"] .huic-rcp-group{break-inside:avoid;margin:0 0 12px}
+.huic[data-card-type="recipe"] .huic-rcp-group:last-child{margin-bottom:0}
+.huic[data-card-type="recipe"] .huic-rcp-gname{margin:0 0 4px;padding:0;font-size:12px;line-height:16px;font-weight:600;color:var(--huic-label-2)}
 .huic[data-card-type="recipe"] .huic-rcp-list{list-style:none;margin:0;padding:0}
-.huic[data-card-type="recipe"] .huic-rcp-list>li{margin:0;padding:0;display:block}
-.huic[data-card-type="recipe"] .huic-rcp-ing{display:flex;align-items:flex-start;gap:9px;padding:5px 6px;margin:0 -6px;border-radius:7px;cursor:pointer}
-.huic[data-card-type="recipe"] .huic-rcp-ing:hover:has(input:not(:disabled)){background:var(--ui-control-hover-background)}
+.huic[data-card-type="recipe"] .huic-rcp-list>li{margin:0;padding:0;display:block;border-top:1px solid var(--huic-line)}
+.huic[data-card-type="recipe"] .huic-rcp-list>li:first-child{border-top:0}
+.huic[data-card-type="recipe"] .huic-rcp-ing{display:flex;align-items:flex-start;gap:10px;padding:6px 0;cursor:pointer}
 .huic[data-card-type="recipe"] .huic-rcp-ing:has(input:disabled){cursor:default}
-.huic[data-card-type="recipe"] .huic-rcp-ing input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:16px;height:16px;margin:2px 0 0;border:1.5px solid var(--ui-text-quaternary,var(--huic-line-strong));border-radius:5px;background:transparent;cursor:inherit;transition:background .15s,border-color .15s}
-.huic[data-card-type="recipe"] .huic-rcp-ing input::after{content:"";width:8px;height:4px;border-left:2px solid var(--huic-on-accent);border-bottom:2px solid var(--huic-on-accent);transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .2s var(--huic-ease)}
+.huic[data-card-type="recipe"] .huic-rcp-ing input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:18px;height:18px;margin:1px 0 0;border:1.5px solid var(--huic-line-strong);border-radius:6px;background:transparent;cursor:inherit;transition:background .2s var(--huic-ease),border-color .2s var(--huic-ease)}
+.huic[data-card-type="recipe"] .huic-rcp-ing input::after{content:"";width:9px;height:5px;border-left:2px solid var(--huic-on-accent);border-bottom:2px solid var(--huic-on-accent);transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .2s var(--huic-ease)}
 .huic[data-card-type="recipe"] .huic-rcp-ing:hover input:not(:checked):not(:disabled){border-color:var(--huic-accent)}
 .huic[data-card-type="recipe"] .huic-rcp-ing input:checked{background:var(--huic-accent);border-color:var(--huic-accent)}
 .huic[data-card-type="recipe"] .huic-rcp-ing input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
-.huic[data-card-type="recipe"] .huic-rcp-ing input:disabled{opacity:.7}
-.huic[data-card-type="recipe"] .huic-rcp-qty{flex:none;min-width:7ch;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.huic[data-card-type="recipe"] .huic-rcp-qty{order:3;flex:none;color:var(--huic-label-2);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .huic[data-card-type="recipe"] .huic-rcp-item{min-width:0;flex:1}
-.huic[data-card-type="recipe"] .huic-rcp-note{display:block;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="recipe"] .huic-rcp-ing.huic-rcp-have .huic-rcp-qty,.huic[data-card-type="recipe"] .huic-rcp-ing.huic-rcp-have .huic-rcp-name{color:var(--ui-text-tertiary);text-decoration:line-through;text-decoration-color:var(--ui-text-quaternary,currentColor)}
-.huic[data-card-type="recipe"] .huic-rcp-ing.huic-rcp-have .huic-rcp-note{opacity:.7}
-.huic[data-card-type="recipe"] .huic-rcp-steps{list-style:none;counter-reset:rcp;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.huic[data-card-type="recipe"] .huic-rcp-steps>li{counter-increment:rcp;display:flex;gap:10px;align-items:flex-start;margin:0;padding:0}
-.huic[data-card-type="recipe"] .huic-rcp-steps>li::before{content:counter(rcp);flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
-.huic[data-card-type="recipe"] .huic-rcp-steptext{min-width:0;flex:1;white-space:pre-wrap}
-.huic[data-card-type="recipe"] .huic-rcp-time{flex:none;display:inline-flex;align-items:center;gap:4px;margin-top:1px;color:var(--ui-text-tertiary);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.huic[data-card-type="recipe"] .huic-rcp-time svg{width:11px;height:11px}
+.huic[data-card-type="recipe"] .huic-rcp-note{display:block;color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic[data-card-type="recipe"] .huic-rcp-ing.huic-rcp-have .huic-rcp-qty,.huic[data-card-type="recipe"] .huic-rcp-ing.huic-rcp-have .huic-rcp-name{color:var(--huic-label-3)}
+.huic[data-card-type="recipe"] .huic-rcp-steps{list-style:none;counter-reset:rcp;margin:-4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.huic[data-card-type="recipe"] .huic-rcp-steps>li{counter-increment:rcp;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:baseline;margin:0;padding:0}
+.huic[data-card-type="recipe"] .huic-rcp-steps>li::before{content:counter(rcp);text-align:center;color:var(--huic-label-3);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.huic[data-card-type="recipe"] .huic-rcp-steptext{min-width:0;white-space:pre-wrap}
+.huic[data-card-type="recipe"] .huic-rcp-time{color:var(--huic-label-3);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @container (max-width: 440px){
   .huic[data-card-type="recipe"] .huic-rcp-groups{columns:1}
-  .huic[data-card-type="recipe"] .huic-rcp-step{width:40px;height:38px}
-  .huic[data-card-type="recipe"] .huic-rcp-steps>li{flex-wrap:wrap}
-  .huic[data-card-type="recipe"] .huic-rcp-steps>li .huic-rcp-time{margin-left:32px;margin-top:0}
+  .huic[data-card-type="recipe"] .huic-rcp-step{width:40px}
 }
 `
 
@@ -6671,14 +6664,15 @@ function RecipeCard({ card, sessionId, display, lang }) {
   })
 
   return jsx(Shell, {
-    card, display, labelId, title: card.title,
+    // Answered: the servings are a fact, not a control, so they move under the title as text.
+    card, display, labelId, title: card.title, subtitle: interactive ? undefined : rcpServingsText(servings, lang),
     children: [
       jsx('style', { children: RECIPE_CSS }),
-      jsxs('div', { className: 'huic-rcp-bar', role: 'group', 'aria-label': t(lang, 'rcpServings'), children: [
+      !interactive ? null : jsxs('div', { className: 'huic-rcp-bar', role: 'group', 'aria-label': t(lang, 'rcpServings'), children: [
         jsxs('div', { className: 'huic-rcp-stepper', children: [
-          jsx('button', { type: 'button', className: 'huic-rcp-step', 'aria-label': t(lang, 'rcpFewer'), disabled: !interactive || servings <= 1, onClick: () => setServings(servings - 1), children: '−' }),
+          jsx('button', { type: 'button', className: 'huic-rcp-step', 'aria-label': t(lang, 'rcpFewer'), disabled: !interactive || servings <= 1, onClick: () => setServings(servings - 1), children: jsx(Icon, { name: 'minus' }) }),
           jsx('output', { className: 'huic-rcp-count', 'aria-live': 'polite', children: rcpServingsText(servings, lang) }),
-          jsx('button', { type: 'button', className: 'huic-rcp-step', 'aria-label': t(lang, 'rcpMore'), disabled: !interactive || servings >= 50, onClick: () => setServings(servings + 1), children: '+' })
+          jsx('button', { type: 'button', className: 'huic-rcp-step', 'aria-label': t(lang, 'rcpMore'), disabled: !interactive || servings >= 50, onClick: () => setServings(servings + 1), children: jsx(Icon, { name: 'plus' }) })
         ] }),
         servings !== card.servings && interactive
           ? jsx(Btn, { variant: 'ghost', onClick: () => setServings(card.servings), children: t(lang, 'rcpOriginal', { n: card.servings }) })
@@ -6709,9 +6703,6 @@ function RecipeCard({ card, sessionId, display, lang }) {
       card.steps && card.steps.length ? jsx('ol', { className: 'huic-rcp-steps', children: card.steps.map((s, i) => jsxs('li', { children: [
         jsx('span', { className: 'huic-rcp-steptext', children: s.text }),
         s.minutes ? jsxs('span', { className: 'huic-rcp-time', children: [
-          jsxs('svg', { viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, 'aria-hidden': true, children: [
-            jsx('circle', { cx: 6, cy: 6.5, r: 4.3 }), jsx('path', { d: 'M6 4.2v2.5l1.5 1M4.5 1h3', strokeLinecap: 'round' })
-          ] }),
           rcpMinutes(s.minutes, lang)
         ] }) : null
       ] }, i)) }) : null
@@ -6823,43 +6814,33 @@ Object.assign(STRINGS.de, {
 
 const FLASH_ROUNDS = 3
 
+// The one card that is an object: a soft panel with the word large in the middle. Flipping
+// tints it and keeps the question small above the answer. Position sits beside the title, the
+// buttons in the footer like on every other card.
 const FLASH_CSS = `
-.huic[data-card-type="flashcards"] .huic-fc-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:0;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="flashcards"] .huic-fc-meta b{color:var(--ui-text-secondary);font-weight:600}
-.huic[data-card-type="flashcards"] .huic-fc-counts{display:flex;gap:10px}
-.huic[data-card-type="flashcards"] .huic-fc-scene{position:relative;perspective:1400px;margin:6px 0 10px}
-.huic[data-card-type="flashcards"] .huic-fc-scene::before,.huic[data-card-type="flashcards"] .huic-fc-scene::after{content:"";position:absolute;left:10px;right:10px;top:0;bottom:-6px;border:1px solid var(--ui-stroke-tertiary);border-radius:16px;background:var(--ui-chat-surface-background,var(--ui-base,Canvas));display:none}
-.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="2"]::before,.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::before,.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::after{display:block}
-.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::after{left:20px;right:20px;bottom:-12px}
-.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::before{bottom:-6px}
-.huic[data-card-type="flashcards"] .huic-fc{position:relative;z-index:1;display:grid;width:100%;min-height:200px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.75,.25,1);animation:huic-fc-in .22s ease-out;border-radius:16px;-webkit-tap-highlight-color:transparent}
+.huic[data-card-type="flashcards"] .huic-fc-meta{margin:0}
+.huic[data-card-type="flashcards"] .huic-fc-counts{display:inline}
+.huic[data-card-type="flashcards"] .huic-fc-scene{position:relative;perspective:1400px}
+.huic[data-card-type="flashcards"] .huic-fc{position:relative;z-index:1;display:grid;width:100%;min-height:168px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s var(--huic-ease);animation:huic-fc-in .2s var(--huic-ease);border-radius:var(--huic-r-group);text-align:center}
 .huic[data-card-type="flashcards"] .huic-fc[data-flipped="true"]{transform:rotateY(180deg)}
-.huic[data-card-type="flashcards"] .huic-fc-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;padding:34px 22px 22px;border:1px solid var(--ui-stroke-secondary);border-radius:16px;background:var(--ui-chat-surface-background,var(--ui-base,Canvas));text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 3px color-mix(in srgb,var(--ui-text-primary) 10%,transparent)}
-.huic[data-card-type="flashcards"] .huic-fc-back{transform:rotateY(180deg);border-color:color-mix(in srgb,var(--huic-accent) 45%,var(--ui-stroke-secondary));background:color-mix(in srgb,var(--huic-accent) 7%,var(--ui-chat-surface-background,var(--ui-base,Canvas)))}
-.huic[data-card-type="flashcards"] .huic-fc-tag{position:absolute;top:12px;left:0;right:0;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-.huic[data-card-type="flashcards"] .huic-fc-back .huic-fc-tag{color:var(--huic-accent)}
-.huic[data-card-type="flashcards"] .huic-fc-text{margin:0;font-size:22px;font-weight:600;line-height:1.3;white-space:pre-wrap}
-.huic[data-card-type="flashcards"] .huic-fc-back .huic-fc-text{font-weight:500}
-.huic[data-card-type="flashcards"] .huic-fc-long .huic-fc-text{font-size:15px;font-weight:500}
-.huic[data-card-type="flashcards"] .huic-fc-hinttext{margin:0;color:var(--ui-text-secondary);font-size:13px;font-style:italic;white-space:pre-wrap}
-.huic[data-card-type="flashcards"] .huic-fc-flipmark{position:absolute;right:12px;bottom:9px;color:var(--ui-text-quaternary,var(--ui-text-tertiary));font-size:11px}
-.huic[data-card-type="flashcards"] .huic-fc-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.huic[data-card-type="flashcards"] .huic-fc-actions .huic-btn{flex:1 1 0;min-width:120px;max-width:240px;padding:9px 14px}
-.huic[data-card-type="flashcards"] .huic-fc-keys{margin:6px 0 0;text-align:center;color:var(--ui-text-tertiary);font-size:11.5px}
-.huic[data-card-type="flashcards"] .huic-fc-score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:2px 0 0}
-.huic[data-card-type="flashcards"] .huic-fc-big{font-size:30px;font-weight:700;line-height:1.1;color:var(--huic-accent-ink);font-variant-numeric:tabular-nums}
+.huic[data-card-type="flashcards"] .huic-fc-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:24px;border-radius:var(--huic-r-group);background:var(--huic-fill);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
+.huic[data-card-type="flashcards"] .huic-fc-back{transform:rotateY(180deg);background:var(--huic-accent-tint)}
+.huic[data-card-type="flashcards"] .huic-fc-q{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="flashcards"] .huic-fc-text{margin:0;font-size:22px;font-weight:600;line-height:28px;letter-spacing:-.012em;white-space:pre-wrap}
+.huic[data-card-type="flashcards"] .huic-fc-long .huic-fc-text{font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.006em}
+.huic[data-card-type="flashcards"] .huic-fc-hinttext{margin:6px 0 0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="flashcards"] .huic-fc-score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0}
+.huic[data-card-type="flashcards"] .huic-fc-big{font-family:var(--huic-round);font-size:34px;font-weight:600;line-height:40px;letter-spacing:.004em;font-variant-numeric:tabular-nums}
 .huic[data-card-type="flashcards"] .huic-fc-allknown{display:flex;align-items:center;gap:6px;margin:0}
-.huic[data-card-type="flashcards"] .huic-fc-allknown .huic-ico{color:var(--ui-green,var(--huic-accent));stroke-width:2}
-.huic[data-card-type="flashcards"] .huic-fc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.huic[data-card-type="flashcards"] .huic-fc-list li{display:flex;gap:8px;align-items:baseline;margin:0;padding:6px 10px;border:1px solid var(--ui-stroke-tertiary);border-radius:9px}
-.huic[data-card-type="flashcards"] .huic-fc-list li>span:first-child{flex:none;color:var(--ui-text-tertiary);font-weight:700}
-.huic[data-card-type="flashcards"] .huic-fc-list li small{display:block;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="flashcards"] .huic-fc-h{margin:2px 0 0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-@keyframes huic-fc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.huic[data-card-type="flashcards"] .huic-fc-allknown .huic-ico{color:var(--huic-green-ink);stroke-width:2}
+.huic[data-card-type="flashcards"] .huic-fc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill)}
+.huic[data-card-type="flashcards"] .huic-fc-list li{display:flex;flex-direction:column;margin:0;padding:8px 12px}
+.huic[data-card-type="flashcards"] .huic-fc-list li+li{border-top:1px solid var(--huic-line)}
+.huic[data-card-type="flashcards"] .huic-fc-list li small{display:block;color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="flashcards"] .huic-fc-h{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+@keyframes huic-fc-in{from{opacity:0}to{opacity:1}}
 @container (max-width: 440px){
-  .huic[data-card-type="flashcards"] .huic-fc-text{font-size:19px}
-  .huic[data-card-type="flashcards"] .huic-fc-face{padding:32px 16px 20px}
-  .huic[data-card-type="flashcards"] .huic-fc-actions .huic-btn{min-width:0}
+  .huic[data-card-type="flashcards"] .huic-fc-face{padding:20px 16px}
 }
 @media (prefers-reduced-motion: reduce){
   .huic[data-card-type="flashcards"] .huic-fc{transition:none !important;animation:none !important;transform:none !important}
@@ -6909,12 +6890,13 @@ function flashCleanState(card, saved) {
   return flashInit(card)
 }
 
-function FlashFace({ kind, text, hint, lang, long }) {
+function FlashFace({ kind, text, question, hint, long }) {
   return jsxs('div', {
     className: cx('huic-fc-face', kind === 'front' ? 'huic-fc-front' : 'huic-fc-back', long && 'huic-fc-long'),
     'aria-hidden': true,
     children: [
-      jsx('span', { className: 'huic-fc-tag', children: t(lang, kind === 'front' ? 'flashFront' : 'flashBack') }),
+      // The back keeps the question small above the answer. Which side is up is in the card's aria-label.
+      question ? jsx('p', { className: 'huic-fc-q', children: question }) : null,
       jsx('p', { className: 'huic-fc-text', children: text }),
       hint ? jsx('p', { className: 'huic-fc-hinttext', children: hint }) : null
     ]
@@ -6994,17 +6976,26 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
   const roundDone = state.roundTotal - state.queue.length
   const long = !done && ([...cur.front].length > 80 || [...cur.back].length > 80)
 
-  const study = done ? null : [
-    jsxs('p', { className: 'huic-fc-meta', children: [
-      jsxs('span', { children: [
-        state.round > 1 ? jsx('b', { children: `${t(lang, 'flashRound', { n: state.round, max: FLASH_ROUNDS })} · ` }) : null,
-        t(lang, 'flashCardOf', { n: roundDone + 1, total: state.roundTotal })
-      ] }),
-      jsxs('span', { className: 'huic-fc-counts', children: [
-        jsx('span', { children: `✓ ${t(lang, 'flashKnownCount', { n: known.length })}` }),
-        state.again.length ? jsx('span', { children: `↺ ${t(lang, 'flashAgainCount', { n: state.again.length })}` }) : null
+  // Position beside the title; the tally and the buttons in the footer.
+  const position = done ? null : jsxs('span', { className: 'huic-fc-meta', children: [
+    state.round > 1 ? `${t(lang, 'flashRound', { n: state.round, max: FLASH_ROUNDS })} · ` : null,
+    t(lang, 'flashCardOf', { n: roundDone + 1, total: state.roundTotal })
+  ] })
+  const tally = done ? null : jsxs('span', { className: 'huic-fc-counts', children: [
+    t(lang, 'flashKnownCount', { n: known.length }),
+    state.again.length ? ` · ${t(lang, 'flashAgainCount', { n: state.again.length })}` : null
+  ] })
+  const studyActions = done ? null : flipped
+    ? jsxs(Fragment, { children: [
+        jsx(Btn, { onClick: () => answer(false), children: jsxs(Fragment, { children: [jsx(Icon, { name: 'again' }), t(lang, 'flashAgain')] }) }),
+        jsx(Btn, { variant: 'primary', onClick: () => answer(true), children: jsxs(Fragment, { children: [jsx(Icon, { name: 'check' }), t(lang, 'flashKnew')] }) })
       ] })
-    ] }),
+    : jsxs(Fragment, { children: [
+        cur.hint && !hintOpen ? jsx(Btn, { variant: 'plain', onClick: showHint, children: t(lang, 'flashHint') }) : null,
+        jsx(Btn, { variant: 'primary', onClick: flip, children: t(lang, 'flashFlip') })
+      ] })
+
+  const study = done ? null : [
     jsx('div', {
       className: 'huic-progress', role: 'progressbar', 'aria-label': progressLabel,
       'aria-valuemin': 0, 'aria-valuemax': n, 'aria-valuenow': known.length,
@@ -7018,25 +7009,12 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
         'aria-label': flipped ? `${t(lang, 'flashBack')}: ${cur.back}. ${t(lang, 'flashFlipHint')}` : `${t(lang, 'flashFront')}: ${cur.front}. ${hintOpen && cur.hint ? `${t(lang, 'flashHintIs', { x: cur.hint })}. ` : ''}${t(lang, 'flashFlipHint')}`,
         onClick: flip, onKeyDown: onCardKey,
         children: [
-          jsx(FlashFace, { kind: 'front', text: cur.front, hint: hintOpen ? cur.hint : null, lang, long }),
-          jsx(FlashFace, { kind: 'back', text: cur.back, lang, long })
+          jsx(FlashFace, { kind: 'front', text: cur.front, hint: hintOpen ? cur.hint : null, long }),
+          jsx(FlashFace, { kind: 'back', text: cur.back, question: long ? null : cur.front, long })
         ]
       }, `${current}-${state.round}`)
     }),
-    jsx('div', { className: 'huic-sr', role: 'status', 'aria-live': 'polite', children: announce }),
-    jsx('div', {
-      className: 'huic-fc-actions',
-      children: flipped
-        ? jsxs(Fragment, { children: [
-            jsx(Btn, { onClick: () => answer(false), children: `↺ ${t(lang, 'flashAgain')}` }),
-            jsx(Btn, { variant: 'primary', onClick: () => answer(true), children: `✓ ${t(lang, 'flashKnew')}` })
-          ] })
-        : jsxs(Fragment, { children: [
-            cur.hint && !hintOpen ? jsx(Btn, { variant: 'ghost', onClick: showHint, children: t(lang, 'flashHint') }) : null,
-            jsx(Btn, { variant: 'primary', onClick: flip, children: t(lang, 'flashFlip') })
-          ] })
-    }),
-    jsx(KeyHint, { as: 'p', className: 'huic-fc-keys', text: t(lang, 'flashKeys') })
+    jsx('div', { className: 'huic-sr', role: 'status', 'aria-live': 'polite', children: announce })
   ]
 
   const practise = [...again].sort((a, b) => a - b)
@@ -7054,8 +7032,7 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
       ? jsxs('div', { children: [
           jsx('h4', { className: 'huic-fc-h', children: t(lang, 'flashPractise') }),
           jsx('ul', { className: 'huic-fc-list', children: practise.slice(0, 8).map(i => jsxs('li', { children: [
-            jsx('span', { 'aria-hidden': true, children: '↺' }),
-            jsxs('span', { children: [card.cards[i].front, jsx('small', { children: card.cards[i].back })] })
+            jsx('span', { children: card.cards[i].front }), jsx('small', { children: card.cards[i].back })
           ] }, i)) }),
           practise.length > 8 ? jsx('p', { className: 'huic-sub', children: t(lang, 'flashMore', { n: practise.length - 8 }) }) : null
         ] })
@@ -7063,14 +7040,14 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
   ] : null
 
   return jsx(Shell, {
-    card, display, labelId, title: card.title,
+    card, display, labelId, title: card.title, aside: position,
     children: jsxs(Fragment, { children: [jsx('style', { children: FLASH_CSS }), ...(invalidSent ? [jsx('p', { role: 'status', children: t(lang, 'flashInvalid') })] : done ? result : study)] }),
     footer: done && ans.showActions ? jsx(Footer, {
       children: jsxs(Fragment, { children: [
         jsx(Btn, { variant: 'ghost', onClick: restart, children: t(lang, 'flashRestart') }),
         jsx(Btn, { ref: sendRef, variant: 'primary', onClick: send, children: t(lang, 'flashSend') })
       ] })
-    }) : null,
+    }) : !done && !invalidSent ? jsx(Footer, { hint: tally, keys: t(lang, 'flashKeys'), children: studyActions }) : null,
     after: ans.status
   })
 }

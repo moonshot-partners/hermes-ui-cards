@@ -43,45 +43,46 @@ Object.assign(STRINGS.de, {
   rDecisionNone: 'Keine Rangfolge: alle Gewichte sind 0'
 })
 
+// Two halves, cause and effect: the weights you set and the ranking that follows. Only the
+// leader's bar takes the accent, so first place shows before a number is read.
 const DECISION_CSS = `
-.huic[data-card-type="decision"] .huic-dec-section{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:2px;min-width:0}
-.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 4px;padding:0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr) 3ch;align-items:center;gap:4px 12px;padding:4px 0}
-.huic[data-card-type="decision"] .huic-dec-crit-label{font-weight:500;min-width:0}
-.huic[data-card-type="decision"] .huic-dec-crit-val{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:var(--huic-accent)}
-.huic[data-card-type="decision"] .huic-dec-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:8px 0;padding:0;border-radius:999px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--ui-bg-quaternary) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
-.huic[data-card-type="decision"] .huic-dec-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent);transition:transform .1s}
-.huic[data-card-type="decision"] .huic-dec-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent)}
+.huic[data-card-type="decision"] .huic-dec-section{margin:0;padding:0;border:0;display:flex;flex-direction:column;min-width:0}
+.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 8px;padding:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,14fr) 2ch;align-items:center;gap:0 12px;min-height:30px}
+.huic[data-card-type="decision"] .huic-dec-crit-label{min-width:0}
+.huic[data-card-type="decision"] .huic-dec-crit-val{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;color:var(--huic-label-2)}
+.huic[data-card-type="decision"] .huic-dec-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:9px 0;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
+.huic[data-card-type="decision"] .huic-dec-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08);transition:transform .1s var(--huic-ease)}
+.huic[data-card-type="decision"] .huic-dec-range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08)}
 .huic[data-card-type="decision"] .huic-dec-range::-moz-range-track{background:transparent}
-.huic[data-card-type="decision"] .huic-dec-range:hover:not(:disabled)::-webkit-slider-thumb{transform:scale(1.12)}
+.huic[data-card-type="decision"] .huic-dec-range:active:not(:disabled)::-webkit-slider-thumb{transform:scale(1.08)}
 .huic[data-card-type="decision"] .huic-dec-range:disabled{cursor:default}
-.huic[data-card-type="decision"] .huic-dec-range:focus-visible{outline-offset:6px}
-.huic[data-card-type="decision"] .huic-dec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.huic[data-card-type="decision"] .huic-dec-range:focus-visible{outline-offset:10px}
+.huic[data-card-type="decision"] .huic-dec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill);overflow:hidden}
 .huic[data-card-type="decision"] .huic-dec-list>li{margin:0;padding:0;display:block}
-.huic[data-card-type="decision"] .huic-dec-opt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 10px;width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--ui-stroke-tertiary);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .12s,border-color .12s}
-.huic[data-card-type="decision"] .huic-dec-opt:hover:not([disabled]){background:var(--ui-control-hover-background)}
+.huic[data-card-type="decision"] .huic-dec-list>li+li{border-top:1px solid var(--huic-line)}
+.huic[data-card-type="decision"] .huic-dec-opt{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:baseline;gap:4px 10px;width:100%;padding:10px 12px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s var(--huic-ease)}
+.huic[data-card-type="decision"] .huic-dec-opt:hover:not([disabled]){background:var(--huic-fill)}
 .huic[data-card-type="decision"] .huic-dec-opt[disabled]{cursor:default}
-.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"]{border-color:var(--huic-accent);background:color-mix(in srgb,var(--huic-accent) 10%,transparent)}
-.huic[data-card-type="decision"] .huic-dec-lead{border-color:color-mix(in srgb,var(--huic-accent) 55%,var(--ui-stroke-tertiary))}
-.huic[data-card-type="decision"] .huic-dec-rank{grid-row:1/3;align-self:start;display:inline-grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1px solid var(--ui-stroke-secondary);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ui-text-tertiary)}
-.huic[data-card-type="decision"] .huic-dec-lead .huic-dec-rank{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent)}
-.huic[data-card-type="decision"] .huic-dec-name{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0;font-weight:600}
-.huic[data-card-type="decision"] .huic-dec-score{font-size:18px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;text-align:right}
-.huic[data-card-type="decision"] .huic-dec-score small{font-size:11px;font-weight:500;color:var(--ui-text-tertiary)}
-.huic[data-card-type="decision"] .huic-dec-lead .huic-dec-score{color:var(--huic-accent)}
-.huic[data-card-type="decision"] .huic-dec-bar{grid-column:2/4;height:6px;border-radius:999px;background:var(--ui-bg-quaternary);overflow:hidden;margin-top:2px}
-.huic[data-card-type="decision"] .huic-dec-bar>span{display:block;height:100%;border-radius:999px;background:color-mix(in srgb,var(--huic-accent) 45%,var(--ui-text-tertiary));transition:width .25s ease}
+.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"]{background:var(--huic-accent-tint)}
+.huic[data-card-type="decision"] .huic-dec-opt:focus-visible{outline-offset:-2px;border-radius:var(--huic-r-md)}
+.huic[data-card-type="decision"] .huic-dec-rank{color:var(--huic-label-3);font-variant-numeric:tabular-nums}
+.huic[data-card-type="decision"] .huic-dec-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+.huic[data-card-type="decision"] .huic-dec-lead .huic-dec-name,.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"] .huic-dec-name{font-weight:600}
+.huic[data-card-type="decision"] .huic-dec-tied{color:var(--huic-label-3);font-size:13px;font-weight:400}
+.huic[data-card-type="decision"] .huic-dec-score{font-family:var(--huic-round);font-size:17px;font-weight:600;line-height:20px;font-variant-numeric:tabular-nums;text-align:right}
+.huic[data-card-type="decision"] .huic-dec-score small{font-family:inherit;font-size:12px;font-weight:400;color:var(--huic-label-3)}
+.huic[data-card-type="decision"] .huic-dec-bar{grid-column:2 / -1;height:4px;border-radius:2px;background:var(--huic-fill-2);overflow:hidden}
+.huic[data-card-type="decision"] .huic-dec-bar>span{display:block;height:100%;border-radius:2px;background:var(--huic-label-4);transition:width .35s var(--huic-ease)}
 .huic[data-card-type="decision"] .huic-dec-lead .huic-dec-bar>span{background:var(--huic-accent)}
-.huic[data-card-type="decision"] .huic-dec-note{grid-column:2/4;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="decision"] .huic-dec-warn{margin:0;color:var(--ui-text-tertiary);font-size:12px}
+.huic[data-card-type="decision"] .huic-dec-note{grid-column:2 / -1;color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic[data-card-type="decision"] .huic-dec-warn{margin:0 0 8px;color:var(--huic-label-3);font-size:13px;line-height:18px}
 @container (max-width: 440px){
-  .huic[data-card-type="decision"] .huic-dec-crit{grid-template-columns:minmax(0,1fr) 3ch}
+  .huic[data-card-type="decision"] .huic-dec-crit{grid-template-columns:minmax(0,1fr) 2ch;padding:2px 0}
   .huic[data-card-type="decision"] .huic-dec-crit-label{grid-column:1}
   .huic[data-card-type="decision"] .huic-dec-crit-val{grid-column:2;grid-row:1}
-  .huic[data-card-type="decision"] .huic-dec-range{grid-column:1/3;grid-row:2;margin:4px 0 6px}
-  .huic[data-card-type="decision"] .huic-dec-score{font-size:16px}
+  .huic[data-card-type="decision"] .huic-dec-range{grid-column:1 / 3;grid-row:2;margin:9px 0}
 }
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="decision"] .huic-dec-bar>span,.huic[data-card-type="decision"] .huic-dec-range::-webkit-slider-thumb{transition:none !important}}
 `
 
 function decScoreNumber(value) { return Math.round(value * 10) / 10 }
@@ -216,9 +217,10 @@ function DecisionCard({ card, sessionId, display, lang }) {
                     jsx('span', { className: 'huic-dec-rank', 'aria-hidden': true, children: i + 1 }),
                     jsxs('span', { className: 'huic-dec-name', children: [
                       jsx('span', { children: o.label }),
-                      lead ? jsx('span', { className: 'huic-badge huic-best', children: t(lang, 'decLeader') }) : null,
-                      i === 0 && tied ? jsx('span', { className: 'huic-badge', children: t(lang, 'decTied') }) : null,
-                      picked === o.id ? jsx('span', { className: 'huic-badge huic-best', children: `✓ ${t(lang, 'decPicked')}` }) : null
+                      // First place, semibold type and the only accent bar say "leader"; the word stays for screen readers.
+                      lead ? jsx('span', { className: 'huic-sr', children: ` (${t(lang, 'decLeader')})` }) : null,
+                      i === 0 && tied ? jsx('span', { className: 'huic-dec-tied', children: t(lang, 'decTied') }) : null,
+                      picked === o.id ? jsxs('span', { className: 'huic-badge huic-best', children: [jsx('span', { 'aria-hidden': true, children: '✓ ' }), t(lang, 'decPicked')] }) : null
                     ] }),
                     jsxs('span', { className: 'huic-dec-score', 'aria-hidden': true, children: [
                       decScoreText(r.raw, lang), jsx('small', { children: ' /10' })

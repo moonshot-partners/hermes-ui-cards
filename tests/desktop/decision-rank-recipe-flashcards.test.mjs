@@ -52,13 +52,15 @@ const sliderFor = (container, label) => container.querySelector(`input[type=rang
 test('decision: weights re-rank the options live, ties are flagged and a leader is marked', async t => {
   const { container } = await render(t, decision)
   assert.deepEqual(optionNames(container), ['Alpha', 'Beta', 'Gamma'], 'equal weights keep the card order')
-  assert.ok(container.querySelector('.huic-dec-name .huic-badge').textContent === 'Tied')
+  assert.ok(container.querySelector('.huic-dec-name .huic-dec-tied').textContent === 'Tied')
   assert.ok((container.querySelector('.huic-dec-lead')) === (null))
   await type(sliderFor(container, 'Price'), '10')
   await type(sliderFor(container, 'Build quality'), '0')
   assert.deepEqual(optionNames(container), ['Alpha', 'Gamma', 'Beta'])
   assert.equal(container.querySelector('.huic-dec-lead .huic-dec-score').textContent.trim().startsWith('9.0'), true)
   assert.match(container.querySelector('.huic-dec-lead').textContent, /Leader/)
+  assert.ok(!container.querySelector('.huic-dec-lead .huic-badge'), 'no Leader badge; the word is for screen readers')
+  assert.match(container.querySelector('.huic-dec-lead .huic-dec-name .huic-sr').textContent, /Leader/)
   assert.equal(sliderFor(container, 'Price').getAttribute('aria-valuetext'), 'Weight 10 of 10')
   await type(sliderFor(container, 'Price'), '0')
   await type(sliderFor(container, 'Build quality'), '10')
@@ -309,7 +311,8 @@ test('recipe: ticked items leave the shopping list; reply has servings, missing 
   assert.equal(reply.json.servings, 6)
   assert.ok(container.querySelector('.huic-answer'))
   assert.equal(ingredientBox(container, 'flour').disabled, true)
-  assert.equal(stepper(container, '+').disabled, true)
+  assert.ok(!container.querySelector('.huic-rcp-stepper'), 'answered: no greyed-out stepper')
+  assert.match(container.querySelector('.huic-sub').textContent, /^\d+ servings$/, 'the servings move under the title as text')
 })
 
 test('recipe: everything ticked says so; long lists are shortened; German; no qty is kept without qty', async t => {
@@ -337,7 +340,7 @@ test('recipe: servings and ticks are restored from the draft, locked after sendi
   assert.equal(ingredientBox(container, 'flour').checked, false)
   await click(buttonByText(container, 'Shopping list'))
   container = await again()
-  assert.equal(container.querySelector('.huic-rcp-count').textContent, '5 servings')
+  assert.equal(container.querySelector('.huic-sub').textContent, '5 servings')
   assert.equal(ingredientBox(container, 'eggs').checked, true)
   assert.equal(ingredientBox(container, 'eggs').disabled, true)
   assert.ok(container.querySelector('.huic-answer'))
@@ -353,14 +356,14 @@ const flash = {
 }
 const faceText = (container, kind) => container.querySelector(`.huic-fc-${kind} .huic-fc-text`).textContent
 const cardEl = container => container.querySelector('.huic-fc')
-const knew = async container => click(buttonByText(container, '✓ Knew it'))
-const again = async container => click(buttonByText(container, '↺ Again'))
+const knew = async container => click(buttonByText(container, 'Knew it'))
+const again = async container => click(buttonByText(container, 'Again'))
 
 test('flashcards: flip with click, Space and Enter; Knew it / Again only after flipping', async t => {
   const { container } = await render(t, flash)
   assert.equal(faceText(container, 'front'), 'la casa')
   assert.equal(cardEl(container).dataset.flipped, 'false')
-  assert.ok((buttonByText(container, '✓ Knew it')) === (undefined))
+  assert.ok((buttonByText(container, 'Knew it')) === (undefined))
   await click(cardEl(container))
   assert.equal(cardEl(container).dataset.flipped, 'true')
   assert.equal(cardEl(container).getAttribute('aria-pressed'), 'true')
@@ -425,7 +428,7 @@ test('flashcards: all known ends in one round, German reply without "practise" p
   const { container } = await render(t, { ...flash, lang: 'de', cards: flash.cards.slice(0, 2) })
   for (let i = 0; i < 2; i++) {
     await click(buttonByText(container, 'Antwort zeigen'))
-    await click(buttonByText(container, '✓ Gewusst'))
+    await click(buttonByText(container, 'Gewusst'))
   }
   assert.match(container.textContent, /Du hast alle gewusst/)
   await click(buttonByText(container, 'Ergebnis senden'))
@@ -528,10 +531,11 @@ test('decision: ties and all-zero weights give an honest line 1 (en + de)', asyn
   assert.equal(lastReply().line1, '✓ Tied at the top: Alpha, Beta and 1 more (6.0)')
 })
 
-test('decision: text on accent fills uses the contrasting foreground token', async t => {
+test('decision: only the leader takes the accent, as its bar; the word stays for screen readers', async t => {
   const { container } = await render(t, decision)
   const all = [...container.querySelectorAll('style')].map(s => s.textContent).join('\n')
-  assert.match(all, /\.huic-dec-lead \.huic-dec-rank\{[^}]*color:var\(--huic-on-accent\)/)
+  assert.match(all, /\.huic-dec-lead \.huic-dec-bar>span\{background:var\(--huic-accent\)\}/)
+  assert.ok(!/\.huic-dec-lead \.huic-dec-rank/.test(all), 'no filled accent circle on position 1')
 })
 
 test('rank: a drag ends when the pointer is released outside the grip, and leaves nothing behind', async t => {
@@ -586,7 +590,8 @@ test('rank: unmounting during a drag removes the window listeners', async t => {
 test('rank: the reorder affordances are the grip, Alt+arrows and the compact move buttons; position badge uses the accent foreground', async t => {
   const { container } = await render(t, rank)
   const all = [...container.querySelectorAll('style')].map(s => s.textContent).join('\n')
-  assert.match(all, /\[data-pos="1"\] \.huic-rank-pos\{[^}]*color:var\(--huic-on-accent\)/)
+  assert.ok(!/\[data-pos="1"\] \.huic-rank-pos/.test(all), 'position 1 is a plain number, not a filled circle that reads as selected')
+  assert.match(all, /\.huic-rank-grip\{order:9/, 'the handle sits at the right edge; it stays first in the DOM')
   assert.match(all, /\.huic-rank-moves\{[^}]*opacity:0/)
   await click(buttonByText(container, 'Send order'))
   assert.ok((container.querySelector('.huic-rank-grip')) === (null), 'answered: no grip')
@@ -620,7 +625,7 @@ test('flashcards: an oversized failed deck still sends indexes and rounds, front
   for (let round = 0; round < 3; round++) {
     for (let i = 0; i < 16; i++) {
       await click(buttonByText(container, 'Show answer'))
-      await click(buttonByText(container, '↺ Again'))
+      await click(buttonByText(container, 'Again'))
     }
   }
   await click(buttonByText(container, 'Send result'))
