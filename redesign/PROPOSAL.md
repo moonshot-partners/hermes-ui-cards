@@ -1,8 +1,11 @@
 # Apple-style redesign proposal for the cards
 
 A visual redesign of all 17 card types in hermes-ui-cards 0.1.1: calm surfaces, type that carries the
-hierarchy, one obvious action. It is a proposal and a visual board only. No production code is changed,
-no feature is added, and nothing a card sends back to Hermes changes.
+hierarchy, one obvious action. No feature is added, and nothing a card sends back to Hermes changes.
+
+**Status: approved and implemented** in `desktop/src/` on this branch, with the seven decisions of
+section 6 as proposed. This document and the board stay as the reference. What the implementation
+measured and where it departs from the mock-ups is in [section 9](#9-as-built).
 
 - **Board:** open [`board.html`](board.html) in a browser. One self-contained file. Each card is shown
   before and after, light and dark, in its key states, with the reason and the list of what was removed.
@@ -16,7 +19,7 @@ no feature is added, and nothing a card sends back to Hermes changes.
 Contents: [Inventory](#1-inventory) · [Research](#2-research-and-what-was-taken-from-it) ·
 [Principles](#3-principles) · [Design system](#4-design-system) · [Per-card changes](#5-per-card-changes) ·
 [Open decisions](#6-open-decisions) · [Implementation plan](#7-implementation-plan) ·
-[How the board is built](#8-how-the-board-is-built)
+[How the board is built](#8-how-the-board-is-built) · [As built](#9-as-built)
 
 ---
 
@@ -185,13 +188,18 @@ tablets. Body grows from today's 13 px to 14 px.
 | `--ac-surface` | `--ui-bg-elevated` | The card |
 | `--ac-fill`, `--ac-fill-2` | `--ui-base` at 5 % and 9 % | Groups, fields, grey buttons |
 | `--ac-sep` | `--ui-base` at 10 % | Hairlines |
-| `--ac-label` … `-4` | `--ui-text-primary` … `-quaternary` | Text at 94 / 74 / 54 / 36 % |
+| `--ac-label`, `-2` | `--ui-text-primary`, `-secondary` | Text at 94 / 74 % |
+| `--ac-label-3` | `--ui-base` at 66 % | Captions and hints; the host's tertiary (54 %) misses 4.5:1 on a card |
+| `--ac-label-4` | `--ui-text-quaternary` | Disabled only |
+| `--ac-ctl` | `--ui-text-tertiary` | Outlines of unchecked controls (3:1) |
 | `--ac-accent` | `--huic-accent`, falling back to `--ui-accent` | Selection and the main action |
-| `--ac-accent-ink` | accent 72 % + label | Accent-coloured text that keeps 4.5:1 |
+| `--ac-accent-ink` | accent 50 % + label | Accent-coloured text that keeps 4.5:1 with all six accents |
+| green / red / orange ink | colour 70 / 70 / 50 % + label | Coloured text; the raw colours are for fills only |
 | `--ac-accent-tint` | accent at 11 % | Selected row, recommended column |
 | green / orange / red | `--ui-green`, `--ui-orange`, `--ui-red` | On and kept · medium risk · high risk and errors |
 
-The `ac-` names are the board's. In production these values would live in the existing `huic` tokens.
+The `ac-` names are the board's. In production the same values are the `--huic-*` tokens in
+`desktop/src/50-ui.js`.
 
 ### Material, depth, motion
 
@@ -342,7 +350,7 @@ These are judgement calls where the proposal takes a side. Each can be reversed 
 
 ## 7. Implementation plan
 
-Out of scope for this branch. Suggested order if the proposal is accepted:
+Done on this branch, in this order:
 
 1. **Settle the open decisions** above.
 2. **Tokens and shared parts** in `desktop/src/50-ui.js`: update `CARD_CSS` variables (type scale, radii,
@@ -400,3 +408,37 @@ python3 redesign/src/build.py                                      # rebuild the
 Before frames are mounted in Shadow DOM so the two style systems cannot affect each other. The one
 substitution is the font: where neither Segoe UI nor SF Pro is installed, both sides fall back to Inter,
 which the board loads from Google Fonts. That is its only external request.
+
+## 9. As built
+
+**Checks.** `npm test` 208 passing, `npm run check` clean, `pytest` 486 passing (one parity case,
+`valid/datetime-offset-minute-overflow.json`, already failed before this work). Every card was rendered
+from the built `desktop/plugin.js` next to its After frame (`python3 redesign/src/build.py --verify`),
+light and dark, at full width and 360 px, and compared frame by frame.
+
+**Contrast.** Measured in the rendered page, not from the token table: every piece of visible text in
+all 58 states, light and dark, with each of the six accent settings (14,526 measurements, colours
+composited through every translucent layer). Lowest ratio 4.76:1; nothing below 4.5:1. Disabled
+buttons (2.1:1) are exempt and excluded. Two things failed on the first pass and were changed in the
+cards and on the board: the chosen Send/Skip segment in dark (now text-coloured label, coloured icon),
+and a plan dimmed during its undo window (no longer dimmed).
+
+**Where the cards differ from the mock-ups, on purpose.**
+
+- checklist: the count beside the title reads "1 of 5 done" (the existing string) instead of "1 of 5".
+- compare: an answered card keeps its "No sources linked" line.
+- form: an error and the required-count show together in the footer.
+- plan: the keyboard hint appears only while the keyboard is in the list. At 360 px the note and move
+  buttons sit on their own line under the step instead of beside the title.
+- review: at 360 px the Send/Skip control sits on its own line under the draft.
+- confirm: a long detail value (a file path) keeps its own line and its copy button.
+- quiz: the tick on the green circle is black or white, whichever contrasts with the host's green.
+- Text areas keep the browser's resize grip. Date and time fields keep the browser's own picker icon.
+- The answered form and calc show the summary only when the stored answer has the values; otherwise
+  the locked fields stay.
+
+**Not verified.** A running Hermes Desktop (the renders use the built plugin with Hermes' default
+theme tokens in headless Chromium), Safari and Firefox, Hermes themes other than the default, and SF
+Pro itself (the capture machine has no Apple fonts, so numerals fall back to the host font).
+`assets/hero.jpg` and `assets/confirm-demo.gif` are recordings of the real app and still show the old style.
+
