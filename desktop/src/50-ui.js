@@ -46,7 +46,7 @@ Object.assign(STRINGS.de, { copyResult: 'Ergebnis kopieren', copiedResult: 'Kopi
 //             keep 4.5:1 on the card and on their own tint (raw orange on white is 3.2:1)
 // 4-pt spacing, concentric radii (card 16, group 12, control 8, capsule buttons), one easing.
 const CARD_CSS = `
-.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-gap:12px;--huic-base:var(--ui-base,var(--ui-text-primary));--huic-surface:var(--ui-bg-elevated,var(--ui-chat-surface-background,Canvas));--huic-seg-on:light-dark(var(--huic-surface),color-mix(in srgb,var(--huic-base) 22%,transparent));--huic-fill:color-mix(in srgb,var(--huic-base) 5%,transparent);--huic-fill-2:color-mix(in srgb,var(--huic-base) 9%,transparent);--huic-line:color-mix(in srgb,var(--huic-base) 10%,transparent);--huic-line-strong:var(--ui-text-tertiary);--huic-label-2:var(--ui-text-secondary);--huic-label-3:color-mix(in srgb,var(--huic-base) 66%,transparent);--huic-label-4:var(--ui-text-quaternary,var(--ui-text-tertiary));--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-accent-tint:color-mix(in srgb,var(--huic-accent) 11%,transparent);--huic-green:var(--ui-green,var(--huic-accent));--huic-red:var(--ui-red,var(--ui-text-primary));--huic-orange:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));--huic-green-ink:color-mix(in srgb,var(--huic-green) 70%,var(--ui-text-primary));--huic-orange-ink:color-mix(in srgb,var(--huic-orange) 50%,var(--ui-text-primary));--huic-red-ink:color-mix(in srgb,var(--huic-red) 70%,var(--ui-text-primary));--huic-red-tint:color-mix(in srgb,var(--huic-red) 14%,transparent);--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:16px;--huic-r-group:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--huic-surface);color:var(--ui-text-primary);box-shadow:0 1px 2px light-dark(rgb(0 0 0 / .04),transparent),0 10px 28px -18px light-dark(rgb(0 0 0 / .18),transparent);font-size:14px;line-height:20px;letter-spacing:-.006em;text-align:left}
+.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-gap:12px;--huic-base:var(--ui-base,var(--ui-text-primary));--huic-surface:var(--ui-bg-elevated,var(--ui-chat-surface-background,Canvas));--huic-seg-on:light-dark(var(--huic-surface),color-mix(in srgb,var(--huic-base) 22%,transparent));--huic-fill:color-mix(in srgb,var(--huic-base) 5%,transparent);--huic-fill-2:color-mix(in srgb,var(--huic-base) 9%,transparent);--huic-line:color-mix(in srgb,var(--huic-base) 10%,transparent);--huic-line-strong:var(--ui-text-tertiary);--huic-label-2:var(--ui-text-secondary);--huic-label-3:color-mix(in srgb,var(--huic-base) 66%,transparent);--huic-label-4:var(--ui-text-quaternary,var(--ui-text-tertiary));--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-accent-tint:color-mix(in srgb,var(--huic-accent) 11%,transparent);--huic-green:var(--ui-green,var(--huic-accent));--huic-red:var(--ui-red,var(--ui-text-primary));--huic-orange:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));--huic-green-ink:color-mix(in srgb,var(--huic-green) 70%,var(--ui-text-primary));--huic-orange-ink:color-mix(in srgb,var(--huic-orange) 50%,var(--ui-text-primary));--huic-red-ink:color-mix(in srgb,var(--huic-red) 70%,var(--ui-text-primary));--huic-red-tint:color-mix(in srgb,var(--huic-red) 14%,transparent);--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-round:ui-rounded,"SF Pro Rounded","Segoe WPC","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:16px;--huic-r-group:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--huic-surface);color:var(--ui-text-primary);box-shadow:0 1px 2px light-dark(rgb(0 0 0 / .04),transparent),0 10px 28px -18px light-dark(rgb(0 0 0 / .18),transparent);font-size:14px;line-height:20px;letter-spacing:-.006em;text-align:left}
 ${HUIC_RELATIVE}{.huic{--huic-on-accent:${huicOnColor('var(--huic-accent)')};--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,${huicOnColor('var(--huic-accent)', true)});--huic-on-green:${huicOnColor('var(--huic-green)')};--huic-on-red:${huicOnColor('var(--huic-red)')}}}
 .huic>:first-child{border-top-left-radius:15px;border-top-right-radius:15px}
 .huic>:last-child{border-bottom-left-radius:15px;border-bottom-right-radius:15px}
@@ -64,7 +64,7 @@ ${HUIC_RELATIVE}{.huic{--huic-on-accent:${huicOnColor('var(--huic-accent)')};--h
 .huic-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:0 var(--huic-pad) var(--huic-pad)}
 .huic-foot-group{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto;max-width:100%}
 .huic-foot-lead{margin-right:auto;display:inline-flex;min-width:0}
-.huic-foot-lead>.huic-btn-ghost,.huic-foot-lead>.huic-btn-plain{margin-left:-8px}
+.huic-foot-lead>.huic-btn-ghost,.huic-foot-lead>.huic-btn-plain{margin-left:-2px}
 .huic-hint-end{margin-right:0 !important}
 .huic-step-title{margin:0;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.012em;color:var(--ui-text-primary)}
 .huic-hint{margin-right:auto;color:var(--huic-label-3);font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
@@ -157,9 +157,9 @@ textarea.huic-input{min-height:68px;resize:vertical;line-height:20px}
 @media (pointer: coarse){.huic-btn::after,.huic .huic-copy::after{content:"";position:absolute;inset:-7px 0}}
 @container (max-width: 440px){
   .huic-grid{grid-template-columns:1fr}
-  .huic-hint{flex:1 1 9em;min-width:0}
+  .huic-hint{flex:0 1 auto;min-width:0}
   .huic .huic-keys,.huic .huic-keys-sep{display:none}
-  .huic-foot>.huic-btn-primary:last-child,.huic-foot>.huic-btn-tinted:last-child,.huic-foot>.huic-btn-danger:last-child{flex:1}
+  .huic-foot>.huic-btn-primary:last-child,.huic-foot>.huic-btn-tinted:last-child,.huic-foot>.huic-btn-danger:last-child{flex:1 1 auto}
 }
 /* keyboard hints help only with a keyboard: gone on touch screens and in narrow views */
 @media (hover: none) and (pointer: coarse){.huic .huic-keys,.huic .huic-keys-sep{display:none}}
@@ -330,7 +330,7 @@ const ICON_PATHS = {
   octagon: ['M5.6 2h4.8L14 5.6v4.8L10.4 14H5.6L2 10.4V5.6z', 'M8 5.2v3.3', 'M8 10.8v.1'],
   shield: ['M8 1.75 3 3.5v4c0 3.1 2.1 5.4 5 6.75 2.9-1.35 5-3.65 5-6.75v-4z', 'm5.75 8 1.6 1.6 2.9-3.2'],
   minus: ['M3.5 8h9'],
-  link: ['M6.5 9.5 9.5 6.5', 'M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1', 'M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1'],
+  link: ['M6 4h6v6', 'M12 4 4.5 11.5'],
   info: ['M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5z', 'M8 7.25v3.5', 'M8 5.1v.1'],
   chevron: ['m6 3.5 4.5 4.5L6 12.5'],
   up: ['m4 9.5 4-4 4 4'],

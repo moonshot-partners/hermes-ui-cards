@@ -27,7 +27,10 @@ const FORM_CSS = `
 .huic[data-card-type="form"] .huic-form-optional,.huic[data-card-type="form"] .huic-form-unset{margin-left:6px;color:var(--huic-label-3);font-weight:400}
 .huic[data-card-type="form"] .huic-input{min-width:0}
 .huic[data-card-type="form"] input.huic-input,.huic[data-card-type="form"] select.huic-input{height:34px;padding-block:4px}
-.huic[data-card-type="form"] .huic-form-row{display:flex;align-items:center;gap:8px;min-width:0}
+.huic[data-card-type="form"] .huic-form-row{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.huic[data-card-type="form"] .huic-form-row:has(.huic-form-unit) .huic-input{padding-right:calc(var(--unit-ch,3) * 1ch + 20px);appearance:textfield;-moz-appearance:textfield}
+.huic[data-card-type="form"] .huic-form-row:has(.huic-form-unit) .huic-input::-webkit-inner-spin-button,.huic[data-card-type="form"] .huic-form-row:has(.huic-form-unit) .huic-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.huic[data-card-type="form"] .huic-input[data-empty="true"]:not(:focus){color:var(--huic-label-3)}
 .huic[data-card-type="form"] .huic-select{position:relative;display:block;min-width:0}
 .huic[data-card-type="form"] .huic-select>select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer}
 .huic[data-card-type="form"] .huic-select>select:disabled{cursor:default}
@@ -36,7 +39,7 @@ const FORM_CSS = `
 .huic[data-card-type="form"] .huic-select::before{top:50%;transform:translateY(-6.5px) rotate(-135deg)}
 .huic[data-card-type="form"] .huic-select::after{top:50%;transform:translateY(1.5px) rotate(45deg)}
 .huic[data-card-type="form"] select.huic-input option{background:var(--huic-surface);color:var(--ui-text-primary)}
-.huic[data-card-type="form"] .huic-form-unit{flex:none;white-space:nowrap;color:var(--huic-label-3);font-size:13px}
+.huic[data-card-type="form"] .huic-form-unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--huic-label-3);font-size:13px;pointer-events:none}
 .huic[data-card-type="form"] .huic-switch-label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;cursor:pointer}
 .huic[data-card-type="form"] .huic-switch-label>span{font-size:13px;line-height:18px;font-weight:500}
 .huic[data-card-type="form"] .huic-switch-label:has(:disabled){cursor:default}
@@ -45,10 +48,12 @@ const FORM_CSS = `
 .huic[data-card-type="form"] .huic-form-status{display:flex;flex-wrap:wrap;column-gap:6px}
 .huic[data-card-type="form"] .huic-form-status>span+span::before{content:"·";margin-right:6px;color:var(--huic-label-3)}
 .huic[data-card-type="form"] .huic-form-status>.huic-err{font-size:13px;line-height:18px}
+@container (max-width: 440px){.huic[data-card-type="form"] .huic-form-status{flex-direction:column}.huic[data-card-type="form"] .huic-form-status>span+span::before{content:none}}
 .huic[data-card-type="form"] .huic-form-summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:13px;line-height:18px}
 .huic[data-card-type="form"] .huic-form-summary dt{color:var(--huic-label-3)}
 .huic[data-card-type="form"] .huic-form-summary dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:pre-wrap}
 .huic[data-card-type="form"] .huic-form-summary dd.is-unset{color:var(--huic-label-3)}
+@container (max-width: 440px){.huic[data-card-type="form"] .huic-form-summary{grid-template-columns:minmax(0,1fr);row-gap:0}.huic[data-card-type="form"] .huic-form-summary dd{text-align:left;margin-bottom:6px}}
 @container (max-width:380px){.huic[data-card-type="form"] .huic-form-grid>.huic-form-half{grid-column:1 / -1}}
 `
 
@@ -169,11 +174,14 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
     const type = { number: 'number', date: 'date', time: 'time', email: 'email' }[field.kind] || 'text'
     control = jsxs('div', {
       className: 'huic-form-row',
+      style: field.unit ? { '--unit-ch': Math.min(14, [...field.unit].length) } : undefined,
       children: [
         jsx('input', {
           ...common,
           className: 'huic-input',
           type,
+          // An empty date or time shows the browser's pattern ("mm/dd/yyyy"); it is not a value, so it is quieter.
+          'data-empty': (type === 'date' || type === 'time') && !value ? 'true' : undefined,
           value,
           placeholder: field.placeholder,
           min: field.kind === 'number' ? field.min : undefined,

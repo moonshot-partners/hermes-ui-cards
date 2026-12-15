@@ -76,7 +76,7 @@ const REVIEW_CSS = `
 .huic[data-card-type="review"] .huic-rev-bulk{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .huic[data-card-type="review"] .huic-rev-bulk .huic-btn{min-height:26px;padding:4px 10px;font-size:13px;line-height:18px}
 .huic[data-card-type="review"] .huic-rev-bulk .huic-rev-reset{margin-left:auto}
-.huic[data-card-type="review"] .huic-rev-list{list-style:none;margin:0;padding:0}
+.huic[data-card-type="review"] .huic-rev-list{list-style:none;margin:0 0 10px;padding:0}
 .huic[data-card-type="review"] .huic-rev-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start;margin:0;padding:12px 0;border-top:1px solid var(--huic-line)}
 .huic[data-card-type="review"] .huic-rev-item:first-child{border-top:0;padding-top:0}
 .huic[data-card-type="review"] .huic-rev-item:last-child{padding-bottom:0}
@@ -97,8 +97,8 @@ const REVIEW_CSS = `
 .huic[data-card-type="review"] .huic-rev-seg{flex:none}
 .huic[data-card-type="review"] .huic-rev-seg>button{flex:none;padding:4px 10px}
 .huic[data-card-type="review"] .huic-rev-seg>button svg{width:13px;height:13px;stroke-width:2}
-.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-keep{color:var(--huic-green-ink)}
-.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-drop{color:var(--huic-red-ink)}
+.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-keep svg{color:var(--huic-green-ink)}
+.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-drop svg{color:var(--huic-red-ink)}
 .huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-title,.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-preview{color:var(--huic-label-3)}
 .huic[data-card-type="review"].is-answered .huic-rev-item[data-decision="none"] .huic-rev-title{color:var(--huic-label-2)}
 .huic[data-card-type="review"] .huic-rev-ask{flex-wrap:wrap}
@@ -305,14 +305,14 @@ function ReviewCard({ card, sessionId, display, lang }) {
         ] }),
         editable
           ? jsxs('div', { className: 'huic-rev-side', children: [
-              segment(item, decision),
               jsx('button', {
                 type: 'button', className: cx('huic-rev-icon', note && 'has-note'),
                 'aria-label': t(lang, 'reviewCommentFor', { x: item.title }), title: t(lang, 'reviewComment'),
                 'aria-expanded': noteOpen, 'aria-controls': noteOpen ? noteId : undefined,
                 onClick: () => noteButton(item.id, noteOpen),
                 children: planIcon('note')
-              })
+              }),
+              segment(item, decision)
             ] })
           : jsx('div', { className: 'huic-rev-side', children: jsxs('span', {
               className: cx('huic-rev-stamp', decision && `is-${decision}`),

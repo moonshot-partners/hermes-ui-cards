@@ -15,10 +15,11 @@ const STEPS_CSS = `
 .huic[data-card-type="steps"] .huic-steps-track{position:relative;margin:-8px 0}
 .huic[data-card-type="steps"] .huic-steps-map{display:flex;gap:4px;margin:0;padding:0;list-style:none}
 .huic[data-card-type="steps"] .huic-steps-map li{display:block;flex:1 1 0;min-width:0;padding:0;margin:0}
-.huic[data-card-type="steps"] .huic-steps-dot{display:block;width:100%;height:20px;padding:8px 0;border:0;border-radius:4px;background:var(--huic-fill-2);background-clip:content-box;color:transparent;font-size:0;cursor:pointer;transition:background-color .2s var(--huic-ease)}
-.huic[data-card-type="steps"] .huic-steps-dot:hover:not(:disabled){background-color:var(--huic-accent)}
-.huic[data-card-type="steps"] .huic-steps-dot.huic-steps-done{background-color:color-mix(in srgb,var(--huic-accent) 45%,transparent)}
-.huic[data-card-type="steps"] .huic-steps-dot[aria-current="step"]{background-color:var(--huic-accent)}
+.huic[data-card-type="steps"] .huic-steps-dot{display:block;width:100%;height:20px;padding:8px 0;border:0;border-radius:4px;background:transparent;--seg:var(--huic-fill-2);color:transparent;font-size:0;cursor:pointer;transition:none}
+.huic[data-card-type="steps"] .huic-steps-dot::before{content:"";display:block;height:4px;border-radius:2px;background:var(--seg);transition:background-color .2s var(--huic-ease)}
+.huic[data-card-type="steps"] .huic-steps-dot:hover:not(:disabled){--seg:var(--huic-accent)}
+.huic[data-card-type="steps"] .huic-steps-dot.huic-steps-done{--seg:color-mix(in srgb,var(--huic-accent) 45%,transparent)}
+.huic[data-card-type="steps"] .huic-steps-dot[aria-current="step"]{--seg:var(--huic-accent)}
 .huic[data-card-type="steps"] .huic-steps-dot:disabled{cursor:default}
 .huic[data-card-type="steps"] .huic-steps-content{display:flex;flex-direction:column;gap:var(--huic-gap);animation:huic-fade .35s var(--huic-ease) both}
 .huic[data-card-type="steps"] .huic-steps-text{display:flex;flex-direction:column;gap:4px}

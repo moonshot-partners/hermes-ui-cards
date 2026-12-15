@@ -48,7 +48,7 @@ const CONFIRM_CSS = `
 .huic[data-card-type="confirm"] .huic-confirm-edit-row>.huic-help{margin-right:auto}
 @container (max-width: 440px){
  .huic[data-card-type="confirm"] .huic-confirm-decide{flex:1 1 auto}
- .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{flex:1 1 0}
+ .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{flex:1 1 auto}
 }
 `
 

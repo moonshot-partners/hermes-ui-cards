@@ -1529,7 +1529,7 @@ Object.assign(STRINGS.de, { copyResult: 'Ergebnis kopieren', copiedResult: 'Kopi
 //             keep 4.5:1 on the card and on their own tint (raw orange on white is 3.2:1)
 // 4-pt spacing, concentric radii (card 16, group 12, control 8, capsule buttons), one easing.
 const CARD_CSS = `
-.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-gap:12px;--huic-base:var(--ui-base,var(--ui-text-primary));--huic-surface:var(--ui-bg-elevated,var(--ui-chat-surface-background,Canvas));--huic-seg-on:light-dark(var(--huic-surface),color-mix(in srgb,var(--huic-base) 22%,transparent));--huic-fill:color-mix(in srgb,var(--huic-base) 5%,transparent);--huic-fill-2:color-mix(in srgb,var(--huic-base) 9%,transparent);--huic-line:color-mix(in srgb,var(--huic-base) 10%,transparent);--huic-line-strong:var(--ui-text-tertiary);--huic-label-2:var(--ui-text-secondary);--huic-label-3:color-mix(in srgb,var(--huic-base) 66%,transparent);--huic-label-4:var(--ui-text-quaternary,var(--ui-text-tertiary));--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-accent-tint:color-mix(in srgb,var(--huic-accent) 11%,transparent);--huic-green:var(--ui-green,var(--huic-accent));--huic-red:var(--ui-red,var(--ui-text-primary));--huic-orange:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));--huic-green-ink:color-mix(in srgb,var(--huic-green) 70%,var(--ui-text-primary));--huic-orange-ink:color-mix(in srgb,var(--huic-orange) 50%,var(--ui-text-primary));--huic-red-ink:color-mix(in srgb,var(--huic-red) 70%,var(--ui-text-primary));--huic-red-tint:color-mix(in srgb,var(--huic-red) 14%,transparent);--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:16px;--huic-r-group:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--huic-surface);color:var(--ui-text-primary);box-shadow:0 1px 2px light-dark(rgb(0 0 0 / .04),transparent),0 10px 28px -18px light-dark(rgb(0 0 0 / .18),transparent);font-size:14px;line-height:20px;letter-spacing:-.006em;text-align:left}
+.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-gap:12px;--huic-base:var(--ui-base,var(--ui-text-primary));--huic-surface:var(--ui-bg-elevated,var(--ui-chat-surface-background,Canvas));--huic-seg-on:light-dark(var(--huic-surface),color-mix(in srgb,var(--huic-base) 22%,transparent));--huic-fill:color-mix(in srgb,var(--huic-base) 5%,transparent);--huic-fill-2:color-mix(in srgb,var(--huic-base) 9%,transparent);--huic-line:color-mix(in srgb,var(--huic-base) 10%,transparent);--huic-line-strong:var(--ui-text-tertiary);--huic-label-2:var(--ui-text-secondary);--huic-label-3:color-mix(in srgb,var(--huic-base) 66%,transparent);--huic-label-4:var(--ui-text-quaternary,var(--ui-text-tertiary));--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-accent-tint:color-mix(in srgb,var(--huic-accent) 11%,transparent);--huic-green:var(--ui-green,var(--huic-accent));--huic-red:var(--ui-red,var(--ui-text-primary));--huic-orange:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));--huic-green-ink:color-mix(in srgb,var(--huic-green) 70%,var(--ui-text-primary));--huic-orange-ink:color-mix(in srgb,var(--huic-orange) 50%,var(--ui-text-primary));--huic-red-ink:color-mix(in srgb,var(--huic-red) 70%,var(--ui-text-primary));--huic-red-tint:color-mix(in srgb,var(--huic-red) 14%,transparent);--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-round:ui-rounded,"SF Pro Rounded","Segoe WPC","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:16px;--huic-r-group:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--huic-surface);color:var(--ui-text-primary);box-shadow:0 1px 2px light-dark(rgb(0 0 0 / .04),transparent),0 10px 28px -18px light-dark(rgb(0 0 0 / .18),transparent);font-size:14px;line-height:20px;letter-spacing:-.006em;text-align:left}
 ${HUIC_RELATIVE}{.huic{--huic-on-accent:${huicOnColor('var(--huic-accent)')};--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,${huicOnColor('var(--huic-accent)', true)});--huic-on-green:${huicOnColor('var(--huic-green)')};--huic-on-red:${huicOnColor('var(--huic-red)')}}}
 .huic>:first-child{border-top-left-radius:15px;border-top-right-radius:15px}
 .huic>:last-child{border-bottom-left-radius:15px;border-bottom-right-radius:15px}
@@ -1547,7 +1547,7 @@ ${HUIC_RELATIVE}{.huic{--huic-on-accent:${huicOnColor('var(--huic-accent)')};--h
 .huic-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:0 var(--huic-pad) var(--huic-pad)}
 .huic-foot-group{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto;max-width:100%}
 .huic-foot-lead{margin-right:auto;display:inline-flex;min-width:0}
-.huic-foot-lead>.huic-btn-ghost,.huic-foot-lead>.huic-btn-plain{margin-left:-8px}
+.huic-foot-lead>.huic-btn-ghost,.huic-foot-lead>.huic-btn-plain{margin-left:-2px}
 .huic-hint-end{margin-right:0 !important}
 .huic-step-title{margin:0;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.012em;color:var(--ui-text-primary)}
 .huic-hint{margin-right:auto;color:var(--huic-label-3);font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
@@ -1640,9 +1640,9 @@ textarea.huic-input{min-height:68px;resize:vertical;line-height:20px}
 @media (pointer: coarse){.huic-btn::after,.huic .huic-copy::after{content:"";position:absolute;inset:-7px 0}}
 @container (max-width: 440px){
   .huic-grid{grid-template-columns:1fr}
-  .huic-hint{flex:1 1 9em;min-width:0}
+  .huic-hint{flex:0 1 auto;min-width:0}
   .huic .huic-keys,.huic .huic-keys-sep{display:none}
-  .huic-foot>.huic-btn-primary:last-child,.huic-foot>.huic-btn-tinted:last-child,.huic-foot>.huic-btn-danger:last-child{flex:1}
+  .huic-foot>.huic-btn-primary:last-child,.huic-foot>.huic-btn-tinted:last-child,.huic-foot>.huic-btn-danger:last-child{flex:1 1 auto}
 }
 /* keyboard hints help only with a keyboard: gone on touch screens and in narrow views */
 @media (hover: none) and (pointer: coarse){.huic .huic-keys,.huic .huic-keys-sep{display:none}}
@@ -1813,7 +1813,7 @@ const ICON_PATHS = {
   octagon: ['M5.6 2h4.8L14 5.6v4.8L10.4 14H5.6L2 10.4V5.6z', 'M8 5.2v3.3', 'M8 10.8v.1'],
   shield: ['M8 1.75 3 3.5v4c0 3.1 2.1 5.4 5 6.75 2.9-1.35 5-3.65 5-6.75v-4z', 'm5.75 8 1.6 1.6 2.9-3.2'],
   minus: ['M3.5 8h9'],
-  link: ['M6.5 9.5 9.5 6.5', 'M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1', 'M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1'],
+  link: ['M6 4h6v6', 'M12 4 4.5 11.5'],
   info: ['M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5z', 'M8 7.25v3.5', 'M8 5.1v.1'],
   chevron: ['m6 3.5 4.5 4.5L6 12.5'],
   up: ['m4 9.5 4-4 4 4'],
@@ -2820,7 +2820,7 @@ const COMPARE_CSS = `
 .huic[data-card-type="compare"] .huic-compare-pick{display:inline-flex;align-items:center;gap:4px}
 .huic[data-card-type="compare"] .huic-compare-pick .huic-ico{width:11px;height:11px;stroke-width:2.2}
 .huic[data-card-type="compare"] .huic-compare-switch{display:none}
-.huic[data-card-type="compare"] .huic-compare-switch>button{overflow:hidden;text-overflow:ellipsis;display:block}
+.huic[data-card-type="compare"] .huic-compare-switch>button{display:block;white-space:normal;overflow-wrap:anywhere;line-height:16px;padding-inline:6px}
 .huic[data-card-type="compare"] .huic-body+.huic-compare-meta{margin-top:-6px}
 @container (max-width: 560px){
  .huic[data-card-type="compare"] .huic-compare-switch{display:flex}
@@ -2831,7 +2831,7 @@ const COMPARE_CSS = `
  .huic[data-card-type="compare"] .is-head>.huic-compare-label,.huic[data-card-type="compare"] .is-actions>.huic-compare-label{display:none}
  .huic[data-card-type="compare"] .is-head>.huic-compare-cell[data-visible="true"],.huic[data-card-type="compare"] .is-actions>.huic-compare-cell[data-visible="true"]{grid-column:1 / -1;padding-left:0;text-align:left;font-weight:400}
  .huic[data-card-type="compare"] .is-head>.huic-compare-cell[data-visible="true"]{padding-top:0;border-top:0}
- .huic[data-card-type="compare"] .is-actions>.huic-compare-cell[data-visible="true"]{padding-bottom:0}
+ .huic[data-card-type="compare"] .is-actions>.huic-compare-cell[data-visible="true"]{padding-bottom:0;border-top:0}
  .huic[data-card-type="compare"] .huic-compare-cell.is-top[data-visible="true"]{text-align:left;font-weight:400}
  .huic[data-card-type="compare"] .huic-compare-bestof{position:static;width:auto;height:auto;overflow:visible;clip:auto;flex:none;padding:2px 8px;border-radius:999px;background:var(--huic-accent-tint);color:var(--huic-accent-ink);font-size:12px;font-weight:500;line-height:16px}
 }
@@ -2991,7 +2991,10 @@ const FORM_CSS = `
 .huic[data-card-type="form"] .huic-form-optional,.huic[data-card-type="form"] .huic-form-unset{margin-left:6px;color:var(--huic-label-3);font-weight:400}
 .huic[data-card-type="form"] .huic-input{min-width:0}
 .huic[data-card-type="form"] input.huic-input,.huic[data-card-type="form"] select.huic-input{height:34px;padding-block:4px}
-.huic[data-card-type="form"] .huic-form-row{display:flex;align-items:center;gap:8px;min-width:0}
+.huic[data-card-type="form"] .huic-form-row{position:relative;display:flex;align-items:center;gap:8px;min-width:0}
+.huic[data-card-type="form"] .huic-form-row:has(.huic-form-unit) .huic-input{padding-right:calc(var(--unit-ch,3) * 1ch + 20px);appearance:textfield;-moz-appearance:textfield}
+.huic[data-card-type="form"] .huic-form-row:has(.huic-form-unit) .huic-input::-webkit-inner-spin-button,.huic[data-card-type="form"] .huic-form-row:has(.huic-form-unit) .huic-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.huic[data-card-type="form"] .huic-input[data-empty="true"]:not(:focus){color:var(--huic-label-3)}
 .huic[data-card-type="form"] .huic-select{position:relative;display:block;min-width:0}
 .huic[data-card-type="form"] .huic-select>select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer}
 .huic[data-card-type="form"] .huic-select>select:disabled{cursor:default}
@@ -3000,7 +3003,7 @@ const FORM_CSS = `
 .huic[data-card-type="form"] .huic-select::before{top:50%;transform:translateY(-6.5px) rotate(-135deg)}
 .huic[data-card-type="form"] .huic-select::after{top:50%;transform:translateY(1.5px) rotate(45deg)}
 .huic[data-card-type="form"] select.huic-input option{background:var(--huic-surface);color:var(--ui-text-primary)}
-.huic[data-card-type="form"] .huic-form-unit{flex:none;white-space:nowrap;color:var(--huic-label-3);font-size:13px}
+.huic[data-card-type="form"] .huic-form-unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--huic-label-3);font-size:13px;pointer-events:none}
 .huic[data-card-type="form"] .huic-switch-label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;cursor:pointer}
 .huic[data-card-type="form"] .huic-switch-label>span{font-size:13px;line-height:18px;font-weight:500}
 .huic[data-card-type="form"] .huic-switch-label:has(:disabled){cursor:default}
@@ -3009,10 +3012,12 @@ const FORM_CSS = `
 .huic[data-card-type="form"] .huic-form-status{display:flex;flex-wrap:wrap;column-gap:6px}
 .huic[data-card-type="form"] .huic-form-status>span+span::before{content:"·";margin-right:6px;color:var(--huic-label-3)}
 .huic[data-card-type="form"] .huic-form-status>.huic-err{font-size:13px;line-height:18px}
+@container (max-width: 440px){.huic[data-card-type="form"] .huic-form-status{flex-direction:column}.huic[data-card-type="form"] .huic-form-status>span+span::before{content:none}}
 .huic[data-card-type="form"] .huic-form-summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:13px;line-height:18px}
 .huic[data-card-type="form"] .huic-form-summary dt{color:var(--huic-label-3)}
 .huic[data-card-type="form"] .huic-form-summary dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:pre-wrap}
 .huic[data-card-type="form"] .huic-form-summary dd.is-unset{color:var(--huic-label-3)}
+@container (max-width: 440px){.huic[data-card-type="form"] .huic-form-summary{grid-template-columns:minmax(0,1fr);row-gap:0}.huic[data-card-type="form"] .huic-form-summary dd{text-align:left;margin-bottom:6px}}
 @container (max-width:380px){.huic[data-card-type="form"] .huic-form-grid>.huic-form-half{grid-column:1 / -1}}
 `
 
@@ -3133,11 +3138,14 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
     const type = { number: 'number', date: 'date', time: 'time', email: 'email' }[field.kind] || 'text'
     control = jsxs('div', {
       className: 'huic-form-row',
+      style: field.unit ? { '--unit-ch': Math.min(14, [...field.unit].length) } : undefined,
       children: [
         jsx('input', {
           ...common,
           className: 'huic-input',
           type,
+          // An empty date or time shows the browser's pattern ("mm/dd/yyyy"); it is not a value, so it is quieter.
+          'data-empty': (type === 'date' || type === 'time') && !value ? 'true' : undefined,
           value,
           placeholder: field.placeholder,
           min: field.kind === 'number' ? field.min : undefined,
@@ -3376,7 +3384,7 @@ const CONFIRM_CSS = `
 .huic[data-card-type="confirm"] .huic-confirm-edit-row>.huic-help{margin-right:auto}
 @container (max-width: 440px){
  .huic[data-card-type="confirm"] .huic-confirm-decide{flex:1 1 auto}
- .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{flex:1 1 0}
+ .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{flex:1 1 auto}
 }
 `
 
@@ -4028,10 +4036,11 @@ const STEPS_CSS = `
 .huic[data-card-type="steps"] .huic-steps-track{position:relative;margin:-8px 0}
 .huic[data-card-type="steps"] .huic-steps-map{display:flex;gap:4px;margin:0;padding:0;list-style:none}
 .huic[data-card-type="steps"] .huic-steps-map li{display:block;flex:1 1 0;min-width:0;padding:0;margin:0}
-.huic[data-card-type="steps"] .huic-steps-dot{display:block;width:100%;height:20px;padding:8px 0;border:0;border-radius:4px;background:var(--huic-fill-2);background-clip:content-box;color:transparent;font-size:0;cursor:pointer;transition:background-color .2s var(--huic-ease)}
-.huic[data-card-type="steps"] .huic-steps-dot:hover:not(:disabled){background-color:var(--huic-accent)}
-.huic[data-card-type="steps"] .huic-steps-dot.huic-steps-done{background-color:color-mix(in srgb,var(--huic-accent) 45%,transparent)}
-.huic[data-card-type="steps"] .huic-steps-dot[aria-current="step"]{background-color:var(--huic-accent)}
+.huic[data-card-type="steps"] .huic-steps-dot{display:block;width:100%;height:20px;padding:8px 0;border:0;border-radius:4px;background:transparent;--seg:var(--huic-fill-2);color:transparent;font-size:0;cursor:pointer;transition:none}
+.huic[data-card-type="steps"] .huic-steps-dot::before{content:"";display:block;height:4px;border-radius:2px;background:var(--seg);transition:background-color .2s var(--huic-ease)}
+.huic[data-card-type="steps"] .huic-steps-dot:hover:not(:disabled){--seg:var(--huic-accent)}
+.huic[data-card-type="steps"] .huic-steps-dot.huic-steps-done{--seg:color-mix(in srgb,var(--huic-accent) 45%,transparent)}
+.huic[data-card-type="steps"] .huic-steps-dot[aria-current="step"]{--seg:var(--huic-accent)}
 .huic[data-card-type="steps"] .huic-steps-dot:disabled{cursor:default}
 .huic[data-card-type="steps"] .huic-steps-content{display:flex;flex-direction:column;gap:var(--huic-gap);animation:huic-fade .35s var(--huic-ease) both}
 .huic[data-card-type="steps"] .huic-steps-text{display:flex;flex-direction:column;gap:4px}
@@ -4567,11 +4576,11 @@ const PLAN_CSS = `
 .huic[data-card-type="plan"],.huic[data-card-type="review"]{--prc-on-red:var(--huic-on-red,#fff);--prc-on-green:var(--huic-on-green,#fff)}
 .huic[data-card-type="plan"]>.huic-foot,.huic[data-card-type="review"]>.huic-foot{background:inherit;border-radius:0 0 15px 15px}
 .huic[data-card-type="plan"].huic-pinned>.huic-foot,.huic[data-card-type="review"].huic-pinned>.huic-foot{position:sticky;bottom:0;z-index:2;padding-top:var(--huic-gap);box-shadow:0 -1px 0 var(--huic-line)}
-.huic[data-card-type="plan"] .huic-plan-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.huic[data-card-type="plan"] .huic-plan-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column}
 .huic[data-card-type="plan"] .huic-plan-step{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px;row-gap:6px;padding:11px 0;margin:0;align-items:start;border-top:1px solid var(--huic-line)}
 .huic[data-card-type="plan"] .huic-plan-step:first-child{border-top:0;padding-top:2px}
 .huic[data-card-type="plan"] .huic-plan-step:last-child{padding-bottom:0}
-.huic[data-card-type="plan"] .huic-plan-node{display:block;min-width:20px;border-radius:4px;color:var(--huic-label-3);font-variant-numeric:tabular-nums;line-height:20px;user-select:none}
+.huic[data-card-type="plan"] .huic-plan-node{display:block;min-width:20px;border-radius:4px;color:var(--huic-label-3);font-size:13px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;line-height:20px;user-select:none}
 .huic[data-card-type="plan"] .huic-plan-node[draggable="true"]{cursor:grab}
 .huic[data-card-type="plan"] .huic-plan-node[draggable="true"]:hover{color:var(--ui-text-primary)}
 .huic[data-card-type="plan"] .huic-plan-node svg{display:block;width:16px;height:16px;margin:2px 0;stroke-width:2}
@@ -4610,7 +4619,6 @@ const PLAN_CSS = `
 .huic[data-card-type="plan"] .huic-plan-icon:hover:not(:disabled){background:var(--huic-fill);color:var(--ui-text-primary)}
 .huic[data-card-type="plan"] .huic-plan-icon:disabled{color:var(--huic-label-4);cursor:default}
 .huic[data-card-type="plan"] .huic-plan-icon[aria-expanded="true"],.huic[data-card-type="plan"] .huic-plan-icon.has-note{color:var(--huic-accent-ink)}
-.huic[data-card-type="plan"].is-pending .huic-plan-list{opacity:.62;transition:opacity .2s var(--huic-ease)}
 .huic[data-card-type="plan"] .huic-plan-note{min-height:30px;padding:4px 10px;font-size:13px;line-height:18px}
 .huic[data-card-type="plan"] .huic-plan-note-text{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
 .huic[data-card-type="plan"] .huic-plan-note-text>span{color:var(--huic-label-3)}
@@ -4622,6 +4630,7 @@ const PLAN_CSS = `
   .huic[data-card-type="plan"] .huic-plan-ctrl{position:static;grid-column:2;margin:-4px 0 -4px -6px}
   .huic[data-card-type="plan"] .huic-plan-step:has(>.huic-plan-ctrl) .huic-plan-titles{padding-right:0}
   .huic[data-card-type="plan"] .huic-plan-icon{opacity:1}
+  .huic[data-card-type="plan"].is-pending .huic-plan-ctrl{display:none}
   .huic[data-card-type="plan"] .huic-plan-keys{display:none !important}
 }
 `
@@ -5119,7 +5128,7 @@ const REVIEW_CSS = `
 .huic[data-card-type="review"] .huic-rev-bulk{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .huic[data-card-type="review"] .huic-rev-bulk .huic-btn{min-height:26px;padding:4px 10px;font-size:13px;line-height:18px}
 .huic[data-card-type="review"] .huic-rev-bulk .huic-rev-reset{margin-left:auto}
-.huic[data-card-type="review"] .huic-rev-list{list-style:none;margin:0;padding:0}
+.huic[data-card-type="review"] .huic-rev-list{list-style:none;margin:0 0 10px;padding:0}
 .huic[data-card-type="review"] .huic-rev-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start;margin:0;padding:12px 0;border-top:1px solid var(--huic-line)}
 .huic[data-card-type="review"] .huic-rev-item:first-child{border-top:0;padding-top:0}
 .huic[data-card-type="review"] .huic-rev-item:last-child{padding-bottom:0}
@@ -5140,8 +5149,8 @@ const REVIEW_CSS = `
 .huic[data-card-type="review"] .huic-rev-seg{flex:none}
 .huic[data-card-type="review"] .huic-rev-seg>button{flex:none;padding:4px 10px}
 .huic[data-card-type="review"] .huic-rev-seg>button svg{width:13px;height:13px;stroke-width:2}
-.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-keep{color:var(--huic-green-ink)}
-.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-drop{color:var(--huic-red-ink)}
+.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-keep svg{color:var(--huic-green-ink)}
+.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-drop svg{color:var(--huic-red-ink)}
 .huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-title,.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-preview{color:var(--huic-label-3)}
 .huic[data-card-type="review"].is-answered .huic-rev-item[data-decision="none"] .huic-rev-title{color:var(--huic-label-2)}
 .huic[data-card-type="review"] .huic-rev-ask{flex-wrap:wrap}
@@ -5348,14 +5357,14 @@ function ReviewCard({ card, sessionId, display, lang }) {
         ] }),
         editable
           ? jsxs('div', { className: 'huic-rev-side', children: [
-              segment(item, decision),
               jsx('button', {
                 type: 'button', className: cx('huic-rev-icon', note && 'has-note'),
                 'aria-label': t(lang, 'reviewCommentFor', { x: item.title }), title: t(lang, 'reviewComment'),
                 'aria-expanded': noteOpen, 'aria-controls': noteOpen ? noteId : undefined,
                 onClick: () => noteButton(item.id, noteOpen),
                 children: planIcon('note')
-              })
+              }),
+              segment(item, decision)
             ] })
           : jsx('div', { className: 'huic-rev-side', children: jsxs('span', {
               className: cx('huic-rev-stamp', decision && `is-${decision}`),
@@ -5502,10 +5511,10 @@ const CALC_CSS = `
 .huic[data-card-type="calc"] .huic-calc-box[data-invalid="true"]{border-color:var(--huic-red)}
 .huic[data-card-type="calc"] .huic-calc-box input{flex:1;min-width:0;height:32px;margin:0;padding:0 10px;border:0;background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;outline:none}
 .huic[data-card-type="calc"] .huic-calc-unit{flex:none;padding:0 10px 0 0;color:var(--huic-label-3);white-space:nowrap}
-.huic[data-card-type="calc"] .huic-calc-box.is-small{flex:none;width:clamp(84px,34%,140px)}
-.huic[data-card-type="calc"] .huic-calc-box.is-small input{height:26px;padding:0 4px 0 8px;text-align:right}
+.huic[data-card-type="calc"] .huic-calc-box.is-small{flex:none;width:84px}
+.huic[data-card-type="calc"] .huic-calc-box.is-small input{height:26px;padding:0 8px;text-align:right}
 .huic[data-card-type="calc"] .huic-calc-box.is-small .huic-calc-unit{padding-right:8px}
-.huic[data-card-type="calc"] .huic-calc-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:6px 0 4px;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
+.huic[data-card-type="calc"] .huic-calc-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:-2px 0 0;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
 .huic[data-card-type="calc"] .huic-calc-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08);transition:transform .1s var(--huic-ease)}
 .huic[data-card-type="calc"] .huic-calc-range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08)}
 .huic[data-card-type="calc"] .huic-calc-range::-moz-range-track{background:transparent}
@@ -5539,6 +5548,7 @@ const CALC_CSS = `
 .huic[data-card-type="calc"] .huic-calc-summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-content:start;margin:0;font-size:13px;line-height:18px}
 .huic[data-card-type="calc"] .huic-calc-summary dt{color:var(--huic-label-3)}
 .huic[data-card-type="calc"] .huic-calc-summary dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@container (max-width: 440px){.huic[data-card-type="calc"] .huic-calc-summary{grid-template-columns:minmax(0,1fr);row-gap:0}.huic[data-card-type="calc"] .huic-calc-summary dd{text-align:left;margin-bottom:6px}.huic[data-card-type="calc"] .huic-calc-row{flex-direction:column;gap:0}.huic[data-card-type="calc"] .huic-calc-row>span:last-child{text-align:left;max-width:none}}
 `
 
 function calcLocaleSep(lang) {
@@ -5959,8 +5969,9 @@ Object.assign(STRINGS.de, {
 // leader's bar takes the accent, so first place shows before a number is read.
 const DECISION_CSS = `
 .huic[data-card-type="decision"] .huic-dec-section{margin:0;padding:0;border:0;display:flex;flex-direction:column;min-width:0}
-.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 8px;padding:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
-.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,14fr) 2ch;align-items:center;gap:0 12px;min-height:30px}
+.huic[data-card-type="decision"] fieldset.huic-dec-section{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr) 2ch;column-gap:14px}
+.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 6px;padding:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-column:1 / -1;grid-template-columns:subgrid;align-items:center;min-height:32px}
 .huic[data-card-type="decision"] .huic-dec-crit-label{min-width:0}
 .huic[data-card-type="decision"] .huic-dec-crit-val{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;color:var(--huic-label-2)}
 .huic[data-card-type="decision"] .huic-dec-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:9px 0;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
@@ -5978,7 +5989,7 @@ const DECISION_CSS = `
 .huic[data-card-type="decision"] .huic-dec-opt[disabled]{cursor:default}
 .huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"]{background:var(--huic-accent-tint)}
 .huic[data-card-type="decision"] .huic-dec-opt:focus-visible{outline-offset:-2px;border-radius:var(--huic-r-md)}
-.huic[data-card-type="decision"] .huic-dec-rank{color:var(--huic-label-3);font-variant-numeric:tabular-nums}
+.huic[data-card-type="decision"] .huic-dec-rank{text-align:center;color:var(--huic-label-3);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .huic[data-card-type="decision"] .huic-dec-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
 .huic[data-card-type="decision"] .huic-dec-lead .huic-dec-name,.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"] .huic-dec-name{font-weight:600}
 .huic[data-card-type="decision"] .huic-dec-tied{color:var(--huic-label-3);font-size:13px;font-weight:400}
@@ -5989,12 +6000,6 @@ const DECISION_CSS = `
 .huic[data-card-type="decision"] .huic-dec-lead .huic-dec-bar>span{background:var(--huic-accent)}
 .huic[data-card-type="decision"] .huic-dec-note{grid-column:2 / -1;color:var(--huic-label-3);font-size:12px;line-height:16px}
 .huic[data-card-type="decision"] .huic-dec-warn{margin:0 0 8px;color:var(--huic-label-3);font-size:13px;line-height:18px}
-@container (max-width: 440px){
-  .huic[data-card-type="decision"] .huic-dec-crit{grid-template-columns:minmax(0,1fr) 2ch;padding:2px 0}
-  .huic[data-card-type="decision"] .huic-dec-crit-label{grid-column:1}
-  .huic[data-card-type="decision"] .huic-dec-crit-val{grid-column:2;grid-row:1}
-  .huic[data-card-type="decision"] .huic-dec-range{grid-column:1 / 3;grid-row:2;margin:9px 0}
-}
 `
 
 function decScoreNumber(value) { return Math.round(value * 10) / 10 }
@@ -6220,7 +6225,7 @@ Object.assign(STRINGS.de, {
 // are always shown on touch; they are only transparent at rest, so they stay in the tab order.
 const RANK_CSS = `
 .huic[data-card-type="rank"] .huic-rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill)}
-.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:8px 12px;background:transparent}
+.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:10px 12px;background:transparent}
 .huic[data-card-type="rank"] .huic-rank-item+.huic-rank-item::before{content:"";position:absolute;top:0;right:0;left:42px;border-top:1px solid var(--huic-line)}
 .huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag{z-index:2;border-radius:var(--huic-r-md);background:var(--huic-surface);box-shadow:var(--huic-shadow),0 0 0 1px var(--huic-line);transition:none}
 .huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag::before,.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag+.huic-rank-item::before{content:none}
@@ -6231,7 +6236,7 @@ const RANK_CSS = `
 .huic[data-card-type="rank"] .huic-rank-pos{flex:none;width:20px;text-align:center;color:var(--huic-label-3);font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .huic[data-card-type="rank"] .huic-rank-text{display:flex;flex-direction:column;min-width:0;flex:1}
 .huic[data-card-type="rank"] .huic-rank-detail{color:var(--huic-label-2);font-size:13px;line-height:18px}
-.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;gap:2px;opacity:0;transition:opacity .2s var(--huic-ease)}
+.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;gap:10px;opacity:0;transition:opacity .2s var(--huic-ease)}
 .huic[data-card-type="rank"] .huic-rank-item:hover .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-item:focus-within .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-moves{opacity:1}
 @media (hover:none),(pointer:coarse){.huic[data-card-type="rank"] .huic-rank-moves{opacity:1}}
 .huic[data-card-type="rank"] .huic-rank-move{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--huic-label-3);cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
@@ -6239,8 +6244,8 @@ const RANK_CSS = `
 .huic[data-card-type="rank"] .huic-rank-move[aria-disabled="true"]{color:var(--huic-label-4);cursor:default}
 .huic[data-card-type="rank"] .huic-rank-move svg{width:16px;height:16px}
 @container (max-width: 440px){
-  .huic[data-card-type="rank"] .huic-rank-moves{opacity:1}
-  .huic[data-card-type="rank"] .huic-rank-move{width:32px;height:32px}
+  .huic[data-card-type="rank"] .huic-rank-moves{opacity:1;gap:2px}
+  .huic[data-card-type="rank"] .huic-rank-move{width:32px;height:24px}
 }
 `
 

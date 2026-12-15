@@ -30,7 +30,7 @@ Object.assign(STRINGS.de, {
 // are always shown on touch; they are only transparent at rest, so they stay in the tab order.
 const RANK_CSS = `
 .huic[data-card-type="rank"] .huic-rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill)}
-.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:8px 12px;background:transparent}
+.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:10px 12px;background:transparent}
 .huic[data-card-type="rank"] .huic-rank-item+.huic-rank-item::before{content:"";position:absolute;top:0;right:0;left:42px;border-top:1px solid var(--huic-line)}
 .huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag{z-index:2;border-radius:var(--huic-r-md);background:var(--huic-surface);box-shadow:var(--huic-shadow),0 0 0 1px var(--huic-line);transition:none}
 .huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag::before,.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag+.huic-rank-item::before{content:none}
@@ -41,7 +41,7 @@ const RANK_CSS = `
 .huic[data-card-type="rank"] .huic-rank-pos{flex:none;width:20px;text-align:center;color:var(--huic-label-3);font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .huic[data-card-type="rank"] .huic-rank-text{display:flex;flex-direction:column;min-width:0;flex:1}
 .huic[data-card-type="rank"] .huic-rank-detail{color:var(--huic-label-2);font-size:13px;line-height:18px}
-.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;gap:2px;opacity:0;transition:opacity .2s var(--huic-ease)}
+.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;gap:10px;opacity:0;transition:opacity .2s var(--huic-ease)}
 .huic[data-card-type="rank"] .huic-rank-item:hover .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-item:focus-within .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-moves{opacity:1}
 @media (hover:none),(pointer:coarse){.huic[data-card-type="rank"] .huic-rank-moves{opacity:1}}
 .huic[data-card-type="rank"] .huic-rank-move{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--huic-label-3);cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
@@ -49,8 +49,8 @@ const RANK_CSS = `
 .huic[data-card-type="rank"] .huic-rank-move[aria-disabled="true"]{color:var(--huic-label-4);cursor:default}
 .huic[data-card-type="rank"] .huic-rank-move svg{width:16px;height:16px}
 @container (max-width: 440px){
-  .huic[data-card-type="rank"] .huic-rank-moves{opacity:1}
-  .huic[data-card-type="rank"] .huic-rank-move{width:32px;height:32px}
+  .huic[data-card-type="rank"] .huic-rank-moves{opacity:1;gap:2px}
+  .huic[data-card-type="rank"] .huic-rank-move{width:32px;height:24px}
 }
 `
 

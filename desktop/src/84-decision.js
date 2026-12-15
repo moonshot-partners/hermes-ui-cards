@@ -47,8 +47,9 @@ Object.assign(STRINGS.de, {
 // leader's bar takes the accent, so first place shows before a number is read.
 const DECISION_CSS = `
 .huic[data-card-type="decision"] .huic-dec-section{margin:0;padding:0;border:0;display:flex;flex-direction:column;min-width:0}
-.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 8px;padding:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
-.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,14fr) 2ch;align-items:center;gap:0 12px;min-height:30px}
+.huic[data-card-type="decision"] fieldset.huic-dec-section{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr) 2ch;column-gap:14px}
+.huic[data-card-type="decision"] .huic-dec-h{margin:0 0 6px;padding:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+.huic[data-card-type="decision"] .huic-dec-crit{display:grid;grid-column:1 / -1;grid-template-columns:subgrid;align-items:center;min-height:32px}
 .huic[data-card-type="decision"] .huic-dec-crit-label{min-width:0}
 .huic[data-card-type="decision"] .huic-dec-crit-val{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;color:var(--huic-label-2)}
 .huic[data-card-type="decision"] .huic-dec-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:9px 0;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
@@ -66,7 +67,7 @@ const DECISION_CSS = `
 .huic[data-card-type="decision"] .huic-dec-opt[disabled]{cursor:default}
 .huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"]{background:var(--huic-accent-tint)}
 .huic[data-card-type="decision"] .huic-dec-opt:focus-visible{outline-offset:-2px;border-radius:var(--huic-r-md)}
-.huic[data-card-type="decision"] .huic-dec-rank{color:var(--huic-label-3);font-variant-numeric:tabular-nums}
+.huic[data-card-type="decision"] .huic-dec-rank{text-align:center;color:var(--huic-label-3);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .huic[data-card-type="decision"] .huic-dec-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
 .huic[data-card-type="decision"] .huic-dec-lead .huic-dec-name,.huic[data-card-type="decision"] .huic-dec-opt[aria-pressed="true"] .huic-dec-name{font-weight:600}
 .huic[data-card-type="decision"] .huic-dec-tied{color:var(--huic-label-3);font-size:13px;font-weight:400}
@@ -77,12 +78,6 @@ const DECISION_CSS = `
 .huic[data-card-type="decision"] .huic-dec-lead .huic-dec-bar>span{background:var(--huic-accent)}
 .huic[data-card-type="decision"] .huic-dec-note{grid-column:2 / -1;color:var(--huic-label-3);font-size:12px;line-height:16px}
 .huic[data-card-type="decision"] .huic-dec-warn{margin:0 0 8px;color:var(--huic-label-3);font-size:13px;line-height:18px}
-@container (max-width: 440px){
-  .huic[data-card-type="decision"] .huic-dec-crit{grid-template-columns:minmax(0,1fr) 2ch;padding:2px 0}
-  .huic[data-card-type="decision"] .huic-dec-crit-label{grid-column:1}
-  .huic[data-card-type="decision"] .huic-dec-crit-val{grid-column:2;grid-row:1}
-  .huic[data-card-type="decision"] .huic-dec-range{grid-column:1 / 3;grid-row:2;margin:9px 0}
-}
 `
 
 function decScoreNumber(value) { return Math.round(value * 10) / 10 }
