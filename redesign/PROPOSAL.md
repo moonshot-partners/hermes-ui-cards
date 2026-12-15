@@ -423,19 +423,41 @@ buttons (2.1:1) are exempt and excluded. Two things failed on the first pass and
 cards and on the board: the chosen Send/Skip segment in dark (now text-coloured label, coloured icon),
 and a plan dimmed during its undo window (no longer dimmed).
 
-**Where the cards differ from the mock-ups, on purpose.**
+**Where the cards differ from the mock-ups, on purpose.** The mock-ups are static HTML; these are the
+places where the working card keeps something the mock-up left out.
 
 - checklist: the count beside the title reads "1 of 5 done" (the existing string) instead of "1 of 5".
 - compare: an answered card keeps its "No sources linked" line.
 - form: an error and the required-count show together in the footer.
 - plan: the keyboard hint appears only while the keyboard is in the list. At 360 px the note and move
   buttons sit on their own line under the step instead of beside the title.
-- review: at 360 px the Send/Skip control sits on its own line under the draft.
 - confirm: a long detail value (a file path) keeps its own line and its copy button.
 - quiz: the tick on the green circle is black or white, whichever contrasts with the host's green.
 - Text areas keep the browser's resize grip. Date and time fields keep the browser's own picker icon.
 - The answered form and calc show the summary only when the stored answer has the values; otherwise
   the locked fields stay.
+
+**Differences left open** (found in the side-by-side check, small, not fixed):
+
+- compare at 360 px: the "Recommended" badge sits on its own line under the tagline (mock: beside it),
+  and "Best of 3" is a small pill beside the value.
+- form: a lone field in the last row ("Users affected") runs full width; the mock gives it half.
+- confirm at 360 px: details stay label-left, value-right; the mock stacks them.
+- The gap above a footer is a few pixels tighter than the mock in plan, review and recipe.
+- The large numerals (slider value, quiz result) look heavier than the mock; with no Apple fonts on the
+  capture machine this could not be judged.
+
+**Verified only in part.**
+
+- Hover: the capture browser reports no hover, which shows plan and rank buttons permanently. The rest
+  state (buttons hidden) and the reveal on keyboard focus were rendered with the touch rule switched
+  off; a real mouse hover was not.
+- Accents: all six were measured for contrast; purple and green were also looked at, orange and red
+  were not. Compact density was looked at on two cards.
+- Contrast leaves out picture-tile captions (text over a photo) and placeholder text.
+
+**Not rendered at all:** German strings, the maximum sizes per card, the 440 px width, Reduce Motion
+(the rule is in the shared CSS; it was not exercised).
 
 **Not verified.** A running Hermes Desktop (the renders use the built plugin with Hermes' default
 theme tokens in headless Chromium), Safari and Firefox, Hermes themes other than the default, and SF

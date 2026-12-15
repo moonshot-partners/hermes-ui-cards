@@ -112,10 +112,6 @@ const REVIEW_CSS = `
 .huic[data-card-type="review"] .huic-rev-stamp.is-keep{color:var(--huic-green-ink)}
 .huic[data-card-type="review"] .huic-rev-stamp.is-drop{color:var(--huic-label-2)}
 @container (max-width: 440px){
-  .huic[data-card-type="review"] .huic-rev-item{grid-template-columns:minmax(0,1fr)}
-  .huic[data-card-type="review"] .huic-rev-side{grid-column:1;grid-row:auto;margin-top:8px;justify-content:space-between}
-  .huic[data-card-type="review"] .huic-rev-seg{flex:1}
-  .huic[data-card-type="review"] .huic-rev-seg>button{flex:1 1 0}
   .huic[data-card-type="review"] .huic-rev-bulk .huic-rev-reset{margin-left:0}
 }
 `
