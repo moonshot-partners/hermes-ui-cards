@@ -3,7 +3,7 @@
 // prompts for dangerous commands still apply when the model then runs the command.
 
 const RISK_KEY = { low: 'riskLow', medium: 'riskMedium', high: 'riskHigh' }
-const RISK_BARS = { low: 1, medium: 2, high: 3 }
+const RISK_ICON = { low: 'info', medium: 'alert', high: 'octagon' }
 
 Object.assign(STRINGS.en, {
   confirmApprovalHint: 'Hermes may still ask for its own approval before running it.',
@@ -22,64 +22,33 @@ Object.assign(STRINGS.de, {
   confirmPending: 'Freigegeben · wird in {s} s gesendet', confirmUndo: 'Rückgängig'
 })
 
-// Escalation ladder: low = calm accent, medium = orange outline, high = red fill and a
-// tinted panel. The exact command sits in a terminal-like block right above the decision.
+// Reads top to bottom like an alert: question, what and why, the exact command, the risk, then
+// the answer. Risk is one line whose icon changes shape with the level. Yes is filled only at
+// low risk, tinted at medium and red-tinted at high: a risky action is never the loudest thing.
 const CONFIRM_CSS = `
-.huic[data-card-type="confirm"]{--risk:var(--huic-accent)}
-.huic[data-card-type="confirm"]:has(.huic-risk-medium){--risk:var(--ui-orange,var(--ui-yellow,var(--huic-accent)))}
-.huic[data-card-type="confirm"]:has(.huic-risk-high){--risk:var(--ui-red,var(--huic-accent))}
-.huic[data-card-type="confirm"]{--huic-on-risk:var(--huic-on-accent);--risk-hover:color-mix(in srgb,var(--risk) 86%,var(--ui-text-primary))}
-.huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{--fill:var(--ui-text-tertiary);--on-fill:var(--huic-on-accent)}
-${HUIC_RELATIVE}{
- .huic[data-card-type="confirm"]{--huic-on-risk:${huicOnColor('var(--risk)')};--risk-hover:color-mix(in srgb,var(--risk) 86%,${huicOnColor('var(--risk)', true)})}
- .huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{--on-fill:${huicOnColor('var(--fill)')}}
-}
-.huic[data-card-type="confirm"] .huic-confirm-action{margin:0;font-size:13.5px;line-height:20px;color:var(--ui-text-primary)}
-.huic[data-card-type="confirm"] .huic-confirm-reason{margin:-8px 0 0;color:var(--ui-text-tertiary);font-size:12.5px;line-height:18px}
-.huic[data-card-type="confirm"] .huic-confirm-command{display:flex;flex-direction:column;gap:6px}
-.huic[data-card-type="confirm"] .huic-confirm-command .huic-code-block{box-shadow:inset 0 0 0 1px var(--huic-line),inset 2px 0 0 color-mix(in srgb,var(--risk) 70%,transparent)}
-.huic[data-card-type="confirm"] .huic-risk{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;font-size:12.5px;line-height:18px}
-.huic[data-card-type="confirm"] .huic-risk>b{font-weight:600}
-.huic[data-card-type="confirm"] .huic-risk-text{color:var(--ui-text-secondary);flex:1 1 12em;min-width:0}
-.huic[data-card-type="confirm"] .huic-risk-low{color:var(--ui-text-secondary)}
-.huic[data-card-type="confirm"] .huic-risk-medium,.huic[data-card-type="confirm"] .huic-risk-high{padding:10px 12px;border-radius:var(--huic-r-md);color:var(--risk);background:color-mix(in srgb,var(--risk) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--risk) 22%,transparent)}
-.huic[data-card-type="confirm"] .huic-risk-meter{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
-.huic[data-card-type="confirm"] .huic-risk-meter>i{display:block;width:4px;border-radius:1px;background:color-mix(in srgb,currentColor 22%,transparent)}
-.huic[data-card-type="confirm"] .huic-risk-meter>i:nth-child(1){height:6px}
-.huic[data-card-type="confirm"] .huic-risk-meter>i:nth-child(2){height:9px}
-.huic[data-card-type="confirm"] .huic-risk-meter>i:nth-child(3){height:12px}
-.huic[data-card-type="confirm"] .huic-risk-meter>i.on{background:currentColor}
-.huic[data-card-type="confirm"] .huic-risk-low .huic-risk-meter{color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="confirm"] .huic-confirm-foot .huic-foot{flex-wrap:wrap-reverse}
-.huic[data-card-type="confirm"] .huic-confirm-foot .huic-foot>.huic-btn-ghost:first-child{margin-right:auto}
+.huic[data-card-type="confirm"] .huic-confirm-what{display:flex;flex-direction:column;gap:2px}
+.huic[data-card-type="confirm"] .huic-confirm-action{margin:0;color:var(--ui-text-primary)}
+.huic[data-card-type="confirm"] .huic-confirm-reason{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="confirm"] .huic-risk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:18px;color:var(--huic-label-2)}
+.huic[data-card-type="confirm"] .huic-risk>.huic-ico{flex:none;font-size:16px;margin-top:1px}
+.huic[data-card-type="confirm"] .huic-risk b{font-weight:600}
+.huic[data-card-type="confirm"] .huic-risk-medium>.huic-ico,.huic[data-card-type="confirm"] .huic-risk-medium b{color:var(--huic-orange-ink)}
+.huic[data-card-type="confirm"] .huic-risk-high>.huic-ico,.huic[data-card-type="confirm"] .huic-risk-high b{color:var(--huic-red-ink)}
 .huic[data-card-type="confirm"] .huic-confirm-decide{display:flex;gap:8px;margin-left:auto;max-width:100%}
 .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{min-width:0}
-.huic[data-card-type="confirm"] .huic-btn-danger-outline{background:transparent;color:var(--risk);box-shadow:inset 0 0 0 1px var(--risk)}
-.huic[data-card-type="confirm"] .huic-btn-danger-outline:hover:not([disabled]){background:color-mix(in srgb,var(--risk) 10%,transparent)}
-.huic[data-card-type="confirm"] .huic-btn-danger{background:var(--risk);color:var(--huic-on-risk)}
-.huic[data-card-type="confirm"] .huic-btn-danger:hover:not([disabled]){background:var(--risk-hover)}
-.huic[data-card-type="confirm"] .huic-confirm-approval{display:flex;gap:6px;align-items:flex-start;margin:0;padding:0 var(--huic-pad) 12px;color:var(--ui-text-tertiary);font-size:11.5px;line-height:16px}
-.huic[data-card-type="confirm"] .huic-confirm-approval svg{flex:none;width:13px;height:13px;margin-top:1px}
-.huic[data-card-type="confirm"] .huic-confirm-receipt{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;padding:3px 12px 3px 3px;border-radius:999px;font-size:13px;font-weight:600;line-height:20px;color:var(--ui-text-primary);background:var(--ui-bg-tertiary,var(--ui-bg-quaternary));animation:huic-pop .3s var(--huic-ease) both}
-.huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;background:var(--fill);color:var(--on-fill)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-yes{background:color-mix(in srgb,var(--ui-green,var(--huic-accent)) 14%,transparent)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-yes>span:first-child{--fill:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-change{background:color-mix(in srgb,var(--huic-accent) 14%,transparent)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-change>span:first-child{--fill:var(--huic-accent)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt .huic-ico{width:12px;height:12px;stroke-width:2}
-.huic[data-card-type="confirm"] .huic-confirm-edit{scroll-margin:16px 0 120px;display:flex;flex-direction:column;gap:8px;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line);background:color-mix(in srgb,var(--huic-accent) 5%,transparent);box-shadow:inset 3px 0 0 var(--huic-accent);animation:huic-fade .2s var(--huic-ease) both}
-.huic[data-card-type="confirm"] .huic-confirm-edit .huic-label{display:flex;align-items:center;gap:6px}
-.huic[data-card-type="confirm"] .huic-confirm-edit .huic-label .huic-ico{color:var(--huic-accent);font-size:14px}
-.huic[data-card-type="confirm"] .huic-confirm-edit textarea{min-height:76px;background:var(--ui-chat-surface-background,var(--ui-base))}
-.huic[data-card-type="confirm"] .huic-confirm-edit-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.huic[data-card-type="confirm"] .huic-confirm-approval{align-items:flex-start}
+.huic[data-card-type="confirm"] .huic-confirm-approval>svg{margin-top:1.5px}
+.huic[data-card-type="confirm"] .huic-foot+.huic-confirm-approval{margin-top:-6px}
+.huic[data-card-type="confirm"] .huic-confirm-receipt{display:inline-flex;gap:6px;align-items:center;font-size:13px;line-height:22px;font-weight:600;color:var(--huic-label-2);animation:huic-fade .35s var(--huic-ease) both}
+.huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{display:inline-flex}
+.huic[data-card-type="confirm"] .huic-confirm-receipt.is-yes{color:var(--huic-green-ink)}
+.huic[data-card-type="confirm"] .huic-confirm-receipt.is-change{color:var(--huic-accent-ink)}
+.huic[data-card-type="confirm"] .huic-confirm-receipt .huic-ico{font-size:14px;stroke-width:2}
+.huic[data-card-type="confirm"] .huic-confirm-edit{scroll-margin:16px 0 120px}
 .huic[data-card-type="confirm"] .huic-confirm-edit-row>.huic-help{margin-right:auto}
-.huic[data-card-type="confirm"] .huic-confirm-pending{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line);background:color-mix(in srgb,var(--risk) 8%,transparent);color:var(--ui-text-primary)}
-.huic[data-card-type="confirm"] .huic-confirm-pending>span:first-child{flex:1 1 12em;min-width:0;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.huic[data-card-type="confirm"] .huic-confirm-pending>span:first-child>.huic-ico{color:var(--risk);font-size:15px}
-.huic[data-card-type="confirm"] .huic-confirm-drain{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--risk);transform-origin:left;animation:huic-confirm-drain var(--undo-ms) linear both}
-@keyframes huic-confirm-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @container (max-width: 440px){
- .huic[data-card-type="confirm"] .huic-risk-text{flex-basis:100%}
+ .huic[data-card-type="confirm"] .huic-confirm-decide{flex:1 1 auto}
+ .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{flex:1 1 auto}
 }
 `
 
@@ -138,16 +107,21 @@ function ConfirmCard({ card, sessionId, display, lang }) {
 
   const decision = ans.answer?.data?.decision
   const receipt = { yes: ['check', 'confirmApproved'], no: ['cross', 'confirmDeclined'], change: ['pencil', 'confirmChanged'] }[decision]
+  // Approved, Declined or Change requested: a status word beside the title.
+  const status = receipt ? jsxs('span', { className: cx('huic-confirm-receipt', `is-${decision}`), children: [
+    jsx('span', { 'aria-hidden': true, children: jsx(Icon, { name: receipt[0] }) }),
+    jsx('span', { children: t(lang, receipt[1]) })
+  ] }) : null
   const body = [
     jsx('style', { children: CONFIRM_CSS }, 'style'),
-    receipt ? jsxs('div', { className: cx('huic-confirm-receipt', `is-${decision}`), children: [
-      jsx('span', { 'aria-hidden': true, children: jsx(Icon, { name: receipt[0] }) }),
-      jsx('span', { children: t(lang, receipt[1]) })
-    ] }, 'receipt') : null,
-    jsx('p', { className: 'huic-confirm-action', children: card.action }, 'action'),
-    card.reason ? jsx('p', { className: 'huic-confirm-reason', children: card.reason }, 'reason') : null,
+    !card.title && status ? jsx('div', { children: status }, 'receipt') : null,
+    jsxs('div', { className: 'huic-confirm-what', children: [
+      jsx('p', { className: 'huic-confirm-action', children: card.action }),
+      card.reason ? jsx('p', { className: 'huic-confirm-reason', children: card.reason }) : null
+    ] }, 'what'),
     card.command ? jsxs('div', { className: 'huic-confirm-command', children: [
-      jsx('span', { className: 'huic-eyebrow', children: t(lang, 'confirmCommand') }),
+      // The monospace block with its $ prompt needs no visible label; screen readers keep it.
+      jsx('span', { className: 'huic-sr', children: t(lang, 'confirmCommand') }),
       jsx(CodeBlock, { code: card.command, lang, prompt: true })
     ] }, 'cmd') : null,
     card.details && card.details.length
@@ -159,9 +133,11 @@ function ConfirmCard({ card, sessionId, display, lang }) {
           {
             className: cx('huic-risk', `huic-risk-${risk.level}`),
             children: [
-              jsx('span', { className: 'huic-risk-meter', 'aria-hidden': true, children: [1, 2, 3].map(n => jsx('i', { className: n <= RISK_BARS[risk.level] ? 'on' : undefined }, n)) }),
-              jsx('b', { children: t(lang, RISK_KEY[risk.level]) }),
-              risk.text ? jsx('span', { className: 'huic-risk-text', children: risk.text }) : null
+              jsx(Icon, { name: RISK_ICON[risk.level] }),
+              jsxs('span', { children: [
+                jsx('b', { children: t(lang, RISK_KEY[risk.level]) }),
+                risk.text ? jsxs('span', { className: 'huic-risk-text', children: [' · ', risk.text] }) : null
+              ] })
             ]
           },
           'risk'
@@ -170,8 +146,8 @@ function ConfirmCard({ card, sessionId, display, lang }) {
   ]
 
   // The change request takes the footer's place: a labelled box right where Change… was.
-  const editor = jsxs('div', { className: 'huic-confirm-edit', children: [
-    jsxs('label', { className: 'huic-label', id: changeLabelId, htmlFor: changeId + '-area', children: [jsx(Icon, { name: 'pencil' }), t(lang, 'changePlaceholder')] }),
+  const editor = jsxs('div', { className: 'huic-editor huic-confirm-edit', children: [
+    jsx('label', { className: 'huic-label', id: changeLabelId, htmlFor: changeId + '-area', children: t(lang, 'changePlaceholder') }),
     jsx('textarea', {
       id: changeId + '-area',
       ref: changeRef,
@@ -192,40 +168,35 @@ function ConfirmCard({ card, sessionId, display, lang }) {
         }
       }
     }),
-    jsxs('div', { className: 'huic-confirm-edit-row', children: [
+    jsxs('div', { className: 'huic-editor-actions huic-confirm-edit-row', children: [
       jsx(KeyHint, { id: changeId, text: t(lang, 'confirmChangeHint'), className: 'huic-help' }),
-      jsx(Btn, { variant: 'ghost', onClick: () => setChanging(false), children: t(lang, 'cancel') }),
+      jsx(Btn, { onClick: () => setChanging(false), children: t(lang, 'cancel') }),
       jsx(Btn, { variant: 'primary', disabled: !change.trim(), onClick: sendChange, children: t(lang, 'sendChange') })
     ] })
   ] })
 
-  const pendingBar = pending ? jsxs('div', { className: 'huic-confirm-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${pending.ms}ms` }, children: [
-    jsxs('span', { children: [jsx(Icon, { name: 'check' }), jsx(Countdown, { ms: pending.ms, say: s => t(lang, 'confirmPending', { s }) })] }),
+  const pendingBar = pending ? jsxs('div', { className: 'huic-pending huic-confirm-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${pending.ms}ms` }, children: [
+    jsx('span', { children: jsx(Countdown, { ms: pending.ms, say: s => t(lang, 'confirmPending', { s }) }) }),
     jsx(Btn, { ref: undoRef, variant: 'secondary', onClick: undo, children: jsxs(Fragment, { children: [jsx(Icon, { name: 'undo' }), t(lang, 'confirmUndo')] }) }),
-    jsx('span', { className: 'huic-confirm-drain', 'aria-hidden': true })
+    jsx('span', { className: 'huic-pending-drain huic-confirm-drain', 'aria-hidden': true })
   ] }) : null
 
-  const buttons = [
-    card.allowChange !== false
-      ? jsx(Btn, { ref: changeButtonRef, variant: 'ghost', onClick: () => setChanging(true), children: t(lang, 'change') }, 'change')
-      : null,
-    // No and Yes stay together; when the row is too narrow, Change… moves below them.
-    jsxs('span', { className: 'huic-confirm-decide', children: [
-      jsx(Btn, { variant: 'secondary', onClick: () => ans.submit({ decision: 'no' }), children: card.cancelLabel || t(lang, 'no') }),
-      jsx(Btn, {
-        ref: yesRef,
-        variant: risk?.level === 'high' ? 'danger' : risk?.level === 'medium' ? 'danger-outline' : 'primary',
-        onClick: approve,
-        children: card.confirmLabel || t(lang, 'yes')
-      })
-    ] }, 'decide')
-  ]
+  const changeButton = card.allowChange !== false
+    ? jsx(Btn, { ref: changeButtonRef, variant: 'plain', onClick: () => setChanging(true), children: t(lang, 'change') })
+    : null
+  // No and Yes stay together as two capsules; Change… is the quiet way out at the left edge.
+  const buttons = jsxs('span', { className: 'huic-confirm-decide', children: [
+    jsx(Btn, { variant: 'secondary', onClick: () => ans.submit({ decision: 'no' }), children: card.cancelLabel || t(lang, 'no') }),
+    jsx(Btn, {
+      ref: yesRef,
+      variant: risk?.level === 'high' ? 'danger' : risk?.level === 'medium' ? 'tinted' : 'primary',
+      onClick: approve,
+      children: card.confirmLabel || t(lang, 'yes')
+    })
+  ] })
 
-  const approval = card.command ? jsxs('p', { className: 'huic-confirm-approval', children: [
-    jsxs('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, 'aria-hidden': true, children: [
-      jsx('path', { d: 'M8 1.75 3 3.5v4c0 3.1 2.1 5.4 5 6.75 2.9-1.35 5-3.65 5-6.75v-4z', strokeLinejoin: 'round' }),
-      jsx('path', { d: 'm5.75 8 1.6 1.6 2.9-3.2', strokeLinecap: 'round', strokeLinejoin: 'round' })
-    ] }),
+  const approval = card.command ? jsxs('p', { className: 'huic-foot-sub huic-confirm-approval', children: [
+    jsx(Icon, { name: 'shield' }),
     jsx('span', { children: t(lang, 'confirmApprovalHint') })
   ] }) : null
 
@@ -234,9 +205,10 @@ function ConfirmCard({ card, sessionId, display, lang }) {
     display,
     labelId,
     title: card.title,
+    aside: card.title ? status : undefined,
     children: body,
     footer: ans.showActions ? jsxs('div', { className: 'huic-confirm-foot', children: [
-      pending ? pendingBar : changing ? editor : jsx(Footer, { children: buttons }),
+      pending ? pendingBar : changing ? editor : jsx(Footer, { lead: changeButton, children: buttons }),
       approval
     ] }) : null,
     after: ans.status

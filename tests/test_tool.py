@@ -49,6 +49,10 @@ def test_desktop_returns_media_card_and_writes_markdown_copy(isolated):
     assert "Capabilities → Plugins → HUI+ Cards → Desktop" in text
     assert "\n\nWhere to?  \n\n1\\. Lisbon  \n2\\. Berlin  \n" in text
     assert out["media"] in out["next"]
+    # A typed reply ("2", "the second one") is mapped to the options in the order the card shows them.
+    assert "types an answer instead of using the card" in out["next"]
+    assert "in the order shown" in out["next"] and "only the available slots" in out["next"]
+    assert '[hui-card] {json}' in out["next"] and out["cardId"] in out["next"]  # the literal braces survive .format
     assert "error" not in out  # Desktop treats a result with `error` as a failed call
 
 

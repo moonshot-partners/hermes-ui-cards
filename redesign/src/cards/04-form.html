@@ -1,0 +1,65 @@
+@meta {"type":"form","does":"Fill in up to 12 fields (text, long text, number, date, time, email, select, toggle) with required marks and checks; a draft is kept.","gets":"The values, by field name."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Book a table</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-form">
+      <div class="ac-field is-wide"><label class="ac-label">Name</label><div class="ac-input is-empty">&nbsp;</div></div>
+      <div class="ac-field"><label class="ac-label">Date</label><div class="ac-input is-empty">mm/dd/yyyy{{i calendar}}</div></div>
+      <div class="ac-field"><label class="ac-label">Guests <small>optional</small></label><div class="ac-input ac-num">2</div></div>
+      <div class="ac-field is-wide"><label class="ac-label">Area <small>optional</small></label><div class="ac-input is-empty">Please choose{{i chevrons}}</div></div>
+      <div class="ac-setrow is-wide"><label class="ac-label">High chair needed</label><span class="ac-switch"></span></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">0 of 2 required filled</span><button class="ac-btn is-primary">Book</button></footer>
+</section>
+@state error | Sent with required fields empty | error
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Book a table</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-form">
+      <div class="ac-field is-wide"><label class="ac-label">Name</label><div class="ac-input is-invalid is-empty">&nbsp;</div><span class="ac-err">{{i alert}}Please fill this in.</span></div>
+      <div class="ac-field"><label class="ac-label">Date</label><div class="ac-input is-invalid is-empty">mm/dd/yyyy{{i calendar}}</div><span class="ac-err">{{i alert}}Please fill this in.</span></div>
+      <div class="ac-field"><label class="ac-label">Guests <small>optional</small></label><div class="ac-input ac-num">2</div></div>
+      <div class="ac-field is-wide"><label class="ac-label">Area <small>optional</small></label><div class="ac-input is-empty">Please choose{{i chevrons}}</div></div>
+      <div class="ac-setrow is-wide"><label class="ac-label">High chair needed</label><span class="ac-switch"></span></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note" style="color:var(--ac-red)">Please check the marked fields.</span><button class="ac-btn is-primary">Book</button></footer>
+</section>
+@state variant | Long text, help, units | variant
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Report the bug</h3><p class="ac-sub">I'll file it in the tracker with these details.</p></div></header>
+  <div class="ac-body">
+    <div class="ac-form">
+      <div class="ac-field is-wide"><label class="ac-label">Summary</label><div class="ac-input is-empty">One line</div></div>
+      <div class="ac-field is-wide"><label class="ac-label">Steps to reproduce</label><div class="ac-input is-area is-empty">&nbsp;</div><span class="ac-help">Numbered steps work best</span></div>
+      <div class="ac-field is-wide"><label class="ac-label">Contact email</label><div class="ac-input">mia@example.org</div></div>
+      <div class="ac-field"><label class="ac-label">Severity <small>optional</small></label><div class="ac-input">Normal{{i chevrons}}</div></div>
+      <div class="ac-field"><label class="ac-label">First seen at <small>optional</small></label><div class="ac-input ac-num">02:05 PM{{i clock}}</div></div>
+      <div class="ac-field"><label class="ac-label">Users affected <small>optional</small></label><div class="ac-input ac-num">12<span class="unit">users</span></div></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">1 of 3 required filled</span><button class="ac-btn is-primary">File bug</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Book a table</h3></div></header>
+  <div class="ac-body">
+    <dl class="ac-kv">
+      <dt>Name</dt><dd>Mia Berger</dd>
+      <dt>Date</dt><dd>Sat 21 Nov 2026</dd>
+      <dt>Guests</dt><dd>2</dd>
+      <dt>Area</dt><dd class="ac-3">Not set</dd>
+      <dt>High chair needed</dt><dd>no</dd>
+    </dl>
+  </div>
+  {{receipt check|Book a table — Name: Mia Berger · Date: Sat 21 Nov 2026 · Guests: 2 · High chair needed: no}}
+</section>
+@rationale
+Labels sit directly above their fields and short fields share a row. The button is filled from the start, because pressing it is how you find out what is missing. Once sent, the fields turn into a plain summary.
+@removed
+- The numbered rail with a tick per filled field: a second progress display next to the footer count.
+- The row of dashes above "0 of 2 required filled"; the sentence says it.
+- A separate rule under every field.
+- Disabled-looking inputs on the answered card, replaced by label and value pairs with the same content.

@@ -59,8 +59,8 @@ test('confirm: long details stack and an absolute path copies in full', async t 
   assert.equal(copied, path)
 })
 
-test('confirm: risk levels choose quiet, outlined or filled danger actions', async t => {
-  for (const [level, variant] of [['low', 'primary'], ['medium', 'danger-outline'], ['high', 'danger']]) {
+test('confirm: Yes is filled only at low risk, tinted at medium, red-tinted at high', async t => {
+  for (const [level, variant] of [['low', 'primary'], ['medium', 'tinted'], ['high', 'danger']]) {
     const { container } = await render(t, { ...confirm, risk: { level, text: 'Consider the impact.' } })
     assert.ok(buttonByText(container, 'Yes, go ahead').classList.contains(`huic-btn-${variant}`))
     assert.ok(container.querySelector(`.huic-risk-${level}`))
@@ -134,7 +134,7 @@ test('steps: optional stuck note is passed intact as answer.note without navigat
   const { container } = await render(t, steps, { registration })
   await click(buttonByText(container, 'Next'))
   const stuck = buttonByText(container, 'Stuck here')
-  assert.ok(stuck.closest('.huic-steps-left'))
+  assert.ok(stuck.closest('.huic-foot-lead'), 'the side path sits at the footer\'s left edge, away from Next')
   await click(stuck)
   const input = container.querySelector('input')
   assert.ok((document.activeElement) === (input))

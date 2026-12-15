@@ -84,7 +84,7 @@ test('compact recipe preserves scaled quantities and restores owned ingredients'
   await m.unmount()
   m = await mount(result, {registration})
   assert.equal(m.container.querySelector('input[type=checkbox]').checked, true)
-  assert.match(m.container.querySelector('.huic-rcp-count').textContent, /5 servings/)
+  assert.match(m.container.querySelector('.huic-sub').textContent, /5 servings/)
   await m.unmount()
 })
 

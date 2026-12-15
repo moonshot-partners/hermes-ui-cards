@@ -85,13 +85,14 @@ function useCardAnswer(card, sessionId, lang) {
     ? jsx(AnsweredBar, { lang, record: record.answer, focus: focusAnswer })
     : !sessionId || problem === 'failed'
       ? jsx(NoticeBar, {
+          kind: sessionId ? 'error' : undefined,
           text: t(lang, sessionId ? 'sendFailed' : 'inactive'),
           action: jsx(Btn, { variant: 'ghost', onClick: () => setProblem(null), children: t(lang, 'retry') })
         })
       : problem === 'oversize'
-        ? jsx(NoticeBar, { text: t(lang, 'oversize') })
+        ? jsx(NoticeBar, { kind: 'error', text: t(lang, 'oversize') })
       : syncing && slowCheck
-        ? jsx(NoticeBar, { text: t(lang, 'checkingAnswer') })
+        ? jsx(NoticeBar, { kind: 'busy', text: t(lang, 'checkingAnswer') })
       : server.failed && !syncing
         ? jsx(NoticeBar, {
             text: t(lang, 'checkFailed'),

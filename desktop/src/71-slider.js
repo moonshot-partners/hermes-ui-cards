@@ -26,23 +26,26 @@ function sliderParse(text) {
   return Number.isFinite(n) ? n : null
 }
 
+// One number, large, in rounded tabular figures with the unit small beside it, over a thin track
+// with a white knob (white in every theme, like the shadow under it: it is an object, not ink).
+// The figure is a text field: the footer hint says so, focus underlines it.
 const SLIDER_CSS = `
-.huic[data-card-type="slider"] .huic-slider-value{display:flex;justify-content:center;align-items:baseline;gap:6px;padding-top:4px}
-.huic[data-card-type="slider"] .huic-slider-num{appearance:textfield;-moz-appearance:textfield;min-width:3ch;max-width:100%;padding:0 2px 2px;border:0;border-bottom:1.5px dashed var(--ui-stroke-secondary);border-radius:0;background:transparent;color:inherit;font:inherit;font-size:28px;font-weight:600;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.huic[data-card-type="slider"] .huic-slider-value{display:flex;justify-content:center;align-items:baseline;gap:4px}
+.huic[data-card-type="slider"] .huic-slider-num{appearance:textfield;-moz-appearance:textfield;min-width:3ch;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:0 1.5px 0 transparent;color:inherit;font:inherit;font-family:var(--huic-round);font-size:34px;font-weight:600;line-height:40px;letter-spacing:.004em;text-align:center;font-variant-numeric:tabular-nums;cursor:text;transition:box-shadow .2s var(--huic-ease)}
 .huic[data-card-type="slider"] .huic-slider-num::-webkit-inner-spin-button,.huic[data-card-type="slider"] .huic-slider-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.huic[data-card-type="slider"] .huic-slider-num:hover:not(:disabled){border-bottom-color:var(--ui-text-tertiary)}
-.huic[data-card-type="slider"] .huic-slider-num:focus{outline:0;border-bottom:1.5px solid var(--huic-accent)}
-.huic[data-card-type="slider"] .huic-slider-num:disabled{border-bottom-color:transparent;opacity:1;-webkit-text-fill-color:currentColor}
-.huic[data-card-type="slider"] .huic-slider-unit{font-size:16px;font-weight:500;color:var(--ui-text-secondary)}
-.huic[data-card-type="slider"] .huic-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:12px 0 6px;padding:0;border-radius:999px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--ui-bg-quaternary) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
-.huic[data-card-type="slider"] .huic-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent);transition:transform .1s}
-.huic[data-card-type="slider"] .huic-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent)}
+.huic[data-card-type="slider"] .huic-slider-num:hover:not(:disabled){box-shadow:0 1.5px 0 var(--huic-line-strong)}
+.huic[data-card-type="slider"] .huic-slider-num:focus{outline:0;box-shadow:0 1.5px 0 var(--huic-accent)}
+.huic[data-card-type="slider"] .huic-slider-num:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+.huic[data-card-type="slider"] .huic-slider-unit{font-size:17px;line-height:22px;font-weight:500;letter-spacing:-.02em;color:var(--huic-label-2)}
+.huic[data-card-type="slider"] .huic-slider-track{display:flex;flex-direction:column;gap:4px}
+.huic[data-card-type="slider"] .huic-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:9px 0;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
+.huic[data-card-type="slider"] .huic-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08);transition:transform .1s var(--huic-ease)}
+.huic[data-card-type="slider"] .huic-range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08)}
 .huic[data-card-type="slider"] .huic-range::-moz-range-track{background:transparent}
-.huic[data-card-type="slider"] .huic-range:hover:not(:disabled)::-webkit-slider-thumb{transform:scale(1.12)}
+.huic[data-card-type="slider"] .huic-range:active:not(:disabled)::-webkit-slider-thumb{transform:scale(1.08)}
 .huic[data-card-type="slider"] .huic-range:disabled{cursor:default}
-.huic[data-card-type="slider"] .huic-range:focus-visible{outline-offset:6px}
-.huic[data-card-type="slider"] .huic-slider-ends{display:flex;justify-content:space-between;gap:12px;margin:0}
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="slider"] .huic-range::-webkit-slider-thumb{transition:none}}
+.huic[data-card-type="slider"] .huic-range:focus-visible{outline-offset:10px}
+.huic[data-card-type="slider"] .huic-slider-ends{display:flex;justify-content:space-between;gap:12px;margin:0;color:var(--huic-label-3);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
 `
 
 function SliderCard({ card, sessionId, display, lang }) {
@@ -90,7 +93,7 @@ function SliderCard({ card, sessionId, display, lang }) {
             min: card.min, max: card.max, step: card.step || 1,
             value: ans.locked ? String(value) : (text ?? String(value)),
             disabled: ans.locked, 'aria-labelledby': labelId,
-            style: { width: `${Math.max(2, (text ?? String(value)).length) + 0.6}ch` },
+            style: { width: `${Math.max(2, (text ?? String(value)).length) + 0.2}ch` },
             onChange: e => { if (!ans.locked) setText(e.target.value) },
             onBlur: () => { if (!ans.locked) commit() },
             onKeyDown: e => {
@@ -103,17 +106,19 @@ function SliderCard({ card, sessionId, display, lang }) {
           card.unit ? jsx('span', { className: 'huic-slider-unit', children: card.unit }) : null
         ]
       }),
-      jsx('input', {
-        type: 'range', className: 'huic-range', min: card.min, max: card.max, step: card.step || 1, value: live,
-        disabled: ans.locked, 'aria-labelledby': labelId, 'aria-valuetext': valueText,
-        style: { '--fill': `${fill}%` },
-        onChange: change,
-        onKeyDown: e => { if (e.key === 'Enter' && ans.showActions) { e.preventDefault(); send(value) } }
-      }),
-      jsxs('div', {
-        className: 'huic-sub huic-slider-ends',
-        children: [jsx('span', { children: card.minLabel || withUnit(card.min) }), jsx('span', { style: { textAlign: 'right' }, children: card.maxLabel || withUnit(card.max) })]
-      })
+      jsxs('div', { className: 'huic-slider-track', children: [
+        jsx('input', {
+          type: 'range', className: 'huic-range', min: card.min, max: card.max, step: card.step || 1, value: live,
+          disabled: ans.locked, 'aria-labelledby': labelId, 'aria-valuetext': valueText,
+          style: { '--fill': `${fill}%` },
+          onChange: change,
+          onKeyDown: e => { if (e.key === 'Enter' && ans.showActions) { e.preventDefault(); send(value) } }
+        }),
+        jsxs('div', {
+          className: 'huic-slider-ends',
+          children: [jsx('span', { children: card.minLabel || withUnit(card.min) }), jsx('span', { style: { textAlign: 'right' }, children: card.maxLabel || withUnit(card.max) })]
+        })
+      ] })
     ],
     footer: ans.showActions ? jsx(Footer, {
       hint: t(lang, 'sliderHint'),

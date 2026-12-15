@@ -1,0 +1,35 @@
+@meta {"type":"rank","does":"Put 2–12 items in order by dragging, with the arrow buttons, or with Alt+↑/↓.","gets":"The order."}
+@state default | Default (pointer on item 3) | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">What matters most in the next release?</h3><p class="ac-sub">I'll plan the sprint from the top down.</p></div></header>
+  <div class="ac-body">
+    <ol class="ac-list has-lead" aria-label="Your order">
+      <li class="ac-row"><span class="ac-idx">1</span><span class="ac-row-text"><span>Faster search</span><span class="ac-row-desc">Results in under a second</span></span><span class="ac-grip">{{i grip}}</span></li>
+      <li class="ac-row"><span class="ac-idx">2</span><span class="ac-row-text"><span>Dark mode</span></span><span class="ac-grip">{{i grip}}</span></li>
+      <li class="ac-row is-hover"><span class="ac-idx">3</span><span class="ac-row-text"><span>Offline mode</span><span class="ac-row-desc">Read saved articles without a connection</span></span><button class="ac-iconbtn ac-reveal" aria-label="Move Offline mode up">{{i up}}</button><button class="ac-iconbtn ac-reveal" aria-label="Move Offline mode down">{{i down}}</button><span class="ac-grip">{{i grip}}</span></li>
+      <li class="ac-row"><span class="ac-idx">4</span><span class="ac-row-text"><span>Export to PDF</span></span><span class="ac-grip">{{i grip}}</span></li>
+      <li class="ac-row"><span class="ac-idx">5</span><span class="ac-row-text"><span>Fewer notifications</span></span><span class="ac-grip">{{i grip}}</span></li>
+    </ol>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">Drag to reorder</span><button class="ac-btn is-primary">Send order</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">What matters most in the next release?</h3><p class="ac-sub">I'll plan the sprint from the top down.</p></div></header>
+  <div class="ac-body">
+    <ol class="ac-list has-lead">
+      <li class="ac-row"><span class="ac-idx">1</span><span class="ac-row-text"><span>Faster search</span><span class="ac-row-desc">Results in under a second</span></span></li>
+      <li class="ac-row"><span class="ac-idx">2</span><span class="ac-row-text"><span>Dark mode</span></span></li>
+      <li class="ac-row"><span class="ac-idx">3</span><span class="ac-row-text"><span>Offline mode</span><span class="ac-row-desc">Read saved articles without a connection</span></span></li>
+      <li class="ac-row"><span class="ac-idx">4</span><span class="ac-row-text"><span>Export to PDF</span></span></li>
+      <li class="ac-row"><span class="ac-idx">5</span><span class="ac-row-text"><span>Fewer notifications</span></span></li>
+    </ol>
+  </div>
+  {{receipt check|My order: 1. Faster search, 2. Dark mode, 3. Offline mode, 4. Export to PDF, 5. Fewer notifications}}
+</section>
+@rationale
+An ordered list should look like one: a single list with the handle on the right, where reorderable lists on a Mac or iPhone have it. The arrow buttons for reordering without dragging appear on the row in use (item 3) and on touch.
+@removed
+- The grip dots on the left and the pair of arrows on every row at rest (ten arrows here).
+- The filled accent circle on position 1, which made the first item look selected.
+- A border around each item.

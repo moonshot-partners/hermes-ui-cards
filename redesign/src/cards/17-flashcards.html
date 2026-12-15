@@ -1,0 +1,35 @@
+@meta {"type":"flashcards","does":"Flip up to 40 cards, mark each as known or again, repeat the missed ones for up to three rounds, then send the result.","gets":"What you knew and what to practise."}
+@state default | Default (front) | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Spanish: at the restaurant</h3></div><span class="ac-head-aside">Card 1 of 6</span></header>
+  <div class="ac-body">
+    <div class="ac-progress" style="--v:0%"><i></i></div>
+    <div class="ac-flash"><span class="w">la cuenta</span></div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">0 known</span><button class="ac-btn is-primary">Show answer</button></footer>
+</section>
+@state back | Flipped (back) | back
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Spanish: at the restaurant</h3></div><span class="ac-head-aside">Card 1 of 6</span></header>
+  <div class="ac-body">
+    <div class="ac-progress" style="--v:0%"><i></i></div>
+    <div class="ac-flash is-back"><span class="q">la cuenta</span><span class="w">the bill</span></div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">0 known</span><button class="ac-btn">{{i again}}Again</button><button class="ac-btn is-primary">{{i check}}Knew it</button></footer>
+</section>
+@state round2 | Second round | result
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Spanish: at the restaurant</h3></div><span class="ac-head-aside">Round 2 of 3 · Card 1 of 1</span></header>
+  <div class="ac-body">
+    <div class="ac-progress" style="--v:83%"><i></i></div>
+    <div class="ac-flash"><span class="w">sin gluten</span></div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">5 known</span><button class="ac-btn is-primary">Show answer</button></footer>
+</section>
+@rationale
+The one card that should feel like an object: a soft panel with the word large in the middle. Flipping tints it and keeps the question small above the answer, so you see what you were asked while judging yourself.
+@removed
+- The "FRONT" and "BACK" labels: the tint and the question above the answer show which side is up (the side is still announced to screen readers).
+- The second paper edge peeking out under the card, a decoration that suggested a stack you cannot leaf through.
+- Full-width centred buttons; they move to the footer.
+- The tick in front of "0 known".

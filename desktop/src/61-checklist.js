@@ -8,42 +8,45 @@ Object.assign(STRINGS.de, {
   checklistResumed: 'Hier geht’s weiter, wo du aufgehört hast'
 })
 
-// Long lists stay calm: eyebrow group headings with live counts, custom ticks that draw
-// in, done items fade back. Header and Done pin while a tall list scrolls past.
+// A list you own: round ticks, quiet rows divided by hairlines, done items dim (no strike-through).
+// The count sits beside the title, the bar under it. A category shows its tally and chevron only
+// when collapsed (or on hover and focus): while it is open the ticks are right there.
+// Header and Done pin while a tall list scrolls past.
 const CHECKLIST_CSS = `
-.huic[data-card-type="checklist"]{overflow:visible;background:var(--ui-chat-surface-background,var(--ui-base))}
-.huic[data-card-type="checklist"]>.huic-check-head{padding:var(--huic-pad) var(--huic-pad) 8px;background:inherit;border-radius:11px 11px 0 0;display:flex;flex-direction:column;gap:8px}
-.huic[data-card-type="checklist"]>.huic-foot{background:inherit;border-radius:0 0 11px 11px}
-.huic[data-card-type="checklist"].huic-check-sticky>.huic-check-head{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--huic-line)}
-.huic[data-card-type="checklist"].huic-check-sticky>.huic-foot{position:sticky;bottom:0;z-index:2}
-.huic[data-card-type="checklist"] .huic-check-count{flex:none;color:var(--ui-text-tertiary);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
-.huic[data-card-type="checklist"] .huic-check-list{display:flex;flex-direction:column;gap:4px}
+.huic[data-card-type="checklist"]{overflow:visible}
+.huic[data-card-type="checklist"]>.huic-check-head{padding:var(--huic-pad) var(--huic-pad) 0;background:inherit;border-radius:15px 15px 0 0;display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic[data-card-type="checklist"] .huic-check-top{display:flex;gap:12px;align-items:flex-start}
+.huic[data-card-type="checklist"] .huic-check-top>.huic-title{flex:1;min-width:0}
+.huic[data-card-type="checklist"]>.huic-foot{background:inherit;border-radius:0 0 15px 15px}
+.huic[data-card-type="checklist"].huic-check-sticky>.huic-check-head{position:sticky;top:0;z-index:3;padding-bottom:var(--huic-gap);box-shadow:0 1px 0 var(--huic-line)}
+.huic[data-card-type="checklist"].huic-check-sticky>.huic-foot{position:sticky;bottom:0;z-index:2;padding-top:var(--huic-gap);box-shadow:0 -1px 0 var(--huic-line)}
+.huic[data-card-type="checklist"] .huic-check-count{flex:none;margin-left:auto;color:var(--huic-label-3);font-size:13px;line-height:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.huic[data-card-type="checklist"] .huic-check-list{display:flex;flex-direction:column;gap:var(--huic-gap)}
 .huic[data-card-type="checklist"] .huic-check-group{border:0;margin:0;padding:0;min-width:0}
-.huic[data-card-type="checklist"] .huic-check-group+.huic-check-group{margin-top:4px}
 .huic[data-card-type="checklist"] .huic-check-group>legend{padding:0;width:100%}
-.huic[data-card-type="checklist"] .huic-check-heading{display:flex;align-items:center;gap:6px;min-height:32px;width:100%;margin:0 -8px;width:calc(100% + 16px);border:0;border-radius:var(--huic-r-sm);padding:6px 8px 4px;background:transparent;color:var(--ui-text-tertiary);font:inherit;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer;transition:background .15s,color .15s}
-.huic[data-card-type="checklist"] .huic-check-heading:hover{color:var(--ui-text-secondary);background:var(--ui-row-hover-background,var(--ui-control-hover-background))}
-.huic[data-card-type="checklist"] .huic-check-chevron{width:12px;height:12px;flex:none;transition:transform .18s var(--huic-ease)}
-.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"] .huic-check-chevron{transform:rotate(90deg)}
+.huic[data-card-type="checklist"] .huic-check-heading{display:flex;align-items:center;gap:4px;width:100%;margin:0;border:0;border-radius:var(--huic-r-sm);padding:0 0 4px;background:transparent;color:var(--huic-label-2);font:inherit;font-size:13px;line-height:18px;font-weight:600;text-align:left;cursor:pointer;transition:color .2s var(--huic-ease)}
+.huic[data-card-type="checklist"] .huic-check-heading:hover{color:var(--ui-text-primary)}
+.huic[data-card-type="checklist"] .huic-check-chevron{width:12px;height:12px;flex:none;color:var(--huic-label-3);transition:transform .2s var(--huic-ease),opacity .2s var(--huic-ease)}
+.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"] .huic-check-chevron{transform:rotate(90deg);opacity:0}
+.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"]:hover .huic-check-chevron,.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"]:focus-visible .huic-check-chevron{opacity:1}
 .huic[data-card-type="checklist"] .huic-check-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.huic[data-card-type="checklist"] .huic-check-gcount{margin-left:auto;padding-left:8px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.huic[data-card-type="checklist"] .huic-check-gcount.is-done{color:var(--ui-green,var(--huic-accent))}
+.huic[data-card-type="checklist"] .huic-check-gcount{margin-left:auto;padding-left:8px;font-weight:400;color:var(--huic-label-3);font-variant-numeric:tabular-nums}
+.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"] .huic-check-gcount{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.huic[data-card-type="checklist"] .huic-check-gcount.is-done{color:var(--huic-green-ink)}
 .huic[data-card-type="checklist"] .huic-check-gcount.is-done::before{content:"✓ "}
-.huic[data-card-type="checklist"] .huic-check-row{align-items:flex-start;gap:10px;min-height:32px;margin:0 -8px;padding:6px 8px;border-radius:var(--huic-r-sm);cursor:pointer;transition:background .12s}
-.huic[data-card-type="checklist"] .huic-check-row:hover:has(input:not(:disabled)),.huic[data-card-type="checklist"] .huic-check-heading:hover{background:var(--ui-row-hover-background,var(--ui-control-hover-background))}
+.huic[data-card-type="checklist"] .huic-check-row{align-items:flex-start;gap:10px;min-height:32px;padding:6px 0;cursor:pointer}
+.huic[data-card-type="checklist"] .huic-check-row+.huic-check-row{border-top:1px solid var(--huic-line)}
 .huic[data-card-type="checklist"] .huic-check-row:has(input:disabled){cursor:default}
-.huic[data-card-type="checklist"] .huic-check-box{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:16px;height:16px;margin:2px 0 0;border:1.5px solid var(--ui-text-quaternary,var(--huic-line-strong));border-radius:5px;background:transparent;cursor:inherit;transition:background .15s,border-color .15s}
+.huic[data-card-type="checklist"] .huic-check-box{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:18px;height:18px;margin:1px 0 0;border:1.5px solid var(--huic-line-strong);border-radius:50%;background:transparent;cursor:inherit;transition:background .2s var(--huic-ease),border-color .2s var(--huic-ease)}
 .huic[data-card-type="checklist"] .huic-check-box::after{content:"";width:8px;height:4px;border-left:2px solid var(--huic-on-accent);border-bottom:2px solid var(--huic-on-accent);transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .2s var(--huic-ease)}
 .huic[data-card-type="checklist"] .huic-check-row:hover .huic-check-box:not(:checked):not(:disabled){border-color:var(--huic-accent)}
 .huic[data-card-type="checklist"] .huic-check-box:checked{background:var(--huic-accent);border-color:var(--huic-accent)}
 .huic[data-card-type="checklist"] .huic-check-box:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
-.huic[data-card-type="checklist"] .huic-check-box:disabled{opacity:.7}
-.huic[data-card-type="checklist"] .huic-check-text{transition:color .2s}
-.huic[data-card-type="checklist"] .huic-check-row.is-checked .huic-check-text{color:var(--ui-text-tertiary);text-decoration:line-through;text-decoration-color:var(--ui-text-quaternary,currentColor)}
-.huic[data-card-type="checklist"] .huic-check-row.is-checked .huic-opt-desc{opacity:.7}
-.huic[data-card-type="checklist"] .huic-check-resumed{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:6px 10px;border-radius:var(--huic-r-sm);background:color-mix(in srgb,var(--huic-accent) 7%,transparent);color:var(--ui-text-secondary);font-size:12px;animation:huic-fade .3s var(--huic-ease) both}
-.huic[data-card-type="checklist"] .huic-check-resumed::before{content:"↻";color:var(--huic-accent)}
-.huic[data-card-type="checklist"] .huic-foot>.huic-hint::before{content:"✓ ";color:var(--ui-green,var(--huic-accent))}
+.huic[data-card-type="checklist"] .huic-check-text{transition:color .2s var(--huic-ease)}
+.huic[data-card-type="checklist"] .huic-check-row .huic-opt-desc{font-size:12px;line-height:16px;color:var(--huic-label-3)}
+.huic[data-card-type="checklist"] .huic-check-row.is-checked .huic-check-text{color:var(--huic-label-3)}
+.huic[data-card-type="checklist"] .huic-check-resumed{margin:0;color:var(--huic-label-3);font-size:12px;line-height:16px;animation:huic-fade .35s var(--huic-ease) both}
+@media (pointer: coarse){.huic[data-card-type="checklist"] .huic-check-row{min-height:44px;padding:12px 0}}
 `
 
 function groupItems(items) {
@@ -132,17 +135,12 @@ function ChecklistCard({ card, sessionId, display, lang }) {
   const total = card.items.length
   const done = card.items.filter(i => checked.includes(i.id)).length
   const pct = total ? Math.round((done / total) * 100) : 0
-  const progress = jsxs('div', {
-    className: 'huic-row',
-    children: [
-      jsx('div', {
-        className: 'huic-progress', style: { flex: 1 }, role: 'progressbar',
-        'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': done,
-        'aria-label': t(lang, 'progress', { done, total }),
-        children: jsx('span', { style: { width: `${pct}%` } })
-      }),
-      jsx('span', { className: 'huic-check-count', 'aria-hidden': true, children: t(lang, 'progress', { done, total }) })
-    ]
+  const count = jsx('span', { className: 'huic-check-count', 'aria-hidden': true, children: t(lang, 'progress', { done, total }) })
+  const progress = jsx('div', {
+    className: 'huic-progress', role: 'progressbar',
+    'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': done,
+    'aria-label': t(lang, 'progress', { done, total }),
+    children: jsx('span', { style: { width: `${pct}%` } })
   })
 
   const groups = grouped.map((group, gi) => {
@@ -158,8 +156,8 @@ function ChecklistCard({ card, sessionId, display, lang }) {
             ref: el => { groupButtons.current[group.name] = el },
             onClick: () => setExpanded(prev => ({ ...prev, [group.name]: !open })),
             children: [
-              jsx('svg', { className: 'huic-check-chevron', viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true, children: jsx('path', { d: 'm4.5 2.5 3.5 3.5-3.5 3.5', strokeLinecap: 'round', strokeLinejoin: 'round' }) }),
               jsx('span', { className: 'huic-check-name', title: group.name, children: group.name }),
+              jsx('svg', { className: 'huic-check-chevron', viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true, children: jsx('path', { d: 'm4.5 2.5 3.5 3.5-3.5 3.5', strokeLinecap: 'round', strokeLinejoin: 'round' }) }),
               jsxs('span', { className: cx('huic-check-gcount', groupDone === group.items.length && 'is-done'), children: [jsx('span', { className: 'huic-sr', children: ' · ' }), `${groupDone}/${group.items.length}`] })
             ]
           })
@@ -192,16 +190,19 @@ function ChecklistCard({ card, sessionId, display, lang }) {
   return jsxs('section', {
     ref: frameRef,
     className: cx('huic', display?.compact && 'huic-compact', sticky && 'huic-check-sticky'),
-    style: { '--huic-accent': ACCENT_VARS[display?.accent || 'app'] || ACCENT_VARS.app },
+    style: { '--huic-accent': ACCENT_VARS[display?.accent || 'app'] || ACCENT_VARS.app, '--huic-on-fallback': ON_ACCENT_FALLBACK[display?.accent || 'app'] || ON_ACCENT_FALLBACK.app },
     'data-card-type': card.type, 'aria-labelledby': card.title ? labelId : undefined, 'aria-label': card.title ? undefined : card.type,
     children: [
       jsx(Style, {}), jsx('style', { children: CHECKLIST_CSS }),
       jsxs('header', {
         className: 'huic-check-head',
-        children: [card.title ? jsx('h3', { className: 'huic-title', id: labelId, children: card.title }) : null, progress]
+        children: [
+          jsxs('div', { className: 'huic-check-top', children: [card.title ? jsx('h3', { className: 'huic-title', id: labelId, children: card.title }) : null, count] }),
+          progress
+        ]
       }),
       jsxs('div', {
-        className: 'huic-body', style: { paddingTop: 0 },
+        className: 'huic-body',
         children: [resumed ? jsx('p', { className: 'huic-check-resumed', role: 'status', children: t(lang, 'checklistResumed') }) : null,
           jsx('div', { role: 'group', className: 'huic-check-list', 'aria-labelledby': card.title ? labelId : undefined, children: groups })]
       }),

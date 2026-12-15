@@ -1,0 +1,97 @@
+@meta {"type":"confirm","does":"Read one action with its reason, risk, details and exact command, then Yes, No or Change. A medium- or high-risk Yes waits out the undo time.","gets":"Your decision, or the text of the change you asked for."}
+@state default | Default (medium risk) | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Delete old log files?</h3></div></header>
+  <div class="ac-body">
+    <div><p>Delete 14 log files older than 30 days in ~/logs</p><p class="ac-sub">They use 2.3 GB and nothing reads them</p></div>
+    <div class="ac-code"><code>find ~/logs -name '*.log' -mtime +30 -delete</code>{{copy}}</div>
+    <div class="ac-risk is-medium">{{i alert}}<span><b>Medium risk</b> · Deleted files can't be restored</span></div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-plain ac-lead">Change…</button><button class="ac-btn">No</button><button class="ac-btn is-tinted">Yes, go ahead</button></footer>
+  <div class="ac-foot-sub">{{i shield}}Hermes may still ask for its own approval before running it.</div>
+</section>
+@state variant | High risk, details, own button labels | variant
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Drop the staging database?</h3></div></header>
+  <div class="ac-body">
+    <div><p>Drop database blog_staging on db-staging-2</p><p class="ac-sub">The migration test needs a clean database</p></div>
+    <div class="ac-code"><code>dropdb --host db-staging-2 blog_staging</code>{{copy}}</div>
+    <dl class="ac-kv">
+      <dt>Size</dt><dd>4.1 GB</dd>
+      <dt>Last backup</dt><dd>5 Nov 2026, 02:00</dd>
+      <dt>Dump file</dt><dd class="is-path">/backups/staging/blog_staging-2026-11-05.dump</dd>
+    </dl>
+    <div class="ac-risk is-high">{{i octagon}}<span><b>High risk</b> · All staging data is lost; the last dump is 3 days old</span></div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-plain ac-lead">Change…</button><button class="ac-btn">Keep it</button><button class="ac-btn is-destructive">Drop database</button></footer>
+  <div class="ac-foot-sub">{{i shield}}Hermes may still ask for its own approval before running it.</div>
+</section>
+@state change | Change… opened | change
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Delete old log files?</h3></div></header>
+  <div class="ac-body">
+    <div><p>Delete 14 log files older than 30 days in ~/logs</p><p class="ac-sub">They use 2.3 GB and nothing reads them</p></div>
+    <div class="ac-code"><code>find ~/logs -name '*.log' -mtime +30 -delete</code>{{copy}}</div>
+    <div class="ac-risk is-medium">{{i alert}}<span><b>Medium risk</b> · Deleted files can't be restored</span></div>
+  </div>
+  <div class="ac-editor">
+    <label class="ac-label">What should be different?</label>
+    <div class="ac-input is-area is-focus"><span class="ph">Describe what should change</span></div>
+    <div class="ac-editor-actions"><button class="ac-btn">Cancel</button><button class="ac-btn is-primary" disabled>Send change</button></div>
+  </div>
+  <div class="ac-foot-sub">{{i shield}}Hermes may still ask for its own approval before running it.</div>
+</section>
+@state pending | Undo window | pending
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Delete old log files?</h3></div></header>
+  <div class="ac-body">
+    <div><p>Delete 14 log files older than 30 days in ~/logs</p><p class="ac-sub">They use 2.3 GB and nothing reads them</p></div>
+    <div class="ac-code"><code>find ~/logs -name '*.log' -mtime +30 -delete</code>{{copy}}</div>
+    <div class="ac-risk is-medium">{{i alert}}<span><b>Medium risk</b> · Deleted files can't be restored</span></div>
+  </div>
+  <div class="ac-pending" style="--v:72%"><span>Approved · sending in <span class="ac-num">4</span> s</span><button class="ac-btn">{{i undo}}Undo</button></div>
+  <div class="ac-foot-sub" style="margin-top:0">{{i shield}}Hermes may still ask for its own approval before running it.</div>
+</section>
+@state answered | Approved | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Delete old log files?</h3></div><span class="ac-status is-ok">{{i check}}Approved</span></header>
+  <div class="ac-body">
+    <div><p>Delete 14 log files older than 30 days in ~/logs</p><p class="ac-sub">They use 2.3 GB and nothing reads them</p></div>
+    <div class="ac-code"><code>find ~/logs -name '*.log' -mtime +30 -delete</code>{{copy}}</div>
+    <div class="ac-risk is-medium">{{i alert}}<span><b>Medium risk</b> · Deleted files can't be restored</span></div>
+  </div>
+  {{receipt check|Yes, go ahead: Delete old log files}}
+</section>
+@state declined | Declined | declined
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Delete old log files?</h3></div><span class="ac-status is-no">{{i cross}}Declined</span></header>
+  <div class="ac-body">
+    <div><p>Delete 14 log files older than 30 days in ~/logs</p><p class="ac-sub">They use 2.3 GB and nothing reads them</p></div>
+    <div class="ac-code"><code>find ~/logs -name '*.log' -mtime +30 -delete</code>{{copy}}</div>
+    <div class="ac-risk is-medium">{{i alert}}<span><b>Medium risk</b> · Deleted files can't be restored</span></div>
+  </div>
+  {{receipt cross|No, don't: Delete old log files}}
+</section>
+@state narrow | Narrow chat column, 360 px | variant
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Drop the staging database?</h3></div></header>
+  <div class="ac-body">
+    <div><p>Drop database blog_staging on db-staging-2</p><p class="ac-sub">The migration test needs a clean database</p></div>
+    <div class="ac-code"><code>dropdb --host db-staging-2 blog_staging</code>{{copy}}</div>
+    <dl class="ac-kv">
+      <dt>Size</dt><dd>4.1 GB</dd>
+      <dt>Last backup</dt><dd>5 Nov 2026, 02:00</dd>
+      <dt>Dump file</dt><dd class="is-path">/backups/staging/blog_staging-2026-11-05.dump</dd>
+    </dl>
+    <div class="ac-risk is-high">{{i octagon}}<span><b>High risk</b> · All staging data is lost; the last dump is 3 days old</span></div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-plain ac-lead">Change…</button><button class="ac-btn">Keep it</button><button class="ac-btn is-destructive">Drop database</button></footer>
+  <div class="ac-foot-sub">{{i shield}}Hermes may still ask for its own approval before running it.</div>
+</section>
+@rationale
+It reads top to bottom like an alert: question, what and why, the exact command, the risk, then the answer. Yes and No are capsules of equal size. Yes is filled only at low risk; it is tinted at medium and red at high, so a risky action is never the loudest thing on the card.
+@removed
+- The "COMMAND" label above the command: the monospace block with a $ prompt is unmistakable.
+- The coloured rail on the command block and the tinted box around the risk. Risk is one line with an icon whose shape changes with the level.
+- Rules between every detail row; label and value align in two columns.
+- The pill behind Approved and Declined; it becomes a status word beside the title.

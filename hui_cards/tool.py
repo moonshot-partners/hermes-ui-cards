@@ -654,7 +654,8 @@ DESKTOP_NEXT = (
     "Do not repeat the card's content as text and do not ask the same question again. Then end your turn. "
     "The user's answer arrives as their next message: line 1 is a short summary; after an "
     "'--- Attached Context ---' line comes '[hui-card] {{json}}' with \"card\": \"{card_id}\" and the "
-    "answer. Act on the JSON."
+    "answer. Act on the JSON. If the user types an answer instead of using the card, map the number or "
+    "words they typed to the card's options in the order shown (schedule: count only the available slots)."
 )
 TEXT_NEXT = (
     "Interactive cards can't be shown on this surface. Send the text in `text` as your reply, unchanged "

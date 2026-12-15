@@ -58,43 +58,33 @@ Object.assign(STRINGS.de, {
 
 const FLASH_ROUNDS = 3
 
+// The one card that is an object: a soft panel with the word large in the middle. Flipping
+// tints it and keeps the question small above the answer. Position sits beside the title, the
+// buttons in the footer like on every other card.
 const FLASH_CSS = `
-.huic[data-card-type="flashcards"] .huic-fc-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:0;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="flashcards"] .huic-fc-meta b{color:var(--ui-text-secondary);font-weight:600}
-.huic[data-card-type="flashcards"] .huic-fc-counts{display:flex;gap:10px}
-.huic[data-card-type="flashcards"] .huic-fc-scene{position:relative;perspective:1400px;margin:6px 0 10px}
-.huic[data-card-type="flashcards"] .huic-fc-scene::before,.huic[data-card-type="flashcards"] .huic-fc-scene::after{content:"";position:absolute;left:10px;right:10px;top:0;bottom:-6px;border:1px solid var(--ui-stroke-tertiary);border-radius:16px;background:var(--ui-chat-surface-background,var(--ui-base,Canvas));display:none}
-.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="2"]::before,.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::before,.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::after{display:block}
-.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::after{left:20px;right:20px;bottom:-12px}
-.huic[data-card-type="flashcards"] .huic-fc-scene[data-left="3"]::before{bottom:-6px}
-.huic[data-card-type="flashcards"] .huic-fc{position:relative;z-index:1;display:grid;width:100%;min-height:200px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.75,.25,1);animation:huic-fc-in .22s ease-out;border-radius:16px;-webkit-tap-highlight-color:transparent}
+.huic[data-card-type="flashcards"] .huic-fc-meta{margin:0}
+.huic[data-card-type="flashcards"] .huic-fc-counts{display:inline}
+.huic[data-card-type="flashcards"] .huic-fc-scene{position:relative;perspective:1400px}
+.huic[data-card-type="flashcards"] .huic-fc{position:relative;z-index:1;display:grid;width:100%;min-height:168px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s var(--huic-ease);animation:huic-fc-in .2s var(--huic-ease);border-radius:var(--huic-r-group);text-align:center}
 .huic[data-card-type="flashcards"] .huic-fc[data-flipped="true"]{transform:rotateY(180deg)}
-.huic[data-card-type="flashcards"] .huic-fc-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;padding:34px 22px 22px;border:1px solid var(--ui-stroke-secondary);border-radius:16px;background:var(--ui-chat-surface-background,var(--ui-base,Canvas));text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 3px color-mix(in srgb,var(--ui-text-primary) 10%,transparent)}
-.huic[data-card-type="flashcards"] .huic-fc-back{transform:rotateY(180deg);border-color:color-mix(in srgb,var(--huic-accent) 45%,var(--ui-stroke-secondary));background:color-mix(in srgb,var(--huic-accent) 7%,var(--ui-chat-surface-background,var(--ui-base,Canvas)))}
-.huic[data-card-type="flashcards"] .huic-fc-tag{position:absolute;top:12px;left:0;right:0;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-.huic[data-card-type="flashcards"] .huic-fc-back .huic-fc-tag{color:var(--huic-accent)}
-.huic[data-card-type="flashcards"] .huic-fc-text{margin:0;font-size:22px;font-weight:600;line-height:1.3;white-space:pre-wrap}
-.huic[data-card-type="flashcards"] .huic-fc-back .huic-fc-text{font-weight:500}
-.huic[data-card-type="flashcards"] .huic-fc-long .huic-fc-text{font-size:15px;font-weight:500}
-.huic[data-card-type="flashcards"] .huic-fc-hinttext{margin:0;color:var(--ui-text-secondary);font-size:13px;font-style:italic;white-space:pre-wrap}
-.huic[data-card-type="flashcards"] .huic-fc-flipmark{position:absolute;right:12px;bottom:9px;color:var(--ui-text-quaternary,var(--ui-text-tertiary));font-size:11px}
-.huic[data-card-type="flashcards"] .huic-fc-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.huic[data-card-type="flashcards"] .huic-fc-actions .huic-btn{flex:1 1 0;min-width:120px;max-width:240px;padding:9px 14px}
-.huic[data-card-type="flashcards"] .huic-fc-keys{margin:6px 0 0;text-align:center;color:var(--ui-text-tertiary);font-size:11.5px}
-.huic[data-card-type="flashcards"] .huic-fc-score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:2px 0 0}
-.huic[data-card-type="flashcards"] .huic-fc-big{font-size:30px;font-weight:700;line-height:1.1;color:var(--huic-accent-ink);font-variant-numeric:tabular-nums}
+.huic[data-card-type="flashcards"] .huic-fc-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:24px;border-radius:var(--huic-r-group);background:var(--huic-fill);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
+.huic[data-card-type="flashcards"] .huic-fc-back{transform:rotateY(180deg);background:var(--huic-accent-tint)}
+.huic[data-card-type="flashcards"] .huic-fc-q{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="flashcards"] .huic-fc-text{margin:0;font-size:22px;font-weight:600;line-height:28px;letter-spacing:-.012em;white-space:pre-wrap}
+.huic[data-card-type="flashcards"] .huic-fc-long .huic-fc-text{font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.006em}
+.huic[data-card-type="flashcards"] .huic-fc-hinttext{margin:6px 0 0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="flashcards"] .huic-fc-score{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0}
+.huic[data-card-type="flashcards"] .huic-fc-big{font-family:var(--huic-round);font-size:34px;font-weight:600;line-height:40px;letter-spacing:.004em;font-variant-numeric:tabular-nums}
 .huic[data-card-type="flashcards"] .huic-fc-allknown{display:flex;align-items:center;gap:6px;margin:0}
-.huic[data-card-type="flashcards"] .huic-fc-allknown .huic-ico{color:var(--ui-green,var(--huic-accent));stroke-width:2}
-.huic[data-card-type="flashcards"] .huic-fc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.huic[data-card-type="flashcards"] .huic-fc-list li{display:flex;gap:8px;align-items:baseline;margin:0;padding:6px 10px;border:1px solid var(--ui-stroke-tertiary);border-radius:9px}
-.huic[data-card-type="flashcards"] .huic-fc-list li>span:first-child{flex:none;color:var(--ui-text-tertiary);font-weight:700}
-.huic[data-card-type="flashcards"] .huic-fc-list li small{display:block;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="flashcards"] .huic-fc-h{margin:2px 0 0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-@keyframes huic-fc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.huic[data-card-type="flashcards"] .huic-fc-allknown .huic-ico{color:var(--huic-green-ink);stroke-width:2}
+.huic[data-card-type="flashcards"] .huic-fc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill)}
+.huic[data-card-type="flashcards"] .huic-fc-list li{display:flex;flex-direction:column;margin:0;padding:8px 12px}
+.huic[data-card-type="flashcards"] .huic-fc-list li+li{border-top:1px solid var(--huic-line)}
+.huic[data-card-type="flashcards"] .huic-fc-list li small{display:block;color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="flashcards"] .huic-fc-h{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+@keyframes huic-fc-in{from{opacity:0}to{opacity:1}}
 @container (max-width: 440px){
-  .huic[data-card-type="flashcards"] .huic-fc-text{font-size:19px}
-  .huic[data-card-type="flashcards"] .huic-fc-face{padding:32px 16px 20px}
-  .huic[data-card-type="flashcards"] .huic-fc-actions .huic-btn{min-width:0}
+  .huic[data-card-type="flashcards"] .huic-fc-face{padding:20px 16px}
 }
 @media (prefers-reduced-motion: reduce){
   .huic[data-card-type="flashcards"] .huic-fc{transition:none !important;animation:none !important;transform:none !important}
@@ -144,12 +134,13 @@ function flashCleanState(card, saved) {
   return flashInit(card)
 }
 
-function FlashFace({ kind, text, hint, lang, long }) {
+function FlashFace({ kind, text, question, hint, long }) {
   return jsxs('div', {
     className: cx('huic-fc-face', kind === 'front' ? 'huic-fc-front' : 'huic-fc-back', long && 'huic-fc-long'),
     'aria-hidden': true,
     children: [
-      jsx('span', { className: 'huic-fc-tag', children: t(lang, kind === 'front' ? 'flashFront' : 'flashBack') }),
+      // The back keeps the question small above the answer. Which side is up is in the card's aria-label.
+      question ? jsx('p', { className: 'huic-fc-q', children: question }) : null,
       jsx('p', { className: 'huic-fc-text', children: text }),
       hint ? jsx('p', { className: 'huic-fc-hinttext', children: hint }) : null
     ]
@@ -229,17 +220,26 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
   const roundDone = state.roundTotal - state.queue.length
   const long = !done && ([...cur.front].length > 80 || [...cur.back].length > 80)
 
-  const study = done ? null : [
-    jsxs('p', { className: 'huic-fc-meta', children: [
-      jsxs('span', { children: [
-        state.round > 1 ? jsx('b', { children: `${t(lang, 'flashRound', { n: state.round, max: FLASH_ROUNDS })} · ` }) : null,
-        t(lang, 'flashCardOf', { n: roundDone + 1, total: state.roundTotal })
-      ] }),
-      jsxs('span', { className: 'huic-fc-counts', children: [
-        jsx('span', { children: `✓ ${t(lang, 'flashKnownCount', { n: known.length })}` }),
-        state.again.length ? jsx('span', { children: `↺ ${t(lang, 'flashAgainCount', { n: state.again.length })}` }) : null
+  // Position beside the title; the tally and the buttons in the footer.
+  const position = done ? null : jsxs('span', { className: 'huic-fc-meta', children: [
+    state.round > 1 ? `${t(lang, 'flashRound', { n: state.round, max: FLASH_ROUNDS })} · ` : null,
+    t(lang, 'flashCardOf', { n: roundDone + 1, total: state.roundTotal })
+  ] })
+  const tally = done ? null : jsxs('span', { className: 'huic-fc-counts', children: [
+    t(lang, 'flashKnownCount', { n: known.length }),
+    state.again.length ? ` · ${t(lang, 'flashAgainCount', { n: state.again.length })}` : null
+  ] })
+  const studyActions = done ? null : flipped
+    ? jsxs(Fragment, { children: [
+        jsx(Btn, { onClick: () => answer(false), children: jsxs(Fragment, { children: [jsx(Icon, { name: 'again' }), t(lang, 'flashAgain')] }) }),
+        jsx(Btn, { variant: 'primary', onClick: () => answer(true), children: jsxs(Fragment, { children: [jsx(Icon, { name: 'check' }), t(lang, 'flashKnew')] }) })
       ] })
-    ] }),
+    : jsxs(Fragment, { children: [
+        cur.hint && !hintOpen ? jsx(Btn, { variant: 'plain', onClick: showHint, children: t(lang, 'flashHint') }) : null,
+        jsx(Btn, { variant: 'primary', onClick: flip, children: t(lang, 'flashFlip') })
+      ] })
+
+  const study = done ? null : [
     jsx('div', {
       className: 'huic-progress', role: 'progressbar', 'aria-label': progressLabel,
       'aria-valuemin': 0, 'aria-valuemax': n, 'aria-valuenow': known.length,
@@ -253,25 +253,12 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
         'aria-label': flipped ? `${t(lang, 'flashBack')}: ${cur.back}. ${t(lang, 'flashFlipHint')}` : `${t(lang, 'flashFront')}: ${cur.front}. ${hintOpen && cur.hint ? `${t(lang, 'flashHintIs', { x: cur.hint })}. ` : ''}${t(lang, 'flashFlipHint')}`,
         onClick: flip, onKeyDown: onCardKey,
         children: [
-          jsx(FlashFace, { kind: 'front', text: cur.front, hint: hintOpen ? cur.hint : null, lang, long }),
-          jsx(FlashFace, { kind: 'back', text: cur.back, lang, long })
+          jsx(FlashFace, { kind: 'front', text: cur.front, hint: hintOpen ? cur.hint : null, long }),
+          jsx(FlashFace, { kind: 'back', text: cur.back, question: long ? null : cur.front, long })
         ]
       }, `${current}-${state.round}`)
     }),
-    jsx('div', { className: 'huic-sr', role: 'status', 'aria-live': 'polite', children: announce }),
-    jsx('div', {
-      className: 'huic-fc-actions',
-      children: flipped
-        ? jsxs(Fragment, { children: [
-            jsx(Btn, { onClick: () => answer(false), children: `↺ ${t(lang, 'flashAgain')}` }),
-            jsx(Btn, { variant: 'primary', onClick: () => answer(true), children: `✓ ${t(lang, 'flashKnew')}` })
-          ] })
-        : jsxs(Fragment, { children: [
-            cur.hint && !hintOpen ? jsx(Btn, { variant: 'ghost', onClick: showHint, children: t(lang, 'flashHint') }) : null,
-            jsx(Btn, { variant: 'primary', onClick: flip, children: t(lang, 'flashFlip') })
-          ] })
-    }),
-    jsx(KeyHint, { as: 'p', className: 'huic-fc-keys', text: t(lang, 'flashKeys') })
+    jsx('div', { className: 'huic-sr', role: 'status', 'aria-live': 'polite', children: announce })
   ]
 
   const practise = [...again].sort((a, b) => a - b)
@@ -289,8 +276,7 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
       ? jsxs('div', { children: [
           jsx('h4', { className: 'huic-fc-h', children: t(lang, 'flashPractise') }),
           jsx('ul', { className: 'huic-fc-list', children: practise.slice(0, 8).map(i => jsxs('li', { children: [
-            jsx('span', { 'aria-hidden': true, children: '↺' }),
-            jsxs('span', { children: [card.cards[i].front, jsx('small', { children: card.cards[i].back })] })
+            jsx('span', { children: card.cards[i].front }), jsx('small', { children: card.cards[i].back })
           ] }, i)) }),
           practise.length > 8 ? jsx('p', { className: 'huic-sub', children: t(lang, 'flashMore', { n: practise.length - 8 }) }) : null
         ] })
@@ -298,14 +284,14 @@ function FlashcardsCard({ card, sessionId, display, lang }) {
   ] : null
 
   return jsx(Shell, {
-    card, display, labelId, title: card.title,
+    card, display, labelId, title: card.title, aside: position,
     children: jsxs(Fragment, { children: [jsx('style', { children: FLASH_CSS }), ...(invalidSent ? [jsx('p', { role: 'status', children: t(lang, 'flashInvalid') })] : done ? result : study)] }),
     footer: done && ans.showActions ? jsx(Footer, {
       children: jsxs(Fragment, { children: [
         jsx(Btn, { variant: 'ghost', onClick: restart, children: t(lang, 'flashRestart') }),
         jsx(Btn, { ref: sendRef, variant: 'primary', onClick: send, children: t(lang, 'flashSend') })
       ] })
-    }) : null,
+    }) : !done && !invalidSent ? jsx(Footer, { hint: tally, keys: t(lang, 'flashKeys'), children: studyActions }) : null,
     after: ans.status
   })
 }

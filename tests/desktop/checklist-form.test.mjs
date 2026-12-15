@@ -101,7 +101,12 @@ test('form progress stays live, validation runs on submit, draft and switch valu
   await click(buttonByText(m.container, 'Submit'))
   assert.equal(lastReply().json.values.repro, true)
   assert.equal(lastReply().json.values.date, '2026-11-05')
-  assert.ok(m.container.querySelector('[role="checkbox"]').disabled)
+  // Sent: a label and value summary takes the place of the fields.
+  assert.ok(!m.container.querySelector('input, select, textarea'), 'no locked inputs on the answered card')
+  const summary = m.container.querySelector('dl.huic-form-summary')
+  assert.equal(summary.querySelectorAll('dt').length, form.fields.length, 'every field keeps its row')
+  assert.match(summary.textContent, /Chat stops scrolling/)
+  assert.match(summary.textContent, /Thu 5 Nov 2026/, 'dates read as in the reply line')
   assert.ok((buttonByText(m.container, 'Submit')) === (undefined))
   await m.unmount()
 })
@@ -118,27 +123,45 @@ test('form date fields carry no fixed format hint (the native picker shows the l
     assert.equal(m.container.querySelector('select option').textContent, choose)
     await type(input, '2026-11-05')
     assert.ok(m.container.textContent.includes(saved))
-    const full = [...m.container.querySelectorAll('.huic-form-wide')]
-    assert.equal(full.filter(el => el.classList.contains('huic-field')).length, 2)
+    // No two short fields follow each other here, so every field takes the full width.
+    assert.equal(m.container.querySelectorAll('.huic-field.huic-form-wide').length, 5)
+    assert.equal(m.container.querySelectorAll('.huic-field.huic-form-half').length, 0)
     await m.unmount()
   }
 })
 
-test('form: Submit stays quiet until every required field has a value, clicking early still validates', async () => {
+test('form: two short fields in a row share a row, a lone one does not', async () => {
+  const m = await mount(toolResult({ type: 'form', fields: [
+    { name: 'name', label: 'Name', kind: 'text' },
+    { name: 'date', label: 'Date', kind: 'date' },
+    { name: 'guests', label: 'Guests', kind: 'number' },
+    { name: 'area', label: 'Area', kind: 'select', options: ['Inside', 'Terrace'] },
+    { name: 'chair', label: 'High chair', kind: 'toggle' }
+  ] }))
+  const half = [...m.container.querySelectorAll('.huic-field.huic-form-half label.huic-label')].map(l => l.textContent)
+  assert.deepEqual(half, ['Date', 'Guests'])
+  assert.equal(m.container.querySelectorAll('.huic-field.huic-form-wide').length, 3)
+  await m.unmount()
+})
+
+test('form: Submit is filled from the start, clicking early validates and the footer says what to do', async () => {
   const m = await mount(toolResult({ type: 'form', title: 'Book', submitLabel: 'Book', fields: [
     { name: 'name', label: 'Name', kind: 'text', required: true },
     { name: 'guests', label: 'Guests', kind: 'number', required: true },
     { name: 'note', label: 'Note', kind: 'text' }
   ] }))
   const submit = () => buttonByText(m.container, 'Book')
-  assert.ok(!submit().classList.contains('huic-btn-primary'), 'quiet while required fields are empty')
+  assert.ok(submit().classList.contains('huic-btn-primary'), 'filled while required fields are empty')
+  assert.equal(submit().getAttribute('data-ready'), 'false')
+  assert.match(m.container.querySelector('.huic-foot').textContent, /0 of 2 required filled/)
+  assert.ok(!m.container.querySelector('.huic-form-marker, .huic-form-meter'), 'one progress display: the footer sentence')
   await click(submit())
   assert.equal(testHost.submissions.length, 0)
   assert.ok(m.container.querySelector('[aria-invalid="true"]'), 'early click marks what is missing')
+  assert.match(m.container.querySelector('.huic-foot').textContent, /Please check the marked fields\./)
   await type(m.container.querySelector('input[aria-required="true"]'), 'Anna')
-  assert.ok(!submit().classList.contains('huic-btn-primary'))
   await type(m.container.querySelectorAll('input[aria-required="true"]')[1], '4')
-  assert.ok(submit().classList.contains('huic-btn-primary'), 'primary once all required are filled')
+  assert.equal(submit().getAttribute('data-ready'), 'true')
   await click(submit())
   assert.deepEqual(lastReply().json.values, { name: 'Anna', guests: 4, note: null })
   await m.unmount()

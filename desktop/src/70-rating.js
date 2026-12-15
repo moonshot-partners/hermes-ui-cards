@@ -4,30 +4,28 @@
 Object.assign(STRINGS.en, { keyRate: '[Enter] to send', keyRate10: '[Enter] to send', rateEcho: '{n} of {max}' })
 Object.assign(STRINGS.de, { keyRate: '[Enter] zum Senden', keyRate10: '[Enter] zum Senden', rateEcho: '{n} von {max}' })
 
+// Stars are the whole card: large, accent when chosen, grey outline when not (an unrated card must
+// not look half-rated). The number scale is a row of separate keys. The rating in words sits
+// beside the title.
 const RATING_CSS = `
-.huic[data-card-type="rating"] .huic-stars{display:grid;grid-template-columns:repeat(var(--huic-n),minmax(0,34px));gap:2px;max-width:100%;margin-left:-3px}
-.huic[data-card-type="rating"] .huic-star{appearance:none;display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:var(--huic-r-md);background:none;color:var(--huic-accent);cursor:pointer;transition:transform .12s var(--huic-ease)}
-.huic[data-card-type="rating"] .huic-star svg{display:block;width:82%;height:82%;fill:color-mix(in srgb,var(--huic-accent) 7%,transparent);stroke:color-mix(in srgb,var(--huic-accent) 55%,var(--ui-text-tertiary));stroke-width:1.4;stroke-linejoin:round;transition:fill .12s,stroke .12s}
-.huic[data-card-type="rating"] .huic-star-on svg{fill:var(--huic-accent);stroke:color-mix(in srgb,var(--huic-accent) 70%,var(--ui-text-primary))}
+.huic[data-card-type="rating"] .huic-rate{display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic[data-card-type="rating"] .huic-stars{display:grid;grid-template-columns:repeat(var(--huic-n),minmax(0,30px));gap:6px;max-width:100%}
+.huic[data-card-type="rating"] .huic-star{appearance:none;display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:var(--huic-r-md);background:none;cursor:pointer;transition:transform .1s var(--huic-ease)}
+.huic[data-card-type="rating"] .huic-star svg{display:block;width:100%;height:100%;fill:none;stroke:var(--huic-line-strong);stroke-width:1.4;stroke-linejoin:round;transition:fill .2s var(--huic-ease),stroke .2s var(--huic-ease)}
+.huic[data-card-type="rating"] .huic-star-on svg{fill:var(--huic-accent);stroke:var(--huic-accent)}
 .huic[data-card-type="rating"] .huic-star-pre svg{fill:color-mix(in srgb,var(--huic-accent) 40%,transparent);stroke:var(--huic-accent)}
-.huic[data-card-type="rating"] .huic-star:hover:not([disabled]){transform:scale(1.1)}
-.huic[data-card-type="rating"] .huic-star:focus-visible{outline-offset:0}
+.huic[data-card-type="rating"] .huic-star:active:not([disabled]){transform:scale(.92)}
 .huic[data-card-type="rating"] .huic-star[disabled]{cursor:default}
-.huic[data-card-type="rating"] .huic-star[disabled]:not(.huic-star-on) svg{fill:transparent;stroke:var(--huic-line-strong)}
-.huic[data-card-type="rating"] .huic-segs{display:flex;width:100%;border:1px solid var(--ui-stroke-secondary);border-radius:9px;overflow:hidden}
-.huic[data-card-type="rating"] .huic-segbtn{appearance:none;flex:1 1 0;min-width:0;padding:7px 0;border:0;border-right:1px solid var(--ui-stroke-tertiary);background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
-.huic[data-card-type="rating"] .huic-segbtn:last-child{border-right:0}
-.huic[data-card-type="rating"] .huic-segbtn:hover:not([disabled]):not([aria-checked="true"]){background:var(--ui-control-hover-background)}
-.huic[data-card-type="rating"] .huic-segbtn:focus-visible{outline-offset:-2px}
-.huic[data-card-type="rating"] .huic-segbtn[aria-checked="true"]{background:var(--huic-accent);color:var(--huic-on-accent,var(--ui-chat-surface-background,var(--ui-base,Canvas)));font-weight:600}
+.huic[data-card-type="rating"] .huic-segs{display:grid;grid-template-columns:repeat(var(--huic-n),minmax(0,1fr));gap:4px;width:100%}
+.huic[data-card-type="rating"] .huic-segbtn{appearance:none;min-width:0;height:34px;padding:0;border:0;border-radius:var(--huic-r-md);background:var(--huic-fill);color:inherit;font:inherit;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic[data-card-type="rating"] .huic-segbtn:hover:not([disabled]):not([aria-checked="true"]){background:var(--huic-fill-2)}
+.huic[data-card-type="rating"] .huic-segbtn[aria-checked="true"]{background:var(--huic-accent);color:var(--huic-on-accent);font-weight:600}
 .huic[data-card-type="rating"] .huic-segbtn[disabled]{cursor:default}
-.huic[data-card-type="rating"] .huic-rate-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 14px}
-.huic[data-card-type="rating"] .huic-rate-scale{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:100%}
-.huic[data-card-type="rating"] .huic-rate-scale.is-numbers{flex:1 1 100%}
-.huic[data-card-type="rating"] .huic-rate-ends{display:flex;justify-content:space-between;gap:12px;color:var(--ui-text-tertiary);font-size:12px;line-height:16px}
-.huic[data-card-type="rating"] .huic-stars+.huic-rate-ends{padding-right:3px}
-.huic[data-card-type="rating"] .huic-rate-echo{display:flex;align-items:center;min-height:34px;font-weight:600;font-variant-numeric:tabular-nums;animation:huic-fade .2s var(--huic-ease) both}
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="rating"] .huic-star:hover:not([disabled]){transform:none}}
+.huic[data-card-type="rating"] .huic-segbtn[disabled]:not([aria-checked="true"]){color:var(--huic-label-3)}
+.huic[data-card-type="rating"] .huic-rate-scale{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;align-self:flex-start}
+.huic[data-card-type="rating"] .huic-rate-scale.is-numbers{align-self:stretch}
+.huic[data-card-type="rating"] .huic-rate-ends{display:flex;justify-content:space-between;gap:12px;color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic[data-card-type="rating"] .huic-rate-echo{animation:huic-fade .2s var(--huic-ease) both}
 `
 
 const STAR_PATH = 'M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z'
@@ -100,22 +98,20 @@ function RatingCard({ card, sessionId, display, lang }) {
 
   return jsx(Shell, {
     card, display, labelId, title: card.question,
+    aside: echo ? jsx('span', { className: 'huic-rate-echo', children: echo }, echo) : undefined,
     children: jsxs('div', {
       onKeyDown,
-      style: { display: 'flex', flexDirection: 'column', gap: 8 },
+      className: 'huic-rate',
       children: [
         jsx('style', { children: RATING_CSS }),
         // The end labels sit under the first and last star; screen readers get "1 = …, 5 = …".
         jsxs('div', {
-          className: 'huic-rate-row',
-          children: [
-            jsxs('div', {
               className: cx('huic-rate-scale', numbers && 'is-numbers'),
               children: [
                 jsx('div', {
                   role: 'radiogroup', 'aria-labelledby': labelId, 'aria-describedby': ends ? endsId : undefined,
                   className: numbers ? 'huic-segs' : 'huic-stars',
-                  style: numbers ? undefined : { '--huic-n': scale },
+                  style: { '--huic-n': scale },
                   onMouseLeave: () => setHover(null),
                   children: Array.from({ length: scale }, (_, i) => star(i))
                 }),
@@ -128,16 +124,15 @@ function RatingCard({ card, sessionId, display, lang }) {
                   ]
                 }) : null
               ]
-            }),
-            jsx('span', { className: 'huic-rate-echo', children: echo }, echo ? 'on' : 'off')
-          ]
         }),
-        card.comment ? jsxs('label', {
+        // One optional field: its label is the placeholder and stays the accessible name. An
+        // answered card shows the comment only if one was sent.
+        card.comment && !(ans.locked && !(sent && sent.comment)) ? jsxs('label', {
           className: 'huic-field',
           children: [
-            jsx('span', { className: 'huic-label', children: t(lang, 'comment') }),
+            jsx('span', { className: 'huic-sr', children: t(lang, 'comment') }),
             jsx('textarea', {
-              className: 'huic-input', disabled: ans.locked, maxLength: 2000,
+              className: 'huic-input', disabled: ans.locked, maxLength: 2000, placeholder: t(lang, 'comment'),
               value: sent ? sent.comment || '' : comment, onChange: e => {
                 const next = limitText(e.target.value, 1000)
                 setComment(next)

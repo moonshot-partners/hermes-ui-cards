@@ -1,0 +1,53 @@
+@meta {"type":"review","does":"Keep or drop up to 30 drafts in one pass, comment on any, set all at once, then Apply. Apply waits out the undo time.","gets":"Which items to keep, drop or leave undecided, plus comments."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">5 suggested replies</h3><p class="ac-sub">Drafts for this morning's inbox. Keep the ones to send, drop the rest, comment if I should rewrite one.</p></div></header>
+  <div class="ac-body">
+    <div class="ac-bulk"><button class="ac-btn is-sm">Send all</button><button class="ac-btn is-sm">Skip all</button></div>
+    <ul class="ac-rev">
+      <li><div><span class="t">Re: Team offsite dates</span><div class="m">To: Anna · work</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Hi Anna, the 14th works for me. Should I book the room?</p></li>
+      <li><div><span class="t">Re: Invoice #4471</span><div class="m">To: Billing · finance</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Hello, the payment went out yesterday. Please let me know if it hasn't arrived by Friday.</p></li>
+      <li><div><span class="t">Re: Newsletter unsubscribe</span><div class="m">To: no-reply · noise</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Please remove me from this list.</p></li>
+      <li><div><span class="t">Re: Can you review my PR?</span><div class="m">To: Jonas · work</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Looked at it: two small things in the migration, otherwise good to go.</p></li>
+      <li><div><span class="t">Re: Dinner on Saturday</span><div class="m">To: Mia · friends</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Yes! 19:30 at the usual place?</p></li>
+    </ul>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">5 still open</span><button class="ac-btn is-primary">Send kept replies</button></footer>
+</section>
+@state decided | Three decided | decided
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">5 suggested replies</h3><p class="ac-sub">Drafts for this morning's inbox. Keep the ones to send, drop the rest, comment if I should rewrite one.</p></div></header>
+  <div class="ac-body">
+    <div class="ac-bulk"><button class="ac-btn is-sm">Send all</button><button class="ac-btn is-sm">Skip all</button><button class="ac-btn is-sm is-plain">Send the other 2</button><span style="flex:1"></span><button class="ac-btn is-sm is-plain is-quiet">Reset</button></div>
+    <ul class="ac-rev">
+      <li><div><span class="t">Re: Team offsite dates</span><div class="m">To: Anna · work</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span class="is-on is-keep">{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Hi Anna, the 14th works for me. Should I book the room?</p></li>
+      <li class="is-drop"><div><span class="t">Re: Invoice #4471</span><div class="m">To: Billing · finance</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span class="is-on is-drop">{{i cross}}Skip</span></div></div><p class="p">Hello, the payment went out yesterday. Please let me know if it hasn't arrived by Friday.</p></li>
+      <li class="is-drop"><div><span class="t">Re: Newsletter unsubscribe</span><div class="m">To: no-reply · noise</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span class="is-on is-drop">{{i cross}}Skip</span></div></div><p class="p">Please remove me from this list.</p></li>
+      <li><div><span class="t">Re: Can you review my PR?</span><div class="m">To: Jonas · work</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Looked at it: two small things in the migration, otherwise good to go.</p></li>
+      <li><div><span class="t">Re: Dinner on Saturday</span><div class="m">To: Mia · friends</div></div><div class="ctl"><button class="ac-iconbtn" aria-label="Comment">{{i pencil}}</button><div class="ac-seg"><span>{{i check}}Send</span><span>{{i cross}}Skip</span></div></div><p class="p">Yes! 19:30 at the usual place?</p></li>
+    </ul>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">Send 1 · Skip 2 · 2 still open</span><button class="ac-btn is-primary">Send kept replies</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">5 suggested replies</h3><p class="ac-sub">Drafts for this morning's inbox. Keep the ones to send, drop the rest, comment if I should rewrite one.</p></div></header>
+  <div class="ac-body">
+    <ul class="ac-rev">
+      <li><div><span class="t">Re: Team offsite dates</span><div class="m">To: Anna · work</div></div><div class="ctl"><span class="ac-status is-ok">{{i check}}Send</span></div><p class="p">Hi Anna, the 14th works for me. Should I book the room?</p></li>
+      <li><div><span class="t">Re: Invoice #4471</span><div class="m">To: Billing · finance</div></div><div class="ctl"><span class="ac-status is-ok">{{i check}}Send</span></div><p class="p">Hello, the payment went out yesterday. Please let me know if it hasn't arrived by Friday.</p></li>
+      <li><div><span class="t">Re: Newsletter unsubscribe</span><div class="m">To: no-reply · noise</div></div><div class="ctl"><span class="ac-status is-ok">{{i check}}Send</span></div><p class="p">Please remove me from this list.</p></li>
+      <li><div><span class="t">Re: Can you review my PR?</span><div class="m">To: Jonas · work</div></div><div class="ctl"><span class="ac-status is-ok">{{i check}}Send</span></div><p class="p">Looked at it: two small things in the migration, otherwise good to go.</p></li>
+      <li><div><span class="t">Re: Dinner on Saturday</span><div class="m">To: Mia · friends</div></div><div class="ctl"><span class="ac-status is-ok">{{i check}}Send</span></div><p class="p">Yes! 19:30 at the usual place?</p></li>
+    </ul>
+  </div>
+  {{receipt check|Review done: Send 5, Skip 0}}
+</section>
+@rationale
+Review is an inbox, so each draft is a message row: subject, recipient and tag on one quiet line, then the text. Keep or drop is a two-part control at the right edge, and a dropped draft fades back but stays readable.
+@removed
+- The three-colour progress bar and its legend (Send 0, Skip 0, Open 5). The counts live in the footer next to the button they affect, and every row shows its own state.
+- Tag pills; the tag joins the recipient line as text.
+- The quote bar beside each preview.
+- Strike-through and tinted background on dropped items.
+- The coloured left edge on decided rows.

@@ -1,0 +1,33 @@
+@meta {"type":"slider","does":"Set one number by dragging or typing, within a range and step, with a unit and optional end labels.","gets":"The number."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">What's your budget per night?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-hero" style="text-align:center">150<small>€</small></div>
+    <div><div class="ac-slider" style="--v:28.6%"><i></i><b></b></div><div class="ac-ends" style="margin-top:4px"><span>50 €</span><span>400 €</span></div></div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">Drag or type a value</span><button class="ac-btn is-primary">Send</button></footer>
+</section>
+@state variant | End labels and own button label | variant
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">How long should the summary be?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-hero" style="text-align:center">200<small>words</small></div>
+    <div><div class="ac-slider" style="--v:33.3%"><i></i><b></b></div><div class="ac-ends" style="margin-top:4px"><span>Short</span><span>Detailed</span></div></div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">Drag or type a value</span><button class="ac-btn is-primary">Set length</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">What's your budget per night?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-hero" style="text-align:center">150<small>€</small></div>
+    <div><div class="ac-slider" style="--v:28.6%"><i></i><b></b></div><div class="ac-ends" style="margin-top:4px"><span>50 €</span><span>400 €</span></div></div>
+  </div>
+  {{receipt check|Chose: 150 €}}
+</section>
+@rationale
+One number, set large in rounded tabular figures with the unit small beside it, over a thin track with the familiar white knob. The hint stays because typing a value is not otherwise discoverable.
+@removed
+- The dashed underline under the value. It signalled "editable" but read as a spelling mark; the hint in the footer and the text cursor on hover carry that.
+- The ring around the slider knob.

@@ -58,83 +58,73 @@ Object.assign(STRINGS.de, {
 })
 
 const PLAN_NOTE_MAX = 200
-const PLAN_RISK = { low: ['●', 'riskLow'], medium: ['▲', 'riskMedium'], high: ['⬣', 'riskHigh'] }
+const PLAN_RISK = { low: ['info', 'riskLow'], medium: ['alert', 'riskMedium'], high: ['octagon', 'riskHigh'] }
 
+// A numbered list. A switch sits only on steps that may be skipped (a step without one always
+// runs), medium and high risk are marked because they are the exception, and the note and move
+// buttons belong to the row in use: they fade in on hover and focus and are always there on
+// touch. They are hidden by opacity only, so the keyboard reaches them all the time.
 const PLAN_CSS = `
-.huic[data-card-type="plan"],.huic[data-card-type="review"]{background:var(--ui-chat-surface-background,var(--ui-base));--prc-on-red:#fff;--prc-on-green:#fff}
-@supports (color: color(from red xyz-d65 x y z)){.huic[data-card-type="plan"],.huic[data-card-type="review"]{
-  --prc-on-red:color(from var(--ui-red) xyz-d65 calc(.9505 * clamp(0, (.1791 - y) * 1000, 1)) clamp(0, (.1791 - y) * 1000, 1) calc(1.089 * clamp(0, (.1791 - y) * 1000, 1)));
-  --prc-on-green:color(from var(--ui-green) xyz-d65 calc(.9505 * clamp(0, (.1791 - y) * 1000, 1)) clamp(0, (.1791 - y) * 1000, 1) calc(1.089 * clamp(0, (.1791 - y) * 1000, 1)))}}
-.huic[data-card-type="plan"]>.huic-foot,.huic[data-card-type="review"]>.huic-foot{background:inherit;border-radius:0 0 11px 11px}
-.huic[data-card-type="plan"].huic-pinned>.huic-foot,.huic[data-card-type="review"].huic-pinned>.huic-foot{position:sticky;bottom:0;z-index:2;box-shadow:0 -10px 14px -14px var(--ui-text-primary)}
-.huic[data-card-type="plan"] .huic-plan-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.huic[data-card-type="plan"] .huic-plan-step{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:12px;row-gap:4px;padding:7px 0 11px;margin:0;align-items:start}
-.huic[data-card-type="plan"] .huic-plan-step::before{content:"";position:absolute;left:12.25px;top:0;bottom:0;width:1.5px;background:var(--ui-stroke-tertiary)}
-.huic[data-card-type="plan"] .huic-plan-step:first-child::before{top:20px}
-.huic[data-card-type="plan"] .huic-plan-step:last-child::before{bottom:calc(100% - 20px)}
-.huic[data-card-type="plan"] .huic-plan-step:only-child::before{display:none}
-.huic[data-card-type="plan"] .huic-plan-node{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--huic-accent);background:var(--ui-chat-surface-background,var(--ui-base));color:var(--huic-accent);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;user-select:none;transition:box-shadow .15s,background .15s}
+.huic[data-card-type="plan"],.huic[data-card-type="review"]{--prc-on-red:var(--huic-on-red,#fff);--prc-on-green:var(--huic-on-green,#fff)}
+.huic[data-card-type="plan"]>.huic-foot,.huic[data-card-type="review"]>.huic-foot{background:inherit;border-radius:0 0 15px 15px}
+.huic[data-card-type="plan"].huic-pinned>.huic-foot,.huic[data-card-type="review"].huic-pinned>.huic-foot{position:sticky;bottom:0;z-index:2;padding-top:var(--huic-gap);box-shadow:0 -1px 0 var(--huic-line)}
+.huic[data-card-type="plan"] .huic-plan-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column}
+.huic[data-card-type="plan"] .huic-plan-step{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px;row-gap:6px;padding:11px 0;margin:0;align-items:start;border-top:1px solid var(--huic-line)}
+.huic[data-card-type="plan"] .huic-plan-step:first-child{border-top:0;padding-top:2px}
+.huic[data-card-type="plan"] .huic-plan-step:last-child{padding-bottom:0}
+.huic[data-card-type="plan"] .huic-plan-node{display:block;min-width:20px;border-radius:4px;color:var(--huic-label-3);font-size:13px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;line-height:20px;user-select:none}
 .huic[data-card-type="plan"] .huic-plan-node[draggable="true"]{cursor:grab}
-.huic[data-card-type="plan"] .huic-plan-node[draggable="true"]:hover{background:color-mix(in srgb,var(--huic-accent) 14%,var(--ui-chat-surface-background,var(--ui-base)))}
-.huic[data-card-type="plan"] .huic-plan-step:focus-within .huic-plan-node{box-shadow:0 0 0 4px color-mix(in srgb,var(--huic-accent) 22%,transparent)}
-.huic[data-card-type="plan"] .huic-plan-step.is-risk-high .huic-plan-node{border-color:var(--ui-red,var(--huic-accent));color:var(--ui-red,var(--huic-accent))}
-.huic[data-card-type="plan"] .huic-plan-step.is-off .huic-plan-node{border-style:dashed;border-color:var(--ui-stroke-secondary);color:var(--ui-text-tertiary)}
-.huic[data-card-type="plan"] .huic-plan-step.is-off .huic-plan-title{text-decoration:line-through;color:var(--ui-text-tertiary)}
-.huic[data-card-type="plan"] .huic-plan-step.is-off .huic-plan-detail,.huic[data-card-type="plan"] .huic-plan-step.is-off .huic-code-block{opacity:.5}
+.huic[data-card-type="plan"] .huic-plan-node[draggable="true"]:hover{color:var(--ui-text-primary)}
+.huic[data-card-type="plan"] .huic-plan-node svg{display:block;width:16px;height:16px;margin:2px 0;stroke-width:2}
+.huic[data-card-type="plan"].is-answered .huic-plan-step:not(.is-off) .huic-plan-node{display:grid;place-items:center;width:18px;min-width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--huic-accent);color:var(--huic-on-accent)}
+.huic[data-card-type="plan"].is-answered .huic-plan-step:not(.is-off) .huic-plan-node svg{width:11px;height:11px;margin:0;stroke-width:2.2}
+.huic[data-card-type="plan"].is-pending .huic-plan-icon{opacity:0 !important}
+.huic[data-card-type="plan"] .huic-plan-step.is-off .huic-plan-title,.huic[data-card-type="plan"] .huic-plan-step.is-off .huic-plan-detail{color:var(--huic-label-3)}
+.huic[data-card-type="plan"] .huic-plan-step.is-off .huic-code-block{opacity:.5}
 .huic[data-card-type="plan"] .huic-plan-step.is-dragging{opacity:.4}
-.huic[data-card-type="plan"] .huic-plan-step.is-drop-before::after,.huic[data-card-type="plan"] .huic-plan-step.is-drop-after::after{content:"";position:absolute;left:34px;right:0;height:2px;border-radius:2px;background:var(--huic-accent)}
+.huic[data-card-type="plan"] .huic-plan-step.is-drop-before::after,.huic[data-card-type="plan"] .huic-plan-step.is-drop-after::after{content:"";position:absolute;left:30px;right:0;height:2px;border-radius:2px;background:var(--huic-accent)}
 .huic[data-card-type="plan"] .huic-plan-step.is-drop-before::after{top:-1px}
 .huic[data-card-type="plan"] .huic-plan-step.is-drop-after::after{bottom:-1px}
-.huic[data-card-type="plan"] .huic-plan-step.is-moved-a .huic-plan-main{animation:huic-plan-moved-a .7s ease-out}
-.huic[data-card-type="plan"] .huic-plan-step.is-moved-b .huic-plan-main{animation:huic-plan-moved-b .7s ease-out}
-@keyframes huic-plan-moved-a{from{background:color-mix(in srgb,var(--huic-accent) 16%,transparent)}to{background:transparent}}
-@keyframes huic-plan-moved-b{from{background:color-mix(in srgb,var(--huic-accent) 16%,transparent)}to{background:transparent}}
-.huic[data-card-type="plan"] .huic-plan-main{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:3px;border-radius:6px}
+.huic[data-card-type="plan"] .huic-plan-step.is-moved-a .huic-plan-title{animation:huic-plan-moved-a .7s ease-out}
+.huic[data-card-type="plan"] .huic-plan-step.is-moved-b .huic-plan-title{animation:huic-plan-moved-b .7s ease-out}
+@keyframes huic-plan-moved-a{from{color:var(--huic-accent-ink)}to{color:inherit}}
+@keyframes huic-plan-moved-b{from{color:var(--huic-accent-ink)}to{color:inherit}}
+.huic[data-card-type="plan"] .huic-plan-main{display:flex;flex-direction:column;gap:6px;min-width:0}
 .huic[data-card-type="plan"] .huic-plan-titlerow{display:flex;align-items:flex-start;gap:10px;min-width:0}
-.huic[data-card-type="plan"] .huic-plan-titles{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px}
-.huic[data-card-type="plan"] .huic-plan-titlerow>input.huic-plan-switch{margin-top:1px}
-.huic[data-card-type="plan"] .huic-plan-lock{flex:none;display:grid;place-items:center;width:32px;height:20px;color:var(--ui-text-quaternary,var(--ui-text-tertiary))}
-.huic[data-card-type="plan"] .huic-plan-lock svg{width:13px;height:13px}
+.huic[data-card-type="plan"] .huic-plan-titles{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.huic[data-card-type="plan"] .huic-plan-step:has(>.huic-plan-ctrl) .huic-plan-titles{padding-right:94px}
+.huic[data-card-type="plan"] .huic-plan-titlerow>input.huic-plan-switch{margin-top:-1px}
+.huic[data-card-type="plan"] .huic-plan-lock{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .huic[data-card-type="plan"] .huic-plan-title{font-weight:600}
-.huic[data-card-type="plan"] .huic-plan-detail{margin:0;color:var(--ui-text-secondary);font-size:12.5px;white-space:pre-wrap}
-.huic[data-card-type="plan"] .huic-plan-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;padding:0 7px;border-radius:999px;border:1px solid var(--ui-stroke-tertiary);color:var(--ui-text-tertiary);white-space:nowrap}
-.huic[data-card-type="plan"] .huic-plan-chip-low{color:var(--ui-green,var(--ui-text-secondary))}
-.huic[data-card-type="plan"] .huic-plan-chip-medium{color:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));border-color:color-mix(in srgb,var(--ui-orange,var(--ui-text-secondary)) 35%,transparent)}
-.huic[data-card-type="plan"] .huic-plan-chip-high{color:var(--ui-red,var(--ui-text-primary));border-color:color-mix(in srgb,var(--ui-red,var(--ui-text-primary)) 40%,transparent);background:color-mix(in srgb,var(--ui-red,transparent) 9%,transparent);font-weight:600}
+.huic[data-card-type="plan"] .huic-plan-detail{margin:-4px 0 0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="plan"] .huic-plan-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:500;color:var(--huic-label-3);white-space:nowrap}
+.huic[data-card-type="plan"] .huic-plan-chip .huic-ico{font-size:13px}
+.huic[data-card-type="plan"] .huic-plan-chip-medium{color:var(--huic-orange-ink)}
+.huic[data-card-type="plan"] .huic-plan-chip-high{color:var(--huic-red-ink)}
 .huic[data-card-type="plan"] .huic-plan-main .huic-code{max-height:11.5em;overflow:auto}
-.huic[data-card-type="plan"] .huic-plan-ctrl{display:flex;align-items:center;gap:2px}
-.huic[data-card-type="plan"] .huic-plan-icon{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--ui-text-tertiary);cursor:pointer;font:inherit}
-.huic[data-card-type="plan"] .huic-plan-icon:hover:not(:disabled){background:var(--ui-control-hover-background);color:var(--ui-text-primary)}
-.huic[data-card-type="plan"] .huic-plan-icon:disabled{opacity:.28;cursor:default}
-.huic[data-card-type="plan"] .huic-plan-icon[aria-expanded="true"],.huic[data-card-type="plan"] .huic-plan-icon.has-note{color:var(--huic-accent)}
-.huic[data-card-type="plan"] input.huic-plan-switch{appearance:none;position:relative;flex:none;width:32px;height:18px;margin:0;border:1px solid var(--ui-stroke-secondary);border-radius:999px;background:var(--ui-bg-quaternary);cursor:pointer;transition:background .15s,border-color .15s}
-.huic[data-card-type="plan"] input.huic-plan-switch::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ui-text-secondary);transition:transform .15s}
-.huic[data-card-type="plan"] input.huic-plan-switch:checked{background:var(--huic-accent);border-color:var(--huic-accent)}
-.huic[data-card-type="plan"] input.huic-plan-switch:checked::after{transform:translateX(14px);background:var(--huic-on-accent)}
-.huic[data-card-type="plan"] input.huic-plan-switch:disabled{cursor:default;opacity:.6}
-.huic[data-card-type="plan"] input.huic-plan-switch:focus-visible{outline:2px solid var(--huic-accent);outline-offset:2px}
-.huic[data-card-type="plan"] .huic-foot .huic-btn-danger{background:var(--ui-red);color:var(--prc-on-red);box-shadow:none}
-.huic[data-card-type="plan"] .huic-foot .huic-btn-danger:hover:not(:disabled){background:color-mix(in srgb,var(--ui-red) 86%,var(--ui-text-primary))}
-.huic[data-card-type="plan"] .huic-foot .huic-btn-danger:focus-visible{outline:2px solid var(--ui-red);outline-offset:2px}
-.huic[data-card-type="plan"] .huic-foot:has(.huic-plan-pending){padding-top:10px}
-.huic[data-card-type="plan"] .huic-plan-pending{position:relative;overflow:hidden;flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:var(--huic-r-md,8px);background:color-mix(in srgb,var(--huic-accent) 8%,transparent);color:var(--ui-text-secondary)}
-.huic[data-card-type="plan"] .huic-plan-pending-text{flex:1;min-width:12em}
-.huic[data-card-type="plan"] .huic-plan-drain{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--huic-accent);transform-origin:left;animation:huic-plan-drain var(--undo-ms) linear both}
-@keyframes huic-plan-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.huic[data-card-type="plan"].is-pending .huic-plan-list,.huic[data-card-type="plan"].is-pending .huic-plan-keys{opacity:.62;transition:opacity .2s}
-.huic[data-card-type="plan"].is-answered .huic-plan-step:not(.is-off) .huic-plan-node{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent)}
-.huic[data-card-type="plan"].is-answered .huic-plan-step:not(.is-off)::before{background:color-mix(in srgb,var(--huic-accent) 45%,var(--ui-stroke-tertiary))}
-.huic[data-card-type="plan"] .huic-plan-node svg{width:13px;height:13px}
-.huic[data-card-type="plan"] .huic-plan-note{min-height:30px;padding:5px 8px;font-size:12.5px;background:color-mix(in srgb,var(--ui-bg-quaternary) 35%,transparent)}
-.huic[data-card-type="plan"] .huic-plan-note-text{margin:0;padding:2px 0 2px 9px;border-left:2px solid var(--huic-accent);color:var(--ui-text-secondary);font-size:12.5px;white-space:pre-wrap}
-.huic[data-card-type="plan"] .huic-plan-keys{margin:0 0 0 38px;color:var(--ui-text-tertiary);font-size:11.5px}
-.huic[data-card-type="plan"] .huic-plan-warn{color:var(--ui-red,var(--ui-text-secondary))}
+.huic[data-card-type="plan"] .huic-plan-ctrl{position:absolute;top:7px;right:0;display:flex;align-items:center;gap:2px}
+.huic[data-card-type="plan"] .huic-plan-step:first-child>.huic-plan-ctrl{top:-2px}
+.huic[data-card-type="plan"] .huic-plan-step:has(input.huic-plan-switch)>.huic-plan-ctrl{right:46px}
+.huic[data-card-type="plan"] .huic-plan-icon{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--huic-label-3);cursor:pointer;font:inherit;opacity:0;transition:opacity .2s var(--huic-ease),background .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic[data-card-type="plan"] .huic-plan-icon svg{width:16px;height:16px}
+.huic[data-card-type="plan"] .huic-plan-step:hover .huic-plan-icon,.huic[data-card-type="plan"] .huic-plan-step:focus-within .huic-plan-icon,.huic[data-card-type="plan"] .huic-plan-icon[aria-expanded="true"],.huic[data-card-type="plan"] .huic-plan-icon.has-note{opacity:1}
+.huic[data-card-type="plan"] .huic-plan-icon:hover:not(:disabled){background:var(--huic-fill);color:var(--ui-text-primary)}
+.huic[data-card-type="plan"] .huic-plan-icon:disabled{color:var(--huic-label-4);cursor:default}
+.huic[data-card-type="plan"] .huic-plan-icon[aria-expanded="true"],.huic[data-card-type="plan"] .huic-plan-icon.has-note{color:var(--huic-accent-ink)}
+.huic[data-card-type="plan"] .huic-plan-note{min-height:30px;padding:4px 10px;font-size:13px;line-height:18px}
+.huic[data-card-type="plan"] .huic-plan-note-text{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="plan"] .huic-plan-note-text>span{color:var(--huic-label-3)}
+.huic[data-card-type="plan"] .huic-plan-keys{display:none;margin:0 0 0 30px;color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic[data-card-type="plan"]:has(.huic-plan-list :focus-visible) .huic-plan-keys{display:block}
+.huic[data-card-type="plan"] .huic-plan-warn{color:var(--huic-red-ink)}
+@media (hover: none),(pointer: coarse){.huic[data-card-type="plan"] .huic-plan-icon{opacity:1}}
 @container (max-width: 440px){
-  .huic[data-card-type="plan"] .huic-plan-step{grid-template-columns:26px minmax(0,1fr)}
-  .huic[data-card-type="plan"] .huic-plan-ctrl{grid-column:2;margin-left:-6px}
-  .huic[data-card-type="plan"] .huic-plan-keys{display:none}
+  .huic[data-card-type="plan"] .huic-plan-ctrl{position:static;grid-column:2;margin:-4px 0 -4px -6px}
+  .huic[data-card-type="plan"] .huic-plan-step:has(>.huic-plan-ctrl) .huic-plan-titles{padding-right:0}
+  .huic[data-card-type="plan"] .huic-plan-icon{opacity:1}
+  .huic[data-card-type="plan"].is-pending .huic-plan-ctrl{display:none}
+  .huic[data-card-type="plan"] .huic-plan-keys{display:none !important}
 }
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="plan"] *{transition:none!important;animation:none!important}}
 `
 
 // Pin the footer (and an optional head) of tall cards while they scroll through the chat,
@@ -176,7 +166,7 @@ function PlanFrame({ card, display, labelId, frameRef, pinned, css, head, childr
     ref: frameRef,
     className: cx('huic', display?.compact && 'huic-compact', pinned && 'huic-pinned', className),
     onKeyDown,
-    style: { '--huic-accent': ACCENT_VARS[display?.accent || 'app'] || ACCENT_VARS.app },
+    style: { '--huic-accent': ACCENT_VARS[display?.accent || 'app'] || ACCENT_VARS.app, '--huic-on-fallback': ON_ACCENT_FALLBACK[display?.accent || 'app'] || ON_ACCENT_FALLBACK.app },
     'data-card-type': card.type,
     'aria-labelledby': labelId,
     children: [
@@ -290,10 +280,10 @@ function planUseUndo(display, onSend) {
 }
 
 function PlanPendingBar({ say, ms, undoRef, onUndo, lang }) {
-  return jsxs('div', { className: 'huic-plan-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${ms}ms` }, children: [
+  return jsxs('div', { className: 'huic-pending huic-plan-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${ms}ms` }, children: [
     jsx('span', { className: 'huic-plan-pending-text', children: jsx(Countdown, { ms, say }) }),
-    jsx(Btn, { ref: undoRef, variant: 'ghost', onClick: onUndo, children: t(lang, 'planUndo') }),
-    jsx('span', { className: 'huic-plan-drain', 'aria-hidden': true })
+    jsx(Btn, { ref: undoRef, onClick: onUndo, children: jsxs(Fragment, { children: [jsx(Icon, { name: 'undo' }), t(lang, 'planUndo')] }) }),
+    jsx('span', { className: 'huic-pending-drain huic-plan-drain', 'aria-hidden': true })
   ] })
 }
 
@@ -392,12 +382,13 @@ function PlanCard({ card, sessionId, display, lang }) {
     const toggleSlot = !editable ? null
       : step.optional
         ? jsx('input', {
-            type: 'checkbox', role: 'switch', className: 'huic-plan-switch', checked: on, disabled: locked,
+            type: 'checkbox', role: 'switch', className: 'huic-switch huic-plan-switch', checked: on, disabled: locked,
             'data-plan-focus': 'switch', 'aria-label': t(lang, 'planInclude', { x: step.title }),
             title: t(lang, 'planInclude', { x: step.title }),
             onChange: () => toggle(id)
           })
-        : jsx('span', { className: 'huic-plan-lock', role: 'img', 'aria-label': t(lang, 'planRequired'), title: t(lang, 'planRequired'), children: planIcon('lock') })
+        // No padlock to look at: a step without a switch always runs. Screen readers still hear it.
+        : jsx('span', { className: 'huic-plan-lock', role: 'img', 'aria-label': t(lang, 'planRequired') })
     return jsxs('li', {
       ref: el => { if (el) rowRefs.current.set(id, el); else rowRefs.current.delete(id) },
       className: cx('huic-plan-step', !on && 'is-off', step.risk === 'high' && 'is-risk-high',
@@ -434,13 +425,17 @@ function PlanCard({ card, sessionId, display, lang }) {
             jsxs('div', { className: 'huic-plan-titlerow', children: [
               jsxs('div', { className: 'huic-plan-titles', children: [
                 jsx('span', { id: titleId, className: 'huic-plan-title', children: step.title }),
-                !on ? jsx('span', { className: 'huic-plan-chip', children: t(lang, 'planSkipped') }) : step.optional && !ans.answered ? jsx('span', { className: 'huic-plan-chip', children: t(lang, 'planOptional') }) : null,
-                risk ? jsxs('span', { className: cx('huic-plan-chip', `huic-plan-chip-${step.risk}`), children: [jsx('span', { 'aria-hidden': true, children: risk[0] }), t(lang, risk[1])] }) : null
+                // The switch says "optional" and unmarked means low risk: both stay as text for
+                // screen readers only. Skipped, medium and high are shown.
+                !on ? jsx('span', { className: 'huic-plan-chip', children: t(lang, 'planSkipped') }) : step.optional && !ans.answered ? jsx('span', { className: 'huic-sr', children: ` (${t(lang, 'planOptional')})` }) : null,
+                risk ? step.risk === 'low'
+                  ? jsx('span', { className: 'huic-sr', children: ` (${t(lang, risk[1])})` })
+                  : jsxs('span', { className: cx('huic-plan-chip', `huic-plan-chip-${step.risk}`), children: [jsx(Icon, { name: risk[0] }), t(lang, risk[1])] }) : null
               ] }),
               toggleSlot
             ] }),
             step.detail ? jsx('p', { className: 'huic-plan-detail', children: step.detail }) : null,
-            step.command ? jsx(CodeBlock, { code: step.command, lang }) : null,
+            step.command ? jsx(CodeBlock, { code: step.command, lang, prompt: true }) : null,
             noteOpen
               ? jsx('input', {
                   id: noteId, className: 'huic-input huic-plan-note', type: 'text', value: note, disabled: locked,
@@ -453,7 +448,7 @@ function PlanCard({ card, sessionId, display, lang }) {
                   }
                 })
               : !editable && note
-                ? jsxs('p', { className: 'huic-plan-note-text', children: [jsx('span', { className: 'huic-sr', children: t(lang, 'planNoteShown') + ': ' }), note] })
+                ? jsxs('p', { className: 'huic-plan-note-text', children: [jsx('span', { children: t(lang, 'planNoteShown') + ': ' }), note] })
                 : null
           ]
         }),
@@ -500,10 +495,10 @@ function PlanCard({ card, sessionId, display, lang }) {
 
   const footer = !editable ? null
     : undo.pending
-      ? jsx('div', { className: 'huic-foot', children: jsx(PlanPendingBar, {
+      ? jsx(PlanPendingBar, {
           say: s => t(lang, 'planPending', { n: undo.pending.n, total, s }),
           ms: undo.pending.ms, undoRef: undo.undoRef, onUndo: undo.cancel, lang
-        }) })
+        })
       : jsx(Footer, {
           hint,
           children: jsx(Btn, { ref: undo.startRef, variant: highRisk ? 'danger' : 'primary', disabled: !included.length, onClick: run, children: card.runLabel || t(lang, 'planRun') })
@@ -512,10 +507,10 @@ function PlanCard({ card, sessionId, display, lang }) {
   return jsx(PlanFrame, {
     card, display, labelId, frameRef, pinned, onKeyDown: undo.onKeyDown,
     className: cx(undo.pending && 'is-pending', ans.answered && 'is-answered'),
-    head: jsxs('header', { className: 'huic-head', children: [
+    head: jsx('header', { className: 'huic-head', children: jsxs('div', { className: 'huic-head-main', children: [
       jsx('h3', { className: 'huic-title', id: labelId, style: { margin: 0 }, children: card.title }),
-      card.summary ? jsx('p', { className: 'huic-sub', style: { margin: '2px 0 0' }, children: card.summary }) : null
-    ] }),
+      card.summary ? jsx('p', { className: 'huic-sub', style: { margin: 0 }, children: card.summary }) : null
+    ] }) }),
     children: [
       jsx('ol', { className: 'huic-plan-list', 'aria-label': t(lang, 'planStepsLabel'), children: rows }, 'list'),
       editable && total > 1 ? jsx(KeyHint, { as: 'p', className: 'huic-plan-keys', text: t(lang, 'planKeys') }, 'keys') : null,

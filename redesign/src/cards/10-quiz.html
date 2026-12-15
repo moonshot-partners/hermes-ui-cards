@@ -1,0 +1,52 @@
+@meta {"type":"quiz","does":"Answer 1–10 practice questions one at a time, check each, read the explanation, see the score.","gets":"The score and which questions were right."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Quick check: HTTP</h3></div><span class="ac-head-aside">Question 1 of 2</span></header>
+  <div class="ac-body">
+    <div class="ac-segbar"><i class="is-on"></i><i></i></div>
+    <p class="ac-step-title">Which status code means Not Found?</p>
+    <div class="ac-list has-lead" role="radiogroup">
+      <div class="ac-row"><span class="ac-radio ac-opt-n">1</span><span class="ac-num">200</span></div>
+      <div class="ac-row"><span class="ac-radio ac-opt-n">2</span><span class="ac-num">301</span></div>
+      <div class="ac-row"><span class="ac-radio ac-opt-n">3</span><span class="ac-num">404</span></div>
+      <div class="ac-row"><span class="ac-radio ac-opt-n">4</span><span class="ac-num">500</span></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary" disabled>Check</button></footer>
+</section>
+@state feedback | Checked, wrong answer | feedback
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Quick check: HTTP</h3></div><span class="ac-head-aside">Question 1 of 2</span></header>
+  <div class="ac-body">
+    <div class="ac-segbar"><i class="is-bad"></i><i></i></div>
+    <p class="ac-step-title">Which status code means Not Found?</p>
+    <div class="ac-list has-lead">
+      <div class="ac-row is-dim"><span class="ac-radio ac-opt-n">1</span><span class="ac-num">200</span></div>
+      <div class="ac-row is-wrong"><span class="ac-mark is-bad">{{i cross}}</span><span class="ac-num">301</span></div>
+      <div class="ac-row is-correct"><span class="ac-mark is-ok">{{i check}}</span><span class="ac-num ac-strong">404</span></div>
+      <div class="ac-row is-dim"><span class="ac-radio ac-opt-n">4</span><span class="ac-num">500</span></div>
+    </div>
+    <div class="ac-explain"><b>Not quite</b><span>4xx codes are client errors; 404 means the resource doesn't exist.</span></div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary">Next</button></footer>
+</section>
+@state result | Result | result
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Quick check: HTTP</h3></div><span class="ac-head-aside">Result</span></header>
+  <div class="ac-body">
+    <div class="ac-segbar"><i class="is-bad"></i><i class="is-ok"></i></div>
+    <div class="ac-hero">1/2<small>correct</small></div>
+    <div class="ac-list has-lead">
+      <div class="ac-row is-top"><span class="ac-mark is-bad">{{i cross}}</span><span class="ac-row-text"><span>Which status code means Not Found?</span><span class="ac-row-desc">Correct answer: 404</span></span></div>
+      <div class="ac-row is-top"><span class="ac-mark is-ok">{{i check}}</span><span class="ac-row-text"><span>Which method should not change data on the server?</span></span></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn">Back</button><button class="ac-btn is-primary">Send result</button></footer>
+</section>
+@rationale
+The question is a heading and the options are one grouped list. Feedback colours only the two rows that matter, the one you picked and the right one, each with a tick or a cross in place of its number as well as colour.
+@removed
+- The ring of the number badges; the number moves inside the radio circle.
+- The boxed explanation with a side rail; the verdict in semibold separates it.
+- A border around each row of the result list.
+- The grey colour of the question text.

@@ -25,33 +25,33 @@ Object.assign(STRINGS.de, {
   rRanked: 'Meine Reihenfolge: {x}'
 })
 
+// One list, numbered, with the handle at the right edge where reorderable lists on a Mac or
+// iPhone have it. The move buttons fade in on the row in use (hover, keyboard focus, drag) and
+// are always shown on touch; they are only transparent at rest, so they stay in the tab order.
 const RANK_CSS = `
-.huic[data-card-type="rank"] .huic-rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:8px 8px 8px 6px;border:1px solid var(--ui-stroke-tertiary);border-radius:10px;background:var(--ui-chat-surface-background,var(--ui-base,Canvas));transition:border-color .12s,box-shadow .12s}
-.huic[data-card-type="rank"] .huic-rank-item:focus-within{border-color:var(--ui-stroke-secondary)}
-.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag{z-index:2;border-color:var(--huic-accent);box-shadow:0 6px 18px color-mix(in srgb,var(--ui-text-primary) 18%,transparent);transition:none}
-.huic[data-card-type="rank"] .huic-rank-grip{flex:none;display:grid;place-items:center;width:22px;align-self:stretch;margin:-2px 0;border-radius:6px;color:var(--ui-text-quaternary,var(--ui-text-tertiary));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.huic[data-card-type="rank"] .huic-rank-grip:hover{color:var(--ui-text-secondary);background:var(--ui-control-hover-background)}
-.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-grip{cursor:grabbing}
-.huic[data-card-type="rank"] .huic-rank-grip svg{width:12px;height:16px}
-.huic[data-card-type="rank"] .huic-rank-pos{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.huic[data-card-type="rank"] .huic-rank-item[data-pos="1"] .huic-rank-pos{background:var(--huic-accent);color:var(--huic-on-accent)}
-.huic[data-card-type="rank"] .huic-rank-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.huic[data-card-type="rank"] .huic-rank-label{font-weight:500}
-.huic[data-card-type="rank"] .huic-rank-detail{color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity .12s}
+.huic[data-card-type="rank"] .huic-rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill)}
+.huic[data-card-type="rank"] .huic-rank-item{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:10px 12px;background:transparent}
+.huic[data-card-type="rank"] .huic-rank-item+.huic-rank-item::before{content:"";position:absolute;top:0;right:0;left:42px;border-top:1px solid var(--huic-line)}
+.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag{z-index:2;border-radius:var(--huic-r-md);background:var(--huic-surface);box-shadow:var(--huic-shadow),0 0 0 1px var(--huic-line);transition:none}
+.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag::before,.huic[data-card-type="rank"] .huic-rank-item.huic-rank-drag+.huic-rank-item::before{content:none}
+.huic[data-card-type="rank"] .huic-rank-grip{order:9;flex:none;display:grid;place-items:center;width:24px;align-self:stretch;margin:-4px -4px -4px 0;border-radius:6px;color:var(--huic-label-3);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:color .2s var(--huic-ease)}
+.huic[data-card-type="rank"] .huic-rank-grip:hover{color:var(--ui-text-primary)}
+.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-grip{cursor:grabbing;color:var(--ui-text-primary)}
+.huic[data-card-type="rank"] .huic-rank-grip svg{width:16px;height:16px}
+.huic[data-card-type="rank"] .huic-rank-pos{flex:none;width:20px;text-align:center;color:var(--huic-label-3);font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.huic[data-card-type="rank"] .huic-rank-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.huic[data-card-type="rank"] .huic-rank-detail{color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="rank"] .huic-rank-moves{flex:none;display:flex;gap:10px;opacity:0;transition:opacity .2s var(--huic-ease)}
 .huic[data-card-type="rank"] .huic-rank-item:hover .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-item:focus-within .huic-rank-moves,.huic[data-card-type="rank"] .huic-rank-drag .huic-rank-moves{opacity:1}
-@media (hover:none){.huic[data-card-type="rank"] .huic-rank-moves{opacity:1}}
-.huic[data-card-type="rank"] .huic-rank-move{display:grid;place-items:center;width:28px;height:22px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ui-text-secondary);cursor:pointer}
-.huic[data-card-type="rank"] .huic-rank-move:hover:not([aria-disabled="true"]){background:var(--ui-control-hover-background);color:var(--ui-text-primary)}
-.huic[data-card-type="rank"] .huic-rank-move[aria-disabled="true"]{opacity:.3;cursor:default}
-.huic[data-card-type="rank"] .huic-rank-move svg{width:12px;height:12px}
-.huic[data-card-type="rank"] .huic-rank-locked .huic-rank-item{padding-left:10px}
+@media (hover:none),(pointer:coarse){.huic[data-card-type="rank"] .huic-rank-moves{opacity:1}}
+.huic[data-card-type="rank"] .huic-rank-move{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--huic-label-3);cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic[data-card-type="rank"] .huic-rank-move:hover:not([aria-disabled="true"]){background:var(--huic-fill);color:var(--ui-text-primary)}
+.huic[data-card-type="rank"] .huic-rank-move[aria-disabled="true"]{color:var(--huic-label-4);cursor:default}
+.huic[data-card-type="rank"] .huic-rank-move svg{width:16px;height:16px}
 @container (max-width: 440px){
-  .huic[data-card-type="rank"] .huic-rank-item{gap:8px}
+  .huic[data-card-type="rank"] .huic-rank-moves{opacity:1;gap:2px}
   .huic[data-card-type="rank"] .huic-rank-move{width:32px;height:24px}
 }
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="rank"] .huic-rank-item{transition:none !important}}
 `
 
 // A saved or sent order must be a permutation of the card's items; anything else falls back to the card order.
@@ -69,12 +69,6 @@ function rankMoved(order, id, to) {
   return next
 }
 
-function RankChevron({ down }) {
-  return jsx('svg', {
-    viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true,
-    children: jsx('path', { d: down ? 'm2.5 4.5 3.5 3.5 3.5-3.5' : 'm2.5 7.5 3.5-3.5 3.5 3.5', strokeLinecap: 'round', strokeLinejoin: 'round' })
-  })
-}
 
 function RankCard({ card, sessionId, display, lang }) {
   const labelId = useId()
@@ -231,10 +225,7 @@ function RankCard({ card, sessionId, display, lang }) {
               interactive ? jsx('div', {
                 className: 'huic-rank-grip', 'aria-hidden': true,
                 onPointerDown: e => dragStart(e, id),
-                children: jsx('svg', {
-                  viewBox: '0 0 12 16', fill: 'currentColor',
-                  children: [3, 8, 13].flatMap(y => [3, 9].map(x => jsx('circle', { cx: x, cy: y, r: 1.3 }, `${x}-${y}`)))
-                })
+                children: jsx(Icon, { name: 'grip' })
               }) : null,
               jsx('span', { className: 'huic-rank-pos', 'aria-hidden': true, children: i + 1 }),
               jsxs('span', { className: 'huic-rank-text', children: [
@@ -246,13 +237,13 @@ function RankCard({ card, sessionId, display, lang }) {
                   type: 'button', className: 'huic-rank-move', 'data-move': 'up',
                   'aria-label': t(lang, 'rankMoveUp', { x: item.label }), 'aria-disabled': i === 0 ? 'true' : undefined,
                   onClick: e => { if (i > 0) moveTo(id, i - 1, e) },
-                  children: jsx(RankChevron, {})
+                  children: jsx(Icon, { name: 'up' })
                 }),
                 jsx('button', {
                   type: 'button', className: 'huic-rank-move', 'data-move': 'down',
                   'aria-label': t(lang, 'rankMoveDown', { x: item.label }), 'aria-disabled': i === shown.length - 1 ? 'true' : undefined,
                   onClick: e => { if (i < shown.length - 1) moveTo(id, i + 1, e) },
-                  children: jsx(RankChevron, { down: true })
+                  children: jsx(Icon, { name: 'down' })
                 })
               ] }) : null,
               jsx('span', { className: 'huic-sr', children: t(lang, 'rankRank', { n: i + 1, total: shown.length }) })

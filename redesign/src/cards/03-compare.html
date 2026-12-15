@@ -1,0 +1,109 @@
+@meta {"type":"compare","does":"Read 2–4 options side by side (rows, pros and cons, sourced values) and pick one. The pick waits out the undo time.","gets":"The picked column id and title."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Home internet: which plan?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-cmp" style="--n:3">
+      <div class="is-h"></div>
+      <div class="is-h"><span class="t">Fibre 100</span><span class="s">Enough for two people</span><span class="ac-tag">Cheapest</span></div>
+      <div class="is-h is-rec"><span class="t">Fibre 300</span><span class="s">Streaming and video calls at once</span><span class="ac-tag is-accent">Recommended</span></div>
+      <div class="is-h"><span class="t">Fibre 1000</span><span class="s">Big uploads, home office</span><span class="ac-tag">Fastest</span></div>
+      <div class="is-l">Download</div><div>100 Mbit/s</div><div class="is-rec">300 Mbit/s</div><div class="is-best">1000 Mbit/s</div>
+      <div class="is-l">Upload</div><div>20 Mbit/s</div><div class="is-rec">60 Mbit/s</div><div class="is-best">200 Mbit/s</div>
+      <div class="is-l">Price per month</div><div class="is-best">€29</div><div class="is-rec">€39</div><div>€59</div>
+      <div class="is-l">Contract</div><div>12 months</div><div class="is-rec">12 months</div><div>24 months</div>
+      <div class="is-l">Router included</div><div class="no">{{i minus}}</div><div class="is-rec yes">{{i check}}</div><div class="yes">{{i check}}</div>
+      <div class="is-f is-l"></div><div class="is-f"><button class="ac-btn">Choose</button></div><div class="is-f is-rec"><button class="ac-btn is-primary">Choose</button></div><div class="is-f"><button class="ac-btn">Choose</button></div>
+    </div>
+  </div>
+  <div class="ac-foot-sub">{{i info}}No sources linked</div>
+</section>
+@state variant | Sources, pros and cons | variant
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Which laptop for travel?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-cmp" style="--n:3">
+      <div class="is-h"></div>
+      <div class="is-h"><span class="t">MacBook Air 13</span><span class="s">Lightest, silent</span><span class="ac-tag">Lightest</span></div>
+      <div class="is-h is-rec"><span class="t">MacBook Pro 14</span><span class="s">Best screen, most ports</span><span class="ac-tag is-accent">Recommended</span></div>
+      <div class="is-h"><span class="t">ThinkPad X1 Carbon</span><span class="s">Matte screen, great keyboard</span></div>
+      <div class="is-l">Price</div><div class="is-best">€1,299 <a class="src" title="apple.com">{{i link}}</a></div><div class="is-rec">€1,799 <a class="src" title="apple.com">{{i link}}</a></div><div>€1,649 <a class="src" title="lenovo.com">{{i link}}</a></div>
+      <div class="is-l">Weight</div><div>1.24 kg</div><div class="is-rec">1.55 kg</div><div class="is-best">1.12 kg</div>
+      <div class="is-l">Battery</div><div>18 h</div><div class="is-rec is-best">22 h</div><div>11 h</div>
+      <div class="is-l">Display</div><div>13.6″, 60 Hz</div><div class="is-rec is-best">14.2″, 120 Hz</div><div>14″, 60 Hz</div>
+      <div class="is-l">HDMI port</div><div class="no">{{i minus}}</div><div class="is-rec yes">{{i check}}</div><div class="yes">{{i check}}</div>
+      <div class="is-l is-top">Pros</div>
+      <div class="is-top"><ul><li class="pro">{{i plus}}1.24 kg</li><li class="pro">{{i plus}}18 h battery</li></ul></div>
+      <div class="is-top is-rec"><ul><li class="pro">{{i plus}}HDMI and SD slot</li><li class="pro">{{i plus}}120 Hz display</li></ul></div>
+      <div class="is-top"><ul><li class="pro">{{i plus}}1.12 kg</li><li class="pro">{{i plus}}Repairable</li></ul></div>
+      <div class="is-l is-top">Cons</div>
+      <div class="is-top"><ul><li class="con">{{i minus}}Two ports</li></ul></div>
+      <div class="is-top is-rec"><ul><li class="con">{{i minus}}1.55 kg</li><li class="con">{{i minus}}Costs €500 more</li></ul></div>
+      <div class="is-top"><ul><li class="con">{{i minus}}11 h battery</li></ul></div>
+      <div class="is-f is-l"></div><div class="is-f"><button class="ac-btn">Pick this one</button></div><div class="is-f is-rec"><button class="ac-btn is-primary">Pick this one</button></div><div class="is-f"><button class="ac-btn">Pick this one</button></div>
+    </div>
+  </div>
+  <div class="ac-foot-sub">{{i link}}Checked 8 Nov 2026 · 3 sources · apple.com, lenovo.com</div>
+</section>
+@state pending | Undo window | pending
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Home internet: which plan?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-cmp" style="--n:3">
+      <div class="is-h"></div>
+      <div class="is-h"><span class="t">Fibre 100</span><span class="s">Enough for two people</span><span class="ac-tag">Cheapest</span></div>
+      <div class="is-h is-rec"><span class="t">Fibre 300</span><span class="s">Streaming and video calls at once</span><span class="ac-tag is-accent">Recommended</span></div>
+      <div class="is-h"><span class="t">Fibre 1000</span><span class="s">Big uploads, home office</span><span class="ac-tag">Fastest</span></div>
+      <div class="is-l">Download</div><div>100 Mbit/s</div><div class="is-rec">300 Mbit/s</div><div class="is-best">1000 Mbit/s</div>
+      <div class="is-l">Upload</div><div>20 Mbit/s</div><div class="is-rec">60 Mbit/s</div><div class="is-best">200 Mbit/s</div>
+      <div class="is-l">Price per month</div><div class="is-best">€29</div><div class="is-rec">€39</div><div>€59</div>
+      <div class="is-l">Contract</div><div>12 months</div><div class="is-rec">12 months</div><div>24 months</div>
+      <div class="is-l">Router included</div><div class="no">{{i minus}}</div><div class="is-rec is-f yes">{{i check}}</div><div class="yes">{{i check}}</div>
+    </div>
+  </div>
+  <div class="ac-pending" style="--v:72%"><span>Picked Fibre 300 · sending in <span class="ac-num">4</span> s</span><button class="ac-btn">{{i undo}}Undo</button></div>
+  <div class="ac-foot-sub" style="margin-top:0">{{i info}}No sources linked</div>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Home internet: which plan?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-cmp" style="--n:3">
+      <div class="is-h"></div>
+      <div class="is-h"><span class="t">Fibre 100</span><span class="s">Enough for two people</span><span class="ac-tag">Cheapest</span></div>
+      <div class="is-h is-rec"><span class="t">Fibre 300</span><span class="s">Streaming and video calls at once</span><span class="ac-tag is-accent">{{i check}} Your pick</span></div>
+      <div class="is-h"><span class="t">Fibre 1000</span><span class="s">Big uploads, home office</span><span class="ac-tag">Fastest</span></div>
+      <div class="is-l">Download</div><div>100 Mbit/s</div><div class="is-rec">300 Mbit/s</div><div class="is-best">1000 Mbit/s</div>
+      <div class="is-l">Upload</div><div>20 Mbit/s</div><div class="is-rec">60 Mbit/s</div><div class="is-best">200 Mbit/s</div>
+      <div class="is-l">Price per month</div><div class="is-best">€29</div><div class="is-rec">€39</div><div>€59</div>
+      <div class="is-l">Contract</div><div>12 months</div><div class="is-rec">12 months</div><div>24 months</div>
+      <div class="is-l">Router included</div><div class="no">{{i minus}}</div><div class="is-rec is-f yes">{{i check}}</div><div class="yes">{{i check}}</div>
+    </div>
+  </div>
+  {{receipt check|Chose: Fibre 300}}
+</section>
+@state narrow | Narrow chat column, 360 px | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Home internet: which plan?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-seg is-fill" role="tablist"><span>Fibre 100</span><span class="is-on">Fibre 300</span><span>Fibre 1000</span></div>
+    <div><p class="ac-step-title">Fibre 300 <span class="ac-tag is-accent" style="vertical-align:2px;margin-left:4px">Recommended</span></p><p class="ac-sub">Streaming and video calls at once</p></div>
+    <dl class="ac-kv is-rows">
+      <dt>Download</dt><dd>300 Mbit/s</dd>
+      <dt>Upload</dt><dd>60 Mbit/s</dd>
+      <dt>Price per month</dt><dd>€39</dd>
+      <dt>Contract</dt><dd>12 months</dd>
+      <dt>Router included</dt><dd style="color:var(--ac-green)">{{i check}}</dd>
+    </dl>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary">Choose</button></footer>
+  <div class="ac-foot-sub">{{i info}}No sources linked</div>
+</section>
+@rationale
+The recommended column is one soft band from heading to button, and its button is the only filled one. The best value per row is semibold accent ink. In a narrow chat column it shows one option at a time behind a segmented picker, as today.
+@removed
+- The bullet in front of each best value: weight and colour mark it already.
+- Source chips repeated in the column heading and beside every sourced value. Each link survives as a small mark with the host name as its label; the footer lists them.
+- The star in "Recommended" and the bar across the top of that column.
+- The boxed notice row for "No sources linked"; the sentence stays as a footnote.
+- On the answered card, showing "Your pick" and "Recommended" together: the pick replaces the badge.

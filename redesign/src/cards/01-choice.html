@@ -1,0 +1,60 @@
+@meta {"type":"choice","does":"Pick one or several options, each with an optional icon, description, badge or picture; optionally type your own.","gets":"The picked option ids and labels, or the free text."}
+@state default | Default | default
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Where should the team offsite go?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-list has-lead" role="radiogroup">
+      <div class="ac-row" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">1</span><span class="ac-emoji">🌞</span><span class="ac-row-text"><span>Lisbon</span><span class="ac-row-desc">Sun, cheap flights, good food</span></span></div>
+      <div class="ac-row" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">2</span><span class="ac-emoji">🚆</span><span class="ac-row-text"><span>Berlin</span><span class="ac-row-desc">Easy for everyone by train</span></span></div>
+      <div class="ac-row" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">3</span><span class="ac-emoji">💻</span><span class="ac-row-text"><span>Online</span><span class="ac-row-desc">No travel, half a day</span></span></div>
+      <div class="ac-row" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">4</span><span class="ac-emoji ac-3">{{i pencil}}</span><span class="ac-row-text"><span>Other</span></span></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary" disabled>Send</button></footer>
+</section>
+@state selected | Option selected | selected
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Where should the team offsite go?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-list has-lead" role="radiogroup">
+      <div class="ac-row" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">1</span><span class="ac-emoji">🌞</span><span class="ac-row-text"><span>Lisbon</span><span class="ac-row-desc">Sun, cheap flights, good food</span></span></div>
+      <div class="ac-row is-on" role="radio" aria-checked="true"><span class="ac-radio ac-opt-n">2</span><span class="ac-emoji">🚆</span><span class="ac-row-text"><span class="ac-strong">Berlin</span><span class="ac-row-desc">Easy for everyone by train</span></span></div>
+      <div class="ac-row" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">3</span><span class="ac-emoji">💻</span><span class="ac-row-text"><span>Online</span><span class="ac-row-desc">No travel, half a day</span></span></div>
+      <div class="ac-row" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">4</span><span class="ac-emoji ac-3">{{i pencil}}</span><span class="ac-row-text"><span>Other</span></span></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><button class="ac-btn is-primary">Send</button></footer>
+</section>
+@state variant | Several picks, badges | variant
+<section class="ac">
+  <header class="ac-head"><div><h3 class="ac-title">Which sessions should I book for you?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-list has-lead" role="group">
+      <div class="ac-row" role="checkbox" aria-checked="false"><span class="ac-check ac-opt-n">1</span><span class="ac-row-text"><span>Opening keynote</span><span class="ac-row-desc">Tue 09:00, main hall</span></span><span class="ac-tag">Filling up</span></div>
+      <div class="ac-row" role="checkbox" aria-checked="false"><span class="ac-check ac-opt-n">2</span><span class="ac-row-text"><span>Postgres at scale</span><span class="ac-row-desc">Tue 11:30, room B</span></span></div>
+      <div class="ac-row" role="checkbox" aria-checked="false"><span class="ac-check ac-opt-n">3</span><span class="ac-row-text"><span>Design systems in practice</span><span class="ac-row-desc">Wed 10:00, room A</span></span></div>
+      <div class="ac-row" role="checkbox" aria-checked="false"><span class="ac-check ac-opt-n">4</span><span class="ac-row-text"><span>Hallway track dinner</span><span class="ac-row-desc">Wed 19:00, old town</span></span><span class="ac-tag">€45</span></div>
+      <div class="ac-row" role="checkbox" aria-checked="false"><span class="ac-check ac-opt-n">5</span><span class="ac-row-text"><span>Other</span></span></div>
+    </div>
+  </div>
+  <footer class="ac-foot"><span class="ac-foot-note">Pick up to 3</span><button class="ac-btn is-primary" disabled>Book these</button></footer>
+</section>
+@state answered | Answered | answered
+<section class="ac is-answered">
+  <header class="ac-head"><div><h3 class="ac-title">Where should the team offsite go?</h3></div></header>
+  <div class="ac-body">
+    <div class="ac-list has-lead" role="radiogroup">
+      <div class="ac-row is-dim" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">1</span><span class="ac-emoji">🌞</span><span class="ac-row-text"><span>Lisbon</span><span class="ac-row-desc">Sun, cheap flights, good food</span></span></div>
+      <div class="ac-row is-on" role="radio" aria-checked="true"><span class="ac-radio ac-opt-n">2</span><span class="ac-emoji">🚆</span><span class="ac-row-text"><span class="ac-strong">Berlin</span><span class="ac-row-desc">Easy for everyone by train</span></span></div>
+      <div class="ac-row is-dim" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">3</span><span class="ac-emoji">💻</span><span class="ac-row-text"><span>Online</span><span class="ac-row-desc">No travel, half a day</span></span></div>
+      <div class="ac-row is-dim" role="radio" aria-checked="false"><span class="ac-radio ac-opt-n">4</span><span class="ac-emoji ac-3">{{i pencil}}</span><span class="ac-row-text"><span>Other</span></span></div>
+    </div>
+  </div>
+  {{receipt check|Chose: Berlin}}
+</section>
+@rationale
+Four bordered boxes become one grouped list, so the question and its options read as a single object. The control on the left says what kind of pick it is, a circle for one answer and a rounded square for several, and carries the option's number, so "the 3rd" in a typed reply and the digit keys point at the same row.
+@removed
+- The heavy ring of the number badges. The numbers stay, as a small grey figure inside the control, filled with the accent when picked.
+- A border around each option. Grouping does the same job with a quarter of the lines.
+- The rule above the footer.
