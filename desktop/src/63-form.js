@@ -10,63 +10,46 @@ Object.assign(STRINGS.de, {
   formNotSet: 'Nicht festgelegt', formDraftSaved: 'Entwurf gespeichert', formDateFormat: 'Format: TT.MM.JJJJ', formOptional: 'optional'
 })
 
-// A guided intake, not a web form: numbered questions down a rail that tick off as they
-// are answered, settings-style rows (question left, answer right) and a meter for what's required.
+// Labels sit directly above their fields, short fields share a row, toggles are rows with a
+// switch. The footer sentence counts what is required. Once sent, the fields become a plain
+// label and value summary.
 const FORM_CSS = `
-.huic[data-card-type="form"] .huic-form-grid{display:flex;flex-direction:column;counter-reset:huic-q}
-.huic[data-card-type="form"] .huic-form-intro{margin:0 0 4px;color:var(--ui-text-secondary);font-size:13px;line-height:19px}
-.huic[data-card-type="form"] .huic-field{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;row-gap:8px;align-items:start;min-width:0;padding:12px 0;border-top:1px solid var(--huic-line)}
-.huic[data-card-type="form"] .huic-field:first-of-type{border-top:0;padding-top:4px}
-.huic[data-card-type="form"] .huic-form-intro+.huic-field{border-top:1px solid var(--huic-line);padding-top:12px}
-.huic[data-card-type="form"] .huic-field::before{content:"";position:absolute;left:9.5px;top:0;bottom:0;width:1px;background:var(--huic-line)}
-.huic[data-card-type="form"] .huic-field:first-of-type::before{top:16px}
-.huic[data-card-type="form"] .huic-field:last-of-type::before{bottom:auto;height:16px}
-.huic[data-card-type="form"] .huic-form-marker{position:relative;z-index:1;grid-row:1 / span 2;display:grid;place-items:center;width:20px;height:20px;margin-top:0;border:1px solid var(--huic-line-strong);border-radius:50%;background:var(--ui-chat-surface-background,var(--ui-base));color:var(--ui-text-tertiary);font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,color .2s}
-.huic[data-card-type="form"] .huic-form-marker::before{counter-increment:huic-q;content:counter(huic-q)}
-.huic[data-card-type="form"] [data-state="done"]>.huic-form-marker{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent)}
-.huic[data-card-type="form"] [data-state="done"]>.huic-form-marker::before{content:"";width:8px;height:4px;border-left:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
-.huic[data-card-type="form"] [data-state="error"]>.huic-form-marker{border-color:var(--ui-red);color:var(--ui-red);background:color-mix(in srgb,var(--ui-red) 10%,var(--ui-chat-surface-background,var(--ui-base)))}
-.huic[data-card-type="form"] [data-state="error"]>.huic-form-marker::before{content:"!"}
-.huic[data-card-type="form"] .huic-form-lead{display:flex;flex-direction:column;gap:2px;min-width:0;padding-top:1px}
-.huic[data-card-type="form"] .huic-form-control{display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:2}
-.huic[data-card-type="form"] .huic-label{font-size:13px;line-height:18px;font-weight:500;color:var(--ui-text-primary)}
-.huic[data-card-type="form"] .huic-form-optional{margin-left:6px;color:var(--ui-text-tertiary);font-size:11.5px;font-weight:400}
-.huic[data-card-type="form"] .huic-input{min-width:0;min-height:34px}
+.huic[data-card-type="form"] .huic-form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
+.huic[data-card-type="form"] .huic-form-grid>*{grid-column:1 / -1;min-width:0}
+.huic[data-card-type="form"] .huic-form-grid>.huic-form-half{grid-column:auto}
+.huic[data-card-type="form"] .huic-form-intro{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="form"] .huic-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.huic[data-card-type="form"] .huic-form-lead{display:contents}
+.huic[data-card-type="form"] .huic-form-control{display:contents}
+.huic[data-card-type="form"] .huic-form-lead>.huic-help{order:3}
+.huic[data-card-type="form"] .huic-field .huic-err{order:4;display:flex;gap:5px;align-items:center}
+.huic[data-card-type="form"] .huic-field .huic-err .huic-ico{flex:none;font-size:13px}
+.huic[data-card-type="form"] .huic-form-optional,.huic[data-card-type="form"] .huic-form-unset{margin-left:6px;color:var(--huic-label-3);font-weight:400}
+.huic[data-card-type="form"] .huic-input{min-width:0}
 .huic[data-card-type="form"] input.huic-input,.huic[data-card-type="form"] select.huic-input{height:34px;padding-block:4px}
-.huic[data-card-type="form"] .huic-form-short{max-width:240px}
+.huic[data-card-type="form"] .huic-form-row{display:flex;align-items:center;gap:8px;min-width:0}
 .huic[data-card-type="form"] .huic-select{position:relative;display:block;min-width:0}
 .huic[data-card-type="form"] .huic-select>select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer}
-.huic[data-card-type="form"] .huic-select::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--ui-text-tertiary);border-bottom:1.5px solid var(--ui-text-tertiary);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.huic[data-card-type="form"] select.huic-input option{background:var(--ui-chat-surface-background,var(--ui-base));color:var(--ui-text-primary)}
-.huic[data-card-type="form"] .huic-form-unit{flex:none;white-space:nowrap;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="form"] .huic-switch-label{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:22px;cursor:pointer}
-.huic[data-card-type="form"] .huic-switch-label>span{font-weight:500;line-height:18px}
-.huic[data-card-type="form"] .huic-switch-label:has(:disabled){cursor:default;opacity:.75}
-.huic[data-card-type="form"] input.huic-switch{appearance:none;position:relative;flex:none;width:34px;height:20px;margin:0;border:1px solid var(--huic-line-strong);border-radius:999px;background:var(--ui-bg-tertiary,var(--ui-bg-quaternary));cursor:inherit;transition:background .18s,border-color .18s}
-.huic[data-card-type="form"] input.huic-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ui-text-tertiary);transition:transform .18s var(--huic-ease),background .18s}
+.huic[data-card-type="form"] .huic-select>select:disabled{cursor:default}
+.huic[data-card-type="form"] .huic-select>select:has(option[value=""]:checked){color:var(--huic-label-3)}
+.huic[data-card-type="form"] .huic-select::before,.huic[data-card-type="form"] .huic-select::after{content:"";position:absolute;right:12px;width:5px;height:5px;border-right:1.5px solid var(--huic-label-3);border-bottom:1.5px solid var(--huic-label-3);pointer-events:none}
+.huic[data-card-type="form"] .huic-select::before{top:50%;transform:translateY(-6.5px) rotate(-135deg)}
+.huic[data-card-type="form"] .huic-select::after{top:50%;transform:translateY(1.5px) rotate(45deg)}
+.huic[data-card-type="form"] select.huic-input option{background:var(--huic-surface);color:var(--ui-text-primary)}
+.huic[data-card-type="form"] .huic-form-unit{flex:none;white-space:nowrap;color:var(--huic-label-3);font-size:13px}
+.huic[data-card-type="form"] .huic-switch-label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;cursor:pointer}
+.huic[data-card-type="form"] .huic-switch-label>span{font-size:13px;line-height:18px;font-weight:500}
+.huic[data-card-type="form"] .huic-switch-label:has(:disabled){cursor:default}
+.huic[data-card-type="form"] input.huic-switch{cursor:inherit}
 .huic[data-card-type="form"] input.huic-switch[aria-checked="mixed"]::after{transform:translateX(7px)}
-.huic[data-card-type="form"] .huic-form-unset{color:var(--ui-text-tertiary);font-size:11.5px;font-weight:400;margin-left:6px}
-.huic[data-card-type="form"] input.huic-switch:checked{background:var(--huic-accent);border-color:var(--huic-accent)}
-.huic[data-card-type="form"] input.huic-switch:checked::after{transform:translateX(14px);background:var(--huic-on-accent)}
-.huic[data-card-type="form"] .huic-form-feedback{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="form"] .huic-form-meter{display:flex;gap:3px;max-width:160px}
-.huic[data-card-type="form"] .huic-form-meter>i{flex:1;height:4px;max-width:28px;border-radius:999px;background:var(--huic-line-strong);transition:background .25s var(--huic-ease)}
-.huic[data-card-type="form"] .huic-form-meter>i.on{background:var(--huic-accent)}
-.huic[data-card-type="form"] .huic-form-status{display:flex;flex-wrap:wrap;column-gap:8px}
-.huic[data-card-type="form"] .huic-form-status>span+span::before{content:"·";margin-right:8px;color:var(--ui-text-quaternary,var(--ui-text-tertiary))}
-.huic[data-card-type="form"] .huic-form-status>.huic-err{color:var(--ui-red)}
-.huic[data-card-type="form"] .huic-form-submit{transition:background .25s var(--huic-ease),color .25s var(--huic-ease),box-shadow .25s var(--huic-ease)}
-@container (min-width:521px){
- .huic[data-card-type="form"] .huic-field{grid-template-columns:20px minmax(0,38%) minmax(0,1fr)}
- .huic[data-card-type="form"] .huic-form-marker{grid-row:auto}
- .huic[data-card-type="form"] .huic-form-control{grid-column:3}
- .huic[data-card-type="form"] .huic-switch-label{grid-column:2 / span 2}
- .huic[data-card-type="form"] .huic-form-lead{padding-top:7px}
- .huic[data-card-type="form"] .huic-field>.huic-form-marker{margin-top:7px}
- .huic[data-card-type="form"] .huic-field.is-toggle>.huic-form-marker{margin-top:0}
- .huic[data-card-type="form"] .huic-field:first-of-type::before{top:23px}
- .huic[data-card-type="form"] .huic-field:last-of-type::before{height:23px}
-}
+.huic[data-card-type="form"] .huic-form-status{display:flex;flex-wrap:wrap;column-gap:6px}
+.huic[data-card-type="form"] .huic-form-status>span+span::before{content:"·";margin-right:6px;color:var(--huic-label-3)}
+.huic[data-card-type="form"] .huic-form-status>.huic-err{font-size:13px;line-height:18px}
+.huic[data-card-type="form"] .huic-form-summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:13px;line-height:18px}
+.huic[data-card-type="form"] .huic-form-summary dt{color:var(--huic-label-3)}
+.huic[data-card-type="form"] .huic-form-summary dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:pre-wrap}
+.huic[data-card-type="form"] .huic-form-summary dd.is-unset{color:var(--huic-label-3)}
+@container (max-width:380px){.huic[data-card-type="form"] .huic-form-grid>.huic-form-half{grid-column:1 / -1}}
 `
 
 const TEXT_MAX = { text: 300, email: 200, textarea: 1000 }
@@ -123,7 +106,7 @@ function formOutput(card, values) {
   return out
 }
 
-function FormField({ field, value, error, disabled, lang, onChange, baseId, state, optional }) {
+function FormField({ field, value, error, disabled, lang, onChange, baseId, state, optional, half }) {
   const id = `${baseId}-${field.name}`
   const helpId = field.help ? `${id}-help` : undefined
   const errId = error ? `${id}-err` : undefined
@@ -139,7 +122,6 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
     'aria-describedby': describedBy,
     'aria-required': field.required ? 'true' : undefined
   }
-  const short = ['number', 'date', 'time', 'select'].includes(field.kind)
   let control
   if (field.kind === 'toggle') {
     control = jsxs('label', {
@@ -161,7 +143,7 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
     })
   } else if (field.kind === 'select') {
     control = jsx('span', {
-      className: 'huic-select huic-form-short',
+      className: 'huic-select',
       children: jsxs('select', {
         ...common,
         className: 'huic-input',
@@ -186,7 +168,7 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
   } else {
     const type = { number: 'number', date: 'date', time: 'time', email: 'email' }[field.kind] || 'text'
     control = jsxs('div', {
-      className: cx('huic-row', short && 'huic-form-short'),
+      className: 'huic-form-row',
       children: [
         jsx('input', {
           ...common,
@@ -205,15 +187,15 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
       ]
     })
   }
+  const errorLine = error ? jsxs('span', { className: 'huic-err', id: errId, children: [jsx(Icon, { name: 'alert' }), error] }) : null
   const help = [
     field.help ? jsx('span', { className: 'huic-help', id: helpId, children: field.help }, 'help') : null,
     null
   ]
   return jsxs('div', {
-    className: cx('huic-field', ['text', 'textarea'].includes(field.kind) && 'huic-form-wide', field.kind === 'toggle' && 'is-toggle'),
+    className: cx('huic-field', half ? 'huic-form-half' : 'huic-form-wide', field.kind === 'toggle' && 'is-toggle'),
     'data-state': state,
     children: [
-      jsx('span', { className: 'huic-form-marker', 'aria-hidden': true }),
       field.kind === 'toggle'
         ? control
         : jsxs('div', {
@@ -232,8 +214,8 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
             ]
           }),
       field.kind === 'toggle'
-        ? (help.some(Boolean) || error ? jsxs('div', { className: 'huic-form-control', children: [...help, error ? jsx('span', { className: 'huic-err', id: errId, children: error }) : null] }) : null)
-        : jsxs('div', { className: 'huic-form-control', children: [control, error ? jsx('span', { className: 'huic-err', id: errId, children: error }) : null] })
+        ? (help.some(Boolean) || error ? jsxs('div', { className: 'huic-form-control', children: [...help, errorLine] }) : null)
+        : jsxs('div', { className: 'huic-form-control', children: [control, errorLine] })
     ]
   })
 }
@@ -307,7 +289,24 @@ function FormCard({ card, sessionId, display, lang }) {
     ans.submit({ values: formOutput(card, values) })
   }
 
-  const body = jsxs('form', {
+  // Short fields share a row when two of them follow each other; a lone one takes the full width.
+  const SHORT = ['number', 'date', 'time', 'select']
+  const halves = new Set()
+  for (let i = 0; i < card.fields.length - 1; i++) {
+    if (SHORT.includes(card.fields[i].kind) && SHORT.includes(card.fields[i + 1].kind)) { halves.add(card.fields[i].name); halves.add(card.fields[i + 1].name); i++ }
+  }
+  // Sent: what was sent, as label and value pairs. Without the sent values (an answer restored
+  // from the chat alone) the locked fields below stay.
+  const sent = ans.answer?.data?.values
+  const summary = sent && typeof sent === 'object' ? jsx('dl', { className: 'huic-form-summary', children: card.fields.map(f => {
+    const v = sent[f.name]
+    const unset = v === '' || v === null || v === undefined
+    return jsxs(Fragment, { children: [
+      jsx('dt', { children: f.label }),
+      jsx('dd', { className: unset ? 'is-unset' : undefined, children: unset ? t(lang, 'formNotSet') : formValueText(f, v, lang) })
+    ] }, f.name)
+  }) }) : null
+  const body = summary ? jsxs(Fragment, { children: [card.description ? jsx('p', { className: 'huic-form-intro', children: card.description }) : null, summary] }) : jsxs('form', {
     ref: formRef,
     id: formId,
     noValidate: true,
@@ -324,6 +323,7 @@ function FormCard({ card, sessionId, display, lang }) {
             value: field.kind === 'toggle' ? values[field.name] : values[field.name] ?? '',
             state: fieldState(field),
             optional: required.length > 0 && !field.required && field.kind !== 'toggle',
+            half: halves.has(field.name),
             error: shownError(field),
             disabled: ans.locked,
             lang,
@@ -341,23 +341,17 @@ function FormCard({ card, sessionId, display, lang }) {
 
   const footer = ans.showActions
     ? jsx(Footer, {
-        hint: jsxs('span', {
-          className: 'huic-form-feedback',
-          children: [
-            required.length ? jsx('span', { className: 'huic-form-meter', 'aria-hidden': true, children: required.map(f => jsx('i', { className: filled(f) ? 'on' : undefined }, f.name)) }) : null,
-            jsxs('span', { className: 'huic-form-status', children: [
-              required.length ? jsx('span', { 'aria-live': 'polite', children: t(lang, 'formRequiredFilled', { done: requiredFilled, total: required.length }) }) : null,
-              ans.draft?.values ? jsx('span', { role: 'status', children: t(lang, 'formDraftSaved') }) : null,
-              tried && hasErrors ? jsx('span', { className: 'huic-err', children: t(lang, 'errFix') }) : null
-            ] })
-          ]
-        }),
-        // Quiet until every required field has a value, then the primary action; clicking
-        // early still works (it marks what is missing).
+        // What to fix once Send was tried, and how much of what is required is in.
+        hint: jsxs('span', { className: 'huic-form-status', children: [
+          tried && hasErrors ? jsx('span', { className: 'huic-err', children: t(lang, 'errFix') }) : null,
+          required.length ? jsx('span', { 'aria-live': 'polite', children: t(lang, 'formRequiredFilled', { done: requiredFilled, total: required.length }) }) : null,
+          ans.draft?.values ? jsx('span', { role: 'status', children: t(lang, 'formDraftSaved') }) : null
+        ] }),
+        // Filled from the start: pressing it is how you find out what is missing.
         children: jsx('button', {
           type: 'submit',
           form: formId,
-          className: cx('huic-btn huic-form-submit', requiredFilled === required.length && 'huic-btn-primary'),
+          className: 'huic-btn huic-btn-primary huic-form-submit',
           'data-ready': requiredFilled === required.length ? 'true' : 'false',
           children: card.submitLabel || t(lang, 'submit')
         })

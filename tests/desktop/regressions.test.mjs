@@ -189,8 +189,11 @@ test('form enforces its code point limit and synchronizes an open second view', 
   assert.equal(cp(a.container.querySelector('textarea').value), 1000)
   assert.equal(cp(b.container.querySelector('textarea').value), 1000)
   await click(buttonByText(a.container, 'Submit'))
-  assert.equal(cp(b.container.querySelector('textarea').value), 1000)
-  assert.equal(b.container.querySelector('textarea').disabled, true)
+  // Sent: both views show what was sent as a summary, with no field left to edit.
+  for (const view of [a, b]) {
+    assert.ok(!view.container.querySelector('textarea'))
+    assert.equal(cp(view.container.querySelector('.huic-form-summary dd').textContent), 1000)
+  }
   await a.unmount(); await b.unmount()
 })
 

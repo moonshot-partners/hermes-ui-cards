@@ -1529,7 +1529,7 @@ Object.assign(STRINGS.de, { copyResult: 'Ergebnis kopieren', copiedResult: 'Kopi
 //             keep 4.5:1 on the card and on their own tint (raw orange on white is 3.2:1)
 // 4-pt spacing, concentric radii (card 16, group 12, control 8, capsule buttons), one easing.
 const CARD_CSS = `
-.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-gap:12px;--huic-base:var(--ui-base,var(--ui-text-primary));--huic-surface:var(--ui-bg-elevated,var(--ui-chat-surface-background,Canvas));--huic-fill:color-mix(in srgb,var(--huic-base) 5%,transparent);--huic-fill-2:color-mix(in srgb,var(--huic-base) 9%,transparent);--huic-line:color-mix(in srgb,var(--huic-base) 10%,transparent);--huic-line-strong:var(--ui-text-tertiary);--huic-label-2:var(--ui-text-secondary);--huic-label-3:color-mix(in srgb,var(--huic-base) 66%,transparent);--huic-label-4:var(--ui-text-quaternary,var(--ui-text-tertiary));--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-accent-tint:color-mix(in srgb,var(--huic-accent) 11%,transparent);--huic-green:var(--ui-green,var(--huic-accent));--huic-red:var(--ui-red,var(--ui-text-primary));--huic-orange:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));--huic-green-ink:color-mix(in srgb,var(--huic-green) 70%,var(--ui-text-primary));--huic-orange-ink:color-mix(in srgb,var(--huic-orange) 50%,var(--ui-text-primary));--huic-red-ink:color-mix(in srgb,var(--huic-red) 70%,var(--ui-text-primary));--huic-red-tint:color-mix(in srgb,var(--huic-red) 14%,transparent);--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:16px;--huic-r-group:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--huic-surface);color:var(--ui-text-primary);box-shadow:0 1px 2px light-dark(rgb(0 0 0 / .04),transparent),0 10px 28px -18px light-dark(rgb(0 0 0 / .18),transparent);font-size:14px;line-height:20px;letter-spacing:-.006em;text-align:left}
+.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-gap:12px;--huic-base:var(--ui-base,var(--ui-text-primary));--huic-surface:var(--ui-bg-elevated,var(--ui-chat-surface-background,Canvas));--huic-seg-on:light-dark(var(--huic-surface),color-mix(in srgb,var(--huic-base) 22%,transparent));--huic-fill:color-mix(in srgb,var(--huic-base) 5%,transparent);--huic-fill-2:color-mix(in srgb,var(--huic-base) 9%,transparent);--huic-line:color-mix(in srgb,var(--huic-base) 10%,transparent);--huic-line-strong:var(--ui-text-tertiary);--huic-label-2:var(--ui-text-secondary);--huic-label-3:color-mix(in srgb,var(--huic-base) 66%,transparent);--huic-label-4:var(--ui-text-quaternary,var(--ui-text-tertiary));--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-accent-tint:color-mix(in srgb,var(--huic-accent) 11%,transparent);--huic-green:var(--ui-green,var(--huic-accent));--huic-red:var(--ui-red,var(--ui-text-primary));--huic-orange:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));--huic-green-ink:color-mix(in srgb,var(--huic-green) 70%,var(--ui-text-primary));--huic-orange-ink:color-mix(in srgb,var(--huic-orange) 50%,var(--ui-text-primary));--huic-red-ink:color-mix(in srgb,var(--huic-red) 70%,var(--ui-text-primary));--huic-red-tint:color-mix(in srgb,var(--huic-red) 14%,transparent);--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:16px;--huic-r-group:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--huic-surface);color:var(--ui-text-primary);box-shadow:0 1px 2px light-dark(rgb(0 0 0 / .04),transparent),0 10px 28px -18px light-dark(rgb(0 0 0 / .18),transparent);font-size:14px;line-height:20px;letter-spacing:-.006em;text-align:left}
 ${HUIC_RELATIVE}{.huic{--huic-on-accent:${huicOnColor('var(--huic-accent)')};--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,${huicOnColor('var(--huic-accent)', true)});--huic-on-green:${huicOnColor('var(--huic-green)')};--huic-on-red:${huicOnColor('var(--huic-red)')}}}
 .huic>:first-child{border-top-left-radius:15px;border-top-right-radius:15px}
 .huic>:last-child{border-bottom-left-radius:15px;border-bottom-right-radius:15px}
@@ -1669,6 +1669,28 @@ textarea.huic-input{min-height:68px;resize:vertical;line-height:20px}
 .huic .huic-kv-value>.huic-copy{flex:none;margin:-5px 0}
 .huic .huic-kv-path{font-family:var(--huic-mono);font-size:12px;line-height:18px;letter-spacing:0;word-break:break-all;overflow-wrap:anywhere}
 .huic .huic-kv-value:has(.huic-kv-path){align-items:flex-start}
+.huic-pending{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px var(--huic-pad) 12px;border-top:1px solid var(--huic-line);font-variant-numeric:tabular-nums}
+.huic-pending>span:first-child{flex:1;min-width:12em}
+.huic-pending-drain{position:absolute;top:-1px;left:0;height:2px;width:100%;border-radius:0 2px 2px 0;background:var(--huic-accent);transform-origin:left;animation:huic-drain var(--undo-ms,4000ms) linear both}
+@keyframes huic-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.huic-seg{display:flex;padding:2px;border-radius:9px;background:var(--huic-fill-2)}
+.huic-seg>button{appearance:none;flex:1 1 0;min-width:0;display:inline-flex;gap:5px;align-items:center;justify-content:center;padding:5px 10px;border:0;border-radius:7px;background:transparent;color:var(--huic-label-2);font:inherit;font-size:13px;line-height:18px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic-seg>button:hover:not(:disabled){color:var(--ui-text-primary)}
+.huic-seg>button:disabled{cursor:default}
+.huic-seg>button[aria-checked="true"],.huic-seg>button[aria-pressed="true"]{background:var(--huic-seg-on);color:var(--ui-text-primary);box-shadow:0 1px 2px rgb(0 0 0 / .12),0 0 0 .5px rgb(0 0 0 / .06)}
+.huic-seg .huic-ico{font-size:13px;stroke-width:2}
+.huic-foot-sub{display:flex;gap:6px;align-items:center;margin:0;padding:0 var(--huic-pad) var(--huic-pad);color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic-foot-sub>svg{flex:none;width:13px;height:13px}
+.huic-foot-sub>span{min-width:0;overflow-wrap:anywhere}
+.huic-editor{display:flex;flex-direction:column;gap:10px;padding:12px var(--huic-pad) var(--huic-pad);border-top:1px solid var(--huic-line);animation:huic-fade .2s var(--huic-ease) both}
+.huic-editor-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.huic-hero{margin:0;font-family:var(--huic-round);font-size:34px;line-height:40px;font-weight:600;letter-spacing:.004em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.huic-hero small{margin-left:4px;font-family:inherit;font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--huic-label-2)}
+.huic-switch{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:36px;height:22px;margin:0;padding:0;border:0;border-radius:999px;background:var(--huic-fill-2);cursor:pointer;transition:background .2s var(--huic-ease)}
+.huic-switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .2s var(--huic-ease)}
+.huic-switch:checked,.huic-switch[aria-checked="true"],.huic-switch[aria-pressed="true"]{background:var(--huic-green)}
+.huic-switch:checked::after,.huic-switch[aria-checked="true"]::after,.huic-switch[aria-pressed="true"]::after{transform:translateX(14px)}
+.huic-switch:disabled{cursor:default;opacity:.6}
 @media (prefers-reduced-motion: reduce){.huic,.huic *,.huic *::before,.huic *::after{transition:none !important;animation:none !important}}
 `
 
@@ -1785,7 +1807,18 @@ const ICON_PATHS = {
   help: ['M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5z', 'M6.5 6.4a1.55 1.55 0 1 1 2.2 1.4c-.45.22-.7.55-.7 1v.3', 'M8 11.1v.1'],
   alert: ['M8 2.5 14 13H2z', 'M8 6.5v3', 'M8 11.2v.1'],
   picture: ['M2.75 3.75h10.5v8.5H2.75z', 'm2.75 10.5 3-3 2.5 2.5 1.75-1.75 3.25 3', 'M10.25 6.25v.01'],
-  undo: ['M5.5 4.5 3 7l2.5 2.5', 'M3 7h6.5a3 3 0 0 1 0 6H7']
+  undo: ['M5.5 4.5 3 7l2.5 2.5', 'M3 7h6.5a3 3 0 0 1 0 6H7'],
+  plus: ['M8 3.5v9M3.5 8h9'],
+  octagon: ['M5.6 2h4.8L14 5.6v4.8L10.4 14H5.6L2 10.4V5.6z', 'M8 5.2v3.3', 'M8 10.8v.1'],
+  shield: ['M8 1.75 3 3.5v4c0 3.1 2.1 5.4 5 6.75 2.9-1.35 5-3.65 5-6.75v-4z', 'm5.75 8 1.6 1.6 2.9-3.2'],
+  minus: ['M3.5 8h9'],
+  link: ['M6.5 9.5 9.5 6.5', 'M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1', 'M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1'],
+  info: ['M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5z', 'M8 7.25v3.5', 'M8 5.1v.1'],
+  chevron: ['m6 3.5 4.5 4.5L6 12.5'],
+  up: ['m4 9.5 4-4 4 4'],
+  down: ['m4 6.5 4 4 4-4'],
+  note: ['M3 4.5h10M3 8h10M3 11.5h6'],
+  grip: ['M3 5.5h10M3 8h10M3 10.5h10']
 }
 function Icon({ name, className }) {
   return jsx('svg', {
@@ -2743,79 +2776,80 @@ function ChecklistCard({ card, sessionId, display, lang }) {
 Object.assign(STRINGS.en, { compareSource: 'source', compareSources: 'sources', compareChecked: 'Checked', compareNoSources: 'No sources linked', compareUndo: 'Undo', comparePending: 'Picked {title} · sending in {s} s', compareMore: '+{count} more', compareLess: 'Show less', compareBest: 'best', compareBestOf: 'Best of {n}', compareSwitch: 'Compare options', compareYourPick: 'Your pick' })
 Object.assign(STRINGS.de, { compareSource: 'Quelle', compareSources: 'Quellen', compareChecked: 'Stand', compareNoSources: 'Ohne verlinkte Quellen', compareUndo: 'Rückgängig', comparePending: 'Gewählt: {title} · wird in {s} s gesendet', compareMore: '+{count} weitere', compareLess: 'Weniger anzeigen', compareBest: 'bester Wert', compareBestOf: 'Bester von {n}', compareSwitch: 'Optionen vergleichen', compareYourPick: 'Deine Wahl' })
 
-// A real table: full-bleed hairline rows, a quiet tinted column for the recommendation,
-// a dot for the best value per row, small source chips. Narrow views switch columns.
+// A table without boxes: hairline rows, the recommended (then the picked) column as one soft
+// band from heading to button, the best value per row in semibold accent ink, each source a
+// small link mark named after its host. Narrow views show one option behind a segmented picker.
 const COMPARE_CSS = `
 .huic[data-card-type="compare"]{max-width:960px}
-.huic[data-card-type="compare"] .huic-compare-table{display:grid;grid-template-columns:var(--compare-grid);margin:0 calc(-1 * var(--huic-pad))}
+.huic[data-card-type="compare"] .huic-compare-table{display:grid;grid-template-columns:var(--compare-grid);font-size:13px;line-height:18px}
 .huic[data-card-type="compare"] .huic-compare-row{display:contents}
-.huic[data-card-type="compare"] .huic-compare-cell{min-width:0;padding:9px 12px;border-top:1px solid var(--huic-line);overflow-wrap:anywhere;font-variant-numeric:tabular-nums;line-height:18px}
-.huic[data-card-type="compare"] .huic-compare-row>:first-child{padding-left:var(--huic-pad)}
-.huic[data-card-type="compare"] .huic-compare-row>:last-child{padding-right:var(--huic-pad)}
-.huic[data-card-type="compare"] .huic-compare-row.is-head>*{border-top:0;padding-top:4px;padding-bottom:12px}
-.huic[data-card-type="compare"] .huic-compare-row.is-head+.huic-compare-row>*{border-top-color:var(--huic-line-strong)}
-.huic[data-card-type="compare"] .huic-compare-row.is-actions>*{padding-top:12px;padding-bottom:0}
-.huic[data-card-type="compare"] .huic-compare-label{min-width:84px;color:var(--ui-text-tertiary);font-size:12px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
-.huic[data-card-type="compare"] .huic-compare-recommended{background:color-mix(in srgb,var(--huic-accent) 6%,transparent)}
-.huic[data-card-type="compare"] .is-head>.huic-compare-recommended{box-shadow:inset 0 2px 0 var(--huic-accent);border-top-left-radius:2px;border-top-right-radius:2px}
-.huic[data-card-type="compare"] .is-actions>.huic-compare-recommended{padding-bottom:12px;border-bottom-left-radius:var(--huic-r-md);border-bottom-right-radius:var(--huic-r-md)}
-.huic[data-card-type="compare"] .is-actions>.huic-compare-cell{padding-bottom:12px}
-.huic[data-card-type="compare"] .huic-compare-name{display:block;font-size:13.5px;font-weight:600;line-height:19px;color:var(--ui-text-primary)}
-.huic[data-card-type="compare"] .huic-compare-subtitle{margin-top:2px;color:var(--ui-text-tertiary);font-size:12px;line-height:17px}
-.huic[data-card-type="compare"] .huic-compare-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.huic[data-card-type="compare"] .huic-compare-cell{display:flex;align-items:center;gap:5px;min-width:0;padding:9px 10px;border-top:1px solid var(--huic-line);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.huic[data-card-type="compare"] .huic-compare-row>:first-child{padding-left:0}
+.huic[data-card-type="compare"] .is-head>.huic-compare-cell,.huic[data-card-type="compare"] .huic-compare-cell.is-top{display:block}
+.huic[data-card-type="compare"] .huic-compare-row:has(>.is-top)>.huic-compare-label{align-items:flex-start}
+.huic[data-card-type="compare"] .huic-compare-row.is-head>*{border-top:0;padding-top:12px;padding-bottom:12px}
+.huic[data-card-type="compare"] .huic-compare-row.is-actions>*{padding-top:12px;padding-bottom:12px}
+.huic[data-card-type="compare"] .huic-compare-label{min-width:84px;color:var(--huic-label-3);overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.huic[data-card-type="compare"] .huic-compare-recommended{background:var(--huic-accent-tint);border-top-color:transparent}
+.huic[data-card-type="compare"] .is-head>.huic-compare-recommended{border-radius:12px 12px 0 0}
+.huic[data-card-type="compare"] .huic-compare-row:last-child>.huic-compare-recommended{border-radius:0 0 12px 12px}
+.huic[data-card-type="compare"] .huic-compare-name{display:block;font-size:14px;font-weight:600;line-height:20px;color:var(--ui-text-primary)}
+.huic[data-card-type="compare"] .huic-compare-subtitle{margin-top:2px;color:var(--huic-label-2)}
+.huic[data-card-type="compare"] .huic-compare-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
 .huic[data-card-type="compare"] .huic-compare-tags:empty{display:none}
 .huic[data-card-type="compare"] .huic-compare-head .huic-img{margin-bottom:8px}
-.huic[data-card-type="compare"] .huic-compare-best{font-weight:600;color:var(--ui-text-primary)}
-.huic[data-card-type="compare"] .huic-compare-dot{display:inline-block;width:6px;height:6px;margin:0 7px 0 0;border-radius:50%;background:var(--huic-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--huic-accent) 18%,transparent);font-size:0;line-height:0;vertical-align:middle;position:relative;top:-1px}
+.huic[data-card-type="compare"] .huic-compare-best{font-weight:600;color:var(--huic-accent-ink)}
 .huic[data-card-type="compare"] .huic-compare-bestof{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.huic[data-card-type="compare"] .huic-compare-yes{color:var(--ui-green,var(--huic-accent));font-weight:600}
-.huic[data-card-type="compare"] .huic-compare-none{color:var(--ui-text-quaternary,var(--ui-text-tertiary))}
-.huic[data-card-type="compare"] .huic-compare-source{display:inline-flex;align-items:center;gap:3px;max-width:100%;margin:4px 4px 0 0;padding:0 7px;border:1px solid var(--huic-line);border-radius:999px;font-size:11px;line-height:18px;font-weight:400;color:var(--ui-text-tertiary);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;transition:color .15s,border-color .15s}
-.huic[data-card-type="compare"] .huic-compare-tags .huic-compare-source{margin:0}
-.huic[data-card-type="compare"] .huic-compare-cell>.huic-compare-source:first-of-type{margin-left:6px}
-.huic[data-card-type="compare"] .huic-compare-source:hover{color:var(--huic-accent);border-color:color-mix(in srgb,var(--huic-accent) 40%,transparent)}
-.huic[data-card-type="compare"] .huic-compare-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.huic[data-card-type="compare"] .huic-compare-yes{display:inline-flex;color:var(--huic-green-ink)}
+.huic[data-card-type="compare"] .huic-compare-none{display:inline-flex;color:var(--huic-label-3)}
+.huic[data-card-type="compare"] .huic-compare-yes .huic-ico,.huic[data-card-type="compare"] .huic-compare-none .huic-ico{font-size:16px}
+.huic[data-card-type="compare"] .huic-compare-source{position:relative;flex:none;display:inline-flex;align-items:center;vertical-align:middle;color:var(--huic-label-3);border-radius:4px;transition:color .2s var(--huic-ease)}
+.huic[data-card-type="compare"] .huic-compare-source::after{content:"";position:absolute;inset:-6px}
+.huic[data-card-type="compare"] .huic-compare-source .huic-ico{font-size:13px}
+.huic[data-card-type="compare"] .huic-compare-source:hover{color:var(--huic-accent-ink)}
+.huic[data-card-type="compare"] .huic-compare-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
 .huic[data-card-type="compare"] .huic-compare-list li{display:flex;gap:6px;margin:0;padding:0}
-.huic[data-card-type="compare"] .huic-compare-sign{flex:none;width:10px;font-weight:600}
-.huic[data-card-type="compare"] .huic-compare-sign-pros{color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="compare"] .huic-compare-sign-cons{color:var(--ui-red,var(--ui-text-tertiary))}
-.huic[data-card-type="compare"] .huic-compare-more{margin-top:4px;padding:2px 0;border:0;background:transparent;color:var(--huic-accent);cursor:pointer;font:inherit;font-size:12px}
+.huic[data-card-type="compare"] .huic-compare-sign{flex:none;display:inline-flex;height:18px;align-items:center}
+.huic[data-card-type="compare"] .huic-compare-sign .huic-ico{font-size:12px;stroke-width:2}
+.huic[data-card-type="compare"] .huic-compare-sign-pros{color:var(--huic-green-ink)}
+.huic[data-card-type="compare"] .huic-compare-sign-cons{color:var(--huic-red-ink)}
+.huic[data-card-type="compare"] .huic-compare-more{margin-top:4px;padding:2px 0;border:0;border-radius:4px;background:transparent;color:var(--huic-accent-ink);cursor:pointer;font:inherit;font-size:12px;line-height:16px}
 .huic[data-card-type="compare"] .huic-compare-more:hover{text-decoration:underline;text-underline-offset:2px}
 .huic[data-card-type="compare"] .is-actions .huic-btn{width:100%}
 .huic[data-card-type="compare"] .huic-compare-pick{display:inline-flex;align-items:center;gap:4px}
 .huic[data-card-type="compare"] .huic-compare-pick .huic-ico{width:11px;height:11px;stroke-width:2.2}
-.huic[data-card-type="compare"] .huic-compare-switch{display:none;gap:2px;padding:2px;border-radius:var(--huic-r-md);background:var(--ui-bg-tertiary,var(--ui-bg-quaternary))}
-.huic[data-card-type="compare"] .huic-compare-switch button{flex:1 1 0;min-width:0;min-height:30px;padding:4px 8px;border:0;border-radius:var(--huic-r-sm);background:transparent;color:var(--ui-text-secondary);cursor:pointer;font:inherit;font-size:12.5px;line-height:16px;transition:background .15s,color .15s}
-.huic[data-card-type="compare"] .huic-compare-switch button:hover{color:var(--ui-text-primary)}
-.huic[data-card-type="compare"] .huic-compare-switch button[aria-checked="true"]{background:var(--ui-chat-surface-background,var(--ui-bg-elevated));color:var(--ui-text-primary);font-weight:600;box-shadow:0 0 0 1px var(--huic-line-strong)}
-.huic[data-card-type="compare"] .huic-compare-meta{display:flex;align-items:center;gap:6px;margin:0 calc(-1 * var(--huic-pad));padding:10px var(--huic-pad) 0;border-top:1px solid var(--huic-line);color:var(--ui-text-tertiary);font-size:12px;line-height:16px}
-.huic[data-card-type="compare"] .huic-compare-meta svg{flex:none;width:13px;height:13px}
-.huic[data-card-type="compare"] .huic-compare-pending{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--huic-r-md);background:color-mix(in srgb,var(--huic-accent) 8%,transparent);color:var(--ui-text-secondary)}
-.huic[data-card-type="compare"] .huic-compare-pending>span:first-child{flex:1;min-width:12em}
-.huic[data-card-type="compare"] .huic-compare-drain{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--huic-accent);transform-origin:left;animation:huic-drain var(--undo-ms) linear both}
-@keyframes huic-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.huic[data-card-type="compare"] .huic-compare-row:not(.is-head):not(.is-actions):hover>.huic-compare-cell{background-image:linear-gradient(var(--ui-row-hover-background,transparent),var(--ui-row-hover-background,transparent))}
+.huic[data-card-type="compare"] .huic-compare-switch{display:none}
+.huic[data-card-type="compare"] .huic-compare-switch>button{overflow:hidden;text-overflow:ellipsis;display:block}
+.huic[data-card-type="compare"] .huic-body+.huic-compare-meta{margin-top:-6px}
 @container (max-width: 560px){
  .huic[data-card-type="compare"] .huic-compare-switch{display:flex}
- .huic[data-card-type="compare"] .huic-compare-table{grid-template-columns:minmax(84px,32%) minmax(0,1fr)}
+ .huic[data-card-type="compare"] .huic-compare-table{grid-template-columns:minmax(84px,auto) minmax(0,1fr)}
  .huic[data-card-type="compare"] .huic-compare-cell[data-visible="false"]{display:none}
- .huic[data-card-type="compare"] .huic-compare-cell[data-visible="true"]{padding-right:var(--huic-pad)}
- .huic[data-card-type="compare"] .huic-compare-dot{display:none}
- .huic[data-card-type="compare"] .huic-compare-bestof{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:inline-block;margin:0 0 2px;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--huic-accent) 14%,transparent);color:var(--ui-text-primary);font-size:11px;font-weight:600;line-height:18px;letter-spacing:.01em}
- .huic[data-card-type="compare"] .huic-compare-bestof::after{content:"";display:block}
+ .huic[data-card-type="compare"] .huic-compare-cell[data-visible="true"]{padding-right:0;justify-content:flex-end;text-align:right;font-weight:500}
+ .huic[data-card-type="compare"] .huic-compare-recommended{background:transparent;border-top-color:var(--huic-line);border-radius:0 !important}
+ .huic[data-card-type="compare"] .is-head>.huic-compare-label,.huic[data-card-type="compare"] .is-actions>.huic-compare-label{display:none}
+ .huic[data-card-type="compare"] .is-head>.huic-compare-cell[data-visible="true"],.huic[data-card-type="compare"] .is-actions>.huic-compare-cell[data-visible="true"]{grid-column:1 / -1;padding-left:0;text-align:left;font-weight:400}
+ .huic[data-card-type="compare"] .is-head>.huic-compare-cell[data-visible="true"]{padding-top:0;border-top:0}
+ .huic[data-card-type="compare"] .is-actions>.huic-compare-cell[data-visible="true"]{padding-bottom:0}
+ .huic[data-card-type="compare"] .huic-compare-cell.is-top[data-visible="true"]{text-align:left;font-weight:400}
+ .huic[data-card-type="compare"] .huic-compare-bestof{position:static;width:auto;height:auto;overflow:visible;clip:auto;flex:none;padding:2px 8px;border-radius:999px;background:var(--huic-accent-tint);color:var(--huic-accent-ink);font-size:12px;font-weight:500;line-height:16px}
 }
 `
 function compareValue(value) {
-  if (value === true) return jsx('span', { className: 'huic-compare-yes', children: '✓' })
-  if (value === false || value == null || value === '') return jsx('span', { className: 'huic-compare-none', children: '–' })
+  // The drawn mark is for the eye; the character it replaces stays for screen readers.
+  if (value === true) return jsxs('span', { className: 'huic-compare-yes', children: [jsx(Icon, { name: 'check' }), jsx('span', { className: 'huic-sr', children: '✓' })] })
+  if (value === false || value == null || value === '') return jsxs('span', { className: 'huic-compare-none', children: [jsx(Icon, { name: 'minus' }), jsx('span', { className: 'huic-sr', children: '–' })] })
   return String(value)
 }
+function compareHost(url) {
+  try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' }
+}
 function CompareSource({ url, label }) {
-  let domain = ''
-  try { domain = new URL(url).hostname.replace(/^www\./, '') } catch { return null }
-  return jsx('a', { className: 'huic-compare-source', href: url, target: '_blank', rel: 'noopener noreferrer', title: url, onClick: e => {
+  const domain = compareHost(url)
+  if (!domain) return null
+  return jsxs('a', { className: 'huic-compare-source', href: url, target: '_blank', rel: 'noopener noreferrer', title: label ? `${label} · ${domain}` : domain, onClick: e => {
     if (typeof pluginCtx !== 'undefined' && pluginCtx?.os?.openExternal) { e.preventDefault(); pluginCtx.os.openExternal(url) }
-  }, children: '↗ ' + (label || domain) })
+  }, children: [jsx(Icon, { name: 'link' }), jsx('span', { className: 'huic-sr', children: '↗ ' + (label || domain) })] })
 }
 function CompareCard({ card, sessionId, display, lang }) {
   const labelId = useId()
@@ -2862,23 +2896,24 @@ function CompareCard({ card, sessionId, display, lang }) {
   const cell = (column, i, content, extra = '', role = 'cell') => jsx('div', { role, className: cx('huic-compare-cell', washed(column) && 'huic-compare-recommended', extra), 'data-visible': i === selected ? 'true' : 'false', children: content }, column.id || i)
   const row = (label, contents, key, kind) => jsxs('div', { role: 'row', className: cx('huic-compare-row', kind && `is-${kind}`), children: [jsx('div', { role: label ? 'rowheader' : 'cell', className: 'huic-compare-cell huic-compare-label', children: label }), ...contents] }, key)
   const urls = new Set(card.columns.map(c => c.source?.url).concat((card.rows || []).flatMap(r => r.sources || [])).filter(Boolean))
-  const head = c => jsxs('div', { className: 'huic-compare-head', children: [
+  const head = (c, ci) => jsxs('div', { className: 'huic-compare-head', children: [
     c.image ? jsx(CardImage, { src: c.image }) : null,
     jsx('strong', { className: 'huic-compare-name', children: c.title }),
     c.subtitle ? jsx('div', { className: 'huic-compare-subtitle', children: c.subtitle }) : null,
     jsxs('div', { className: 'huic-compare-tags', children: [
+      // The pick replaces the recommendation badge on its own column.
       picked !== undefined && picked === c.id ? jsxs('span', { className: 'huic-badge huic-best huic-compare-pick', children: [jsx(Icon, { name: 'check' }), t(lang, 'compareYourPick')] }) : null,
-      c.best ? jsx('span', { className: 'huic-badge huic-best', children: '★ ' + t(lang, 'recommended') }) : null,
+      c.best && !(picked !== undefined && picked === c.id) ? jsx('span', { className: 'huic-badge huic-best', children: t(lang, 'recommended') }) : null,
       // The model often writes "Recommended" as the badge of its best column too: show it once.
       c.badge && !(c.best && /^\W*(recommended|empfehlung|empfohlen|best pick|top pick)\W*$/i.test(c.badge)) ? jsx('span', { className: 'huic-badge', title: c.badge, children: c.badge }) : null,
-      c.source ? jsx(CompareSource, { url: c.source.url, label: c.source.label }) : null
+      // The column's own source, unless a value below already links the same page.
+      c.source && !(card.rows || []).some(r => r.sources?.[ci] === c.source.url) ? jsx(CompareSource, { url: c.source.url, label: c.source.label }) : null
     ] })
   ] })
-  const rows = [row('', card.columns.map((c, i) => cell(c, i, head(c), '', 'columnheader')), 'header', 'head')]
+  const rows = [row('', card.columns.map((c, i) => cell(c, i, head(c, i), '', 'columnheader')), 'header', 'head')]
   for (const [ri, r] of (card.rows || []).entries()) rows.push(row(r.label, card.columns.map((c, i) => cell(c, i, jsxs(Fragment, { children: [
-    // Wide: a dot beside the best value. Narrow (one column at a time) a dot means nothing,
-    // so it becomes a short "Best of 3"; screen readers always get that text.
-    r.best === i ? jsx('span', { className: 'huic-compare-dot', 'aria-hidden': true }) : null,
+    // Wide: weight and accent ink mark the best value. Narrow (one column at a time) that says
+    // nothing, so it becomes a short "Best of 3"; screen readers always get that text.
     r.best === i ? jsx('span', { className: 'huic-compare-bestof', children: t(lang, 'compareBestOf', { n: card.columns.length }) }) : null,
     compareValue(r.values[i]),
     r.sources?.[i] ? jsx(CompareSource, { url: r.sources[i] }) : null
@@ -2887,14 +2922,14 @@ function CompareCard({ card, sessionId, display, lang }) {
     const items = c[kind] || [], key = `${kind}-${i}`, more = expanded[key]
     return cell(c, i, items.length ? jsxs(Fragment, { children: [
       jsx('ul', { className: 'huic-compare-list', children: items.slice(0, more ? items.length : 2).map((v, j) => jsxs('li', { children: [
-        jsx('span', { className: `huic-compare-sign huic-compare-sign-${kind}`, 'aria-hidden': true, children: kind === 'pros' ? '+' : '–' }),
+        jsx('span', { className: `huic-compare-sign huic-compare-sign-${kind}`, 'aria-hidden': true, children: jsx(Icon, { name: kind === 'pros' ? 'plus' : 'minus' }) }),
         jsx('span', { children: v })
       ] }, j)) }),
       items.length > 2 ? jsx('button', { type: 'button', className: 'huic-compare-more', 'aria-expanded': !!more, onClick: () => setExpanded({ ...expanded, [key]: !more }), children: more ? t(lang, 'compareLess') : t(lang, 'compareMore', { count: items.length - 2 }) }) : null
-    ] }) : compareValue(null))
+    ] }) : compareValue(null), 'is-top')
   }), kind))
   if (ans.showActions && !pending) rows.push(row('', card.columns.map((c, i) => cell(c, i, jsx(Btn, { ref: el => { pickRefs.current[c.id] = el }, variant: c.best ? 'primary' : 'secondary', onClick: () => pick(c), label: `${card.selectLabel || t(lang, 'pick')}: ${c.title}`, children: card.selectLabel || t(lang, 'pick') }))), 'actions', 'actions'))
-  const switcher = jsx('div', { className: 'huic-compare-switch', role: 'radiogroup', 'aria-label': t(lang, 'compareSwitch'), children: card.columns.map((c, i) => jsx('button', {
+  const switcher = jsx('div', { className: 'huic-seg huic-compare-switch', role: 'radiogroup', 'aria-label': t(lang, 'compareSwitch'), children: card.columns.map((c, i) => jsx('button', {
     type: 'button', role: 'radio', 'aria-checked': i === selected, tabIndex: i === selected ? 0 : -1,
     ref: el => { switchRefs.current[i] = el },
     onClick: () => setSelected(i),
@@ -2907,23 +2942,21 @@ function CompareCard({ card, sessionId, display, lang }) {
     },
     children: c.title
   }, c.id || i)) })
-  const pendingBar = pending ? jsxs('div', { className: 'huic-compare-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${delay}ms` }, children: [
+  const pendingBar = pending ? jsxs('div', { className: 'huic-pending huic-compare-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${delay}ms` }, children: [
     jsx('span', { children: jsx(Countdown, { ms: delay, say: s => t(lang, 'comparePending', { title: pending.title, s }) }) }),
-    jsx(Btn, { ref: undoRef, variant: 'ghost', onClick: undo, children: t(lang, 'compareUndo') }),
-    jsx('span', { className: 'huic-compare-drain', 'aria-hidden': true })
+    jsx(Btn, { ref: undoRef, onClick: undo, children: jsxs(Fragment, { children: [jsx(Icon, { name: 'undo' }), t(lang, 'compareUndo')] }) }),
+    jsx('span', { className: 'huic-pending-drain huic-compare-drain', 'aria-hidden': true })
   ] }) : null
-  const meta = jsxs('div', { className: 'huic-compare-meta', children: [
-    jsxs('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, 'aria-hidden': true, children: urls.size
-      ? [jsx('path', { d: 'M6.5 9.5 9.5 6.5M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1', strokeLinecap: 'round' }, 'l')]
-      : [jsx('circle', { cx: 8, cy: 8, r: 6.25 }, 'c'), jsx('path', { d: 'M8 7.25v3.5M8 5.1v.1', strokeLinecap: 'round' }, 'p')] }),
-    jsx('span', { children: urls.size ? [card.asOf ? t(lang, 'compareChecked') + ' ' + card.asOf + ' · ' : '', `${urls.size} ${t(lang, urls.size === 1 ? 'compareSource' : 'compareSources')}`] : t(lang, 'compareNoSources') })
+  // One footnote: when it was checked, how many sources, and which hosts they are.
+  const hosts = [...new Set([...urls].map(compareHost).filter(Boolean))]
+  const meta = jsxs('p', { className: 'huic-foot-sub huic-compare-meta', children: [
+    jsx(Icon, { name: urls.size ? 'link' : 'info' }),
+    jsx('span', { children: urls.size ? [card.asOf ? t(lang, 'compareChecked') + ' ' + card.asOf + ' · ' : '', `${urls.size} ${t(lang, urls.size === 1 ? 'compareSource' : 'compareSources')}`, hosts.length ? ' · ' + hosts.slice(0, 4).join(', ') + (hosts.length > 4 ? ' …' : '') : ''] : t(lang, 'compareNoSources') })
   ] })
-  return jsx('div', { onKeyDown, children: jsx(Shell, { card, display, labelId, title: card.title, after: ans.status, children: jsxs(Fragment, { children: [
+  return jsx('div', { onKeyDown, children: jsx(Shell, { card, display, labelId, title: card.title, after: ans.status, footer: jsxs(Fragment, { children: [pendingBar, meta] }), children: jsxs(Fragment, { children: [
     jsx('style', { children: COMPARE_CSS }),
     switcher,
-    jsx('div', { role: 'table', className: 'huic-compare-table', 'aria-label': card.title || 'Compare', style: { '--compare-grid': `fit-content(32%) repeat(${card.columns.length}, minmax(0, 1fr))` }, children: rows }),
-    pendingBar,
-    meta
+    jsx('div', { role: 'table', className: 'huic-compare-table', 'aria-label': card.title || 'Compare', style: { '--compare-grid': `fit-content(32%) repeat(${card.columns.length}, minmax(0, 1fr))` }, children: rows })
   ] }) }) })
 }
 
@@ -2940,63 +2973,46 @@ Object.assign(STRINGS.de, {
   formNotSet: 'Nicht festgelegt', formDraftSaved: 'Entwurf gespeichert', formDateFormat: 'Format: TT.MM.JJJJ', formOptional: 'optional'
 })
 
-// A guided intake, not a web form: numbered questions down a rail that tick off as they
-// are answered, settings-style rows (question left, answer right) and a meter for what's required.
+// Labels sit directly above their fields, short fields share a row, toggles are rows with a
+// switch. The footer sentence counts what is required. Once sent, the fields become a plain
+// label and value summary.
 const FORM_CSS = `
-.huic[data-card-type="form"] .huic-form-grid{display:flex;flex-direction:column;counter-reset:huic-q}
-.huic[data-card-type="form"] .huic-form-intro{margin:0 0 4px;color:var(--ui-text-secondary);font-size:13px;line-height:19px}
-.huic[data-card-type="form"] .huic-field{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;row-gap:8px;align-items:start;min-width:0;padding:12px 0;border-top:1px solid var(--huic-line)}
-.huic[data-card-type="form"] .huic-field:first-of-type{border-top:0;padding-top:4px}
-.huic[data-card-type="form"] .huic-form-intro+.huic-field{border-top:1px solid var(--huic-line);padding-top:12px}
-.huic[data-card-type="form"] .huic-field::before{content:"";position:absolute;left:9.5px;top:0;bottom:0;width:1px;background:var(--huic-line)}
-.huic[data-card-type="form"] .huic-field:first-of-type::before{top:16px}
-.huic[data-card-type="form"] .huic-field:last-of-type::before{bottom:auto;height:16px}
-.huic[data-card-type="form"] .huic-form-marker{position:relative;z-index:1;grid-row:1 / span 2;display:grid;place-items:center;width:20px;height:20px;margin-top:0;border:1px solid var(--huic-line-strong);border-radius:50%;background:var(--ui-chat-surface-background,var(--ui-base));color:var(--ui-text-tertiary);font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,color .2s}
-.huic[data-card-type="form"] .huic-form-marker::before{counter-increment:huic-q;content:counter(huic-q)}
-.huic[data-card-type="form"] [data-state="done"]>.huic-form-marker{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent)}
-.huic[data-card-type="form"] [data-state="done"]>.huic-form-marker::before{content:"";width:8px;height:4px;border-left:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
-.huic[data-card-type="form"] [data-state="error"]>.huic-form-marker{border-color:var(--ui-red);color:var(--ui-red);background:color-mix(in srgb,var(--ui-red) 10%,var(--ui-chat-surface-background,var(--ui-base)))}
-.huic[data-card-type="form"] [data-state="error"]>.huic-form-marker::before{content:"!"}
-.huic[data-card-type="form"] .huic-form-lead{display:flex;flex-direction:column;gap:2px;min-width:0;padding-top:1px}
-.huic[data-card-type="form"] .huic-form-control{display:flex;flex-direction:column;gap:4px;min-width:0;grid-column:2}
-.huic[data-card-type="form"] .huic-label{font-size:13px;line-height:18px;font-weight:500;color:var(--ui-text-primary)}
-.huic[data-card-type="form"] .huic-form-optional{margin-left:6px;color:var(--ui-text-tertiary);font-size:11.5px;font-weight:400}
-.huic[data-card-type="form"] .huic-input{min-width:0;min-height:34px}
+.huic[data-card-type="form"] .huic-form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
+.huic[data-card-type="form"] .huic-form-grid>*{grid-column:1 / -1;min-width:0}
+.huic[data-card-type="form"] .huic-form-grid>.huic-form-half{grid-column:auto}
+.huic[data-card-type="form"] .huic-form-intro{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="form"] .huic-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.huic[data-card-type="form"] .huic-form-lead{display:contents}
+.huic[data-card-type="form"] .huic-form-control{display:contents}
+.huic[data-card-type="form"] .huic-form-lead>.huic-help{order:3}
+.huic[data-card-type="form"] .huic-field .huic-err{order:4;display:flex;gap:5px;align-items:center}
+.huic[data-card-type="form"] .huic-field .huic-err .huic-ico{flex:none;font-size:13px}
+.huic[data-card-type="form"] .huic-form-optional,.huic[data-card-type="form"] .huic-form-unset{margin-left:6px;color:var(--huic-label-3);font-weight:400}
+.huic[data-card-type="form"] .huic-input{min-width:0}
 .huic[data-card-type="form"] input.huic-input,.huic[data-card-type="form"] select.huic-input{height:34px;padding-block:4px}
-.huic[data-card-type="form"] .huic-form-short{max-width:240px}
+.huic[data-card-type="form"] .huic-form-row{display:flex;align-items:center;gap:8px;min-width:0}
 .huic[data-card-type="form"] .huic-select{position:relative;display:block;min-width:0}
 .huic[data-card-type="form"] .huic-select>select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer}
-.huic[data-card-type="form"] .huic-select::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--ui-text-tertiary);border-bottom:1.5px solid var(--ui-text-tertiary);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.huic[data-card-type="form"] select.huic-input option{background:var(--ui-chat-surface-background,var(--ui-base));color:var(--ui-text-primary)}
-.huic[data-card-type="form"] .huic-form-unit{flex:none;white-space:nowrap;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="form"] .huic-switch-label{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:22px;cursor:pointer}
-.huic[data-card-type="form"] .huic-switch-label>span{font-weight:500;line-height:18px}
-.huic[data-card-type="form"] .huic-switch-label:has(:disabled){cursor:default;opacity:.75}
-.huic[data-card-type="form"] input.huic-switch{appearance:none;position:relative;flex:none;width:34px;height:20px;margin:0;border:1px solid var(--huic-line-strong);border-radius:999px;background:var(--ui-bg-tertiary,var(--ui-bg-quaternary));cursor:inherit;transition:background .18s,border-color .18s}
-.huic[data-card-type="form"] input.huic-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ui-text-tertiary);transition:transform .18s var(--huic-ease),background .18s}
+.huic[data-card-type="form"] .huic-select>select:disabled{cursor:default}
+.huic[data-card-type="form"] .huic-select>select:has(option[value=""]:checked){color:var(--huic-label-3)}
+.huic[data-card-type="form"] .huic-select::before,.huic[data-card-type="form"] .huic-select::after{content:"";position:absolute;right:12px;width:5px;height:5px;border-right:1.5px solid var(--huic-label-3);border-bottom:1.5px solid var(--huic-label-3);pointer-events:none}
+.huic[data-card-type="form"] .huic-select::before{top:50%;transform:translateY(-6.5px) rotate(-135deg)}
+.huic[data-card-type="form"] .huic-select::after{top:50%;transform:translateY(1.5px) rotate(45deg)}
+.huic[data-card-type="form"] select.huic-input option{background:var(--huic-surface);color:var(--ui-text-primary)}
+.huic[data-card-type="form"] .huic-form-unit{flex:none;white-space:nowrap;color:var(--huic-label-3);font-size:13px}
+.huic[data-card-type="form"] .huic-switch-label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;cursor:pointer}
+.huic[data-card-type="form"] .huic-switch-label>span{font-size:13px;line-height:18px;font-weight:500}
+.huic[data-card-type="form"] .huic-switch-label:has(:disabled){cursor:default}
+.huic[data-card-type="form"] input.huic-switch{cursor:inherit}
 .huic[data-card-type="form"] input.huic-switch[aria-checked="mixed"]::after{transform:translateX(7px)}
-.huic[data-card-type="form"] .huic-form-unset{color:var(--ui-text-tertiary);font-size:11.5px;font-weight:400;margin-left:6px}
-.huic[data-card-type="form"] input.huic-switch:checked{background:var(--huic-accent);border-color:var(--huic-accent)}
-.huic[data-card-type="form"] input.huic-switch:checked::after{transform:translateX(14px);background:var(--huic-on-accent)}
-.huic[data-card-type="form"] .huic-form-feedback{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;color:var(--ui-text-tertiary);font-size:12px}
-.huic[data-card-type="form"] .huic-form-meter{display:flex;gap:3px;max-width:160px}
-.huic[data-card-type="form"] .huic-form-meter>i{flex:1;height:4px;max-width:28px;border-radius:999px;background:var(--huic-line-strong);transition:background .25s var(--huic-ease)}
-.huic[data-card-type="form"] .huic-form-meter>i.on{background:var(--huic-accent)}
-.huic[data-card-type="form"] .huic-form-status{display:flex;flex-wrap:wrap;column-gap:8px}
-.huic[data-card-type="form"] .huic-form-status>span+span::before{content:"·";margin-right:8px;color:var(--ui-text-quaternary,var(--ui-text-tertiary))}
-.huic[data-card-type="form"] .huic-form-status>.huic-err{color:var(--ui-red)}
-.huic[data-card-type="form"] .huic-form-submit{transition:background .25s var(--huic-ease),color .25s var(--huic-ease),box-shadow .25s var(--huic-ease)}
-@container (min-width:521px){
- .huic[data-card-type="form"] .huic-field{grid-template-columns:20px minmax(0,38%) minmax(0,1fr)}
- .huic[data-card-type="form"] .huic-form-marker{grid-row:auto}
- .huic[data-card-type="form"] .huic-form-control{grid-column:3}
- .huic[data-card-type="form"] .huic-switch-label{grid-column:2 / span 2}
- .huic[data-card-type="form"] .huic-form-lead{padding-top:7px}
- .huic[data-card-type="form"] .huic-field>.huic-form-marker{margin-top:7px}
- .huic[data-card-type="form"] .huic-field.is-toggle>.huic-form-marker{margin-top:0}
- .huic[data-card-type="form"] .huic-field:first-of-type::before{top:23px}
- .huic[data-card-type="form"] .huic-field:last-of-type::before{height:23px}
-}
+.huic[data-card-type="form"] .huic-form-status{display:flex;flex-wrap:wrap;column-gap:6px}
+.huic[data-card-type="form"] .huic-form-status>span+span::before{content:"·";margin-right:6px;color:var(--huic-label-3)}
+.huic[data-card-type="form"] .huic-form-status>.huic-err{font-size:13px;line-height:18px}
+.huic[data-card-type="form"] .huic-form-summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:13px;line-height:18px}
+.huic[data-card-type="form"] .huic-form-summary dt{color:var(--huic-label-3)}
+.huic[data-card-type="form"] .huic-form-summary dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:pre-wrap}
+.huic[data-card-type="form"] .huic-form-summary dd.is-unset{color:var(--huic-label-3)}
+@container (max-width:380px){.huic[data-card-type="form"] .huic-form-grid>.huic-form-half{grid-column:1 / -1}}
 `
 
 const TEXT_MAX = { text: 300, email: 200, textarea: 1000 }
@@ -3053,7 +3069,7 @@ function formOutput(card, values) {
   return out
 }
 
-function FormField({ field, value, error, disabled, lang, onChange, baseId, state, optional }) {
+function FormField({ field, value, error, disabled, lang, onChange, baseId, state, optional, half }) {
   const id = `${baseId}-${field.name}`
   const helpId = field.help ? `${id}-help` : undefined
   const errId = error ? `${id}-err` : undefined
@@ -3069,7 +3085,6 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
     'aria-describedby': describedBy,
     'aria-required': field.required ? 'true' : undefined
   }
-  const short = ['number', 'date', 'time', 'select'].includes(field.kind)
   let control
   if (field.kind === 'toggle') {
     control = jsxs('label', {
@@ -3091,7 +3106,7 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
     })
   } else if (field.kind === 'select') {
     control = jsx('span', {
-      className: 'huic-select huic-form-short',
+      className: 'huic-select',
       children: jsxs('select', {
         ...common,
         className: 'huic-input',
@@ -3116,7 +3131,7 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
   } else {
     const type = { number: 'number', date: 'date', time: 'time', email: 'email' }[field.kind] || 'text'
     control = jsxs('div', {
-      className: cx('huic-row', short && 'huic-form-short'),
+      className: 'huic-form-row',
       children: [
         jsx('input', {
           ...common,
@@ -3135,15 +3150,15 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
       ]
     })
   }
+  const errorLine = error ? jsxs('span', { className: 'huic-err', id: errId, children: [jsx(Icon, { name: 'alert' }), error] }) : null
   const help = [
     field.help ? jsx('span', { className: 'huic-help', id: helpId, children: field.help }, 'help') : null,
     null
   ]
   return jsxs('div', {
-    className: cx('huic-field', ['text', 'textarea'].includes(field.kind) && 'huic-form-wide', field.kind === 'toggle' && 'is-toggle'),
+    className: cx('huic-field', half ? 'huic-form-half' : 'huic-form-wide', field.kind === 'toggle' && 'is-toggle'),
     'data-state': state,
     children: [
-      jsx('span', { className: 'huic-form-marker', 'aria-hidden': true }),
       field.kind === 'toggle'
         ? control
         : jsxs('div', {
@@ -3162,8 +3177,8 @@ function FormField({ field, value, error, disabled, lang, onChange, baseId, stat
             ]
           }),
       field.kind === 'toggle'
-        ? (help.some(Boolean) || error ? jsxs('div', { className: 'huic-form-control', children: [...help, error ? jsx('span', { className: 'huic-err', id: errId, children: error }) : null] }) : null)
-        : jsxs('div', { className: 'huic-form-control', children: [control, error ? jsx('span', { className: 'huic-err', id: errId, children: error }) : null] })
+        ? (help.some(Boolean) || error ? jsxs('div', { className: 'huic-form-control', children: [...help, errorLine] }) : null)
+        : jsxs('div', { className: 'huic-form-control', children: [control, errorLine] })
     ]
   })
 }
@@ -3237,7 +3252,24 @@ function FormCard({ card, sessionId, display, lang }) {
     ans.submit({ values: formOutput(card, values) })
   }
 
-  const body = jsxs('form', {
+  // Short fields share a row when two of them follow each other; a lone one takes the full width.
+  const SHORT = ['number', 'date', 'time', 'select']
+  const halves = new Set()
+  for (let i = 0; i < card.fields.length - 1; i++) {
+    if (SHORT.includes(card.fields[i].kind) && SHORT.includes(card.fields[i + 1].kind)) { halves.add(card.fields[i].name); halves.add(card.fields[i + 1].name); i++ }
+  }
+  // Sent: what was sent, as label and value pairs. Without the sent values (an answer restored
+  // from the chat alone) the locked fields below stay.
+  const sent = ans.answer?.data?.values
+  const summary = sent && typeof sent === 'object' ? jsx('dl', { className: 'huic-form-summary', children: card.fields.map(f => {
+    const v = sent[f.name]
+    const unset = v === '' || v === null || v === undefined
+    return jsxs(Fragment, { children: [
+      jsx('dt', { children: f.label }),
+      jsx('dd', { className: unset ? 'is-unset' : undefined, children: unset ? t(lang, 'formNotSet') : formValueText(f, v, lang) })
+    ] }, f.name)
+  }) }) : null
+  const body = summary ? jsxs(Fragment, { children: [card.description ? jsx('p', { className: 'huic-form-intro', children: card.description }) : null, summary] }) : jsxs('form', {
     ref: formRef,
     id: formId,
     noValidate: true,
@@ -3254,6 +3286,7 @@ function FormCard({ card, sessionId, display, lang }) {
             value: field.kind === 'toggle' ? values[field.name] : values[field.name] ?? '',
             state: fieldState(field),
             optional: required.length > 0 && !field.required && field.kind !== 'toggle',
+            half: halves.has(field.name),
             error: shownError(field),
             disabled: ans.locked,
             lang,
@@ -3271,23 +3304,17 @@ function FormCard({ card, sessionId, display, lang }) {
 
   const footer = ans.showActions
     ? jsx(Footer, {
-        hint: jsxs('span', {
-          className: 'huic-form-feedback',
-          children: [
-            required.length ? jsx('span', { className: 'huic-form-meter', 'aria-hidden': true, children: required.map(f => jsx('i', { className: filled(f) ? 'on' : undefined }, f.name)) }) : null,
-            jsxs('span', { className: 'huic-form-status', children: [
-              required.length ? jsx('span', { 'aria-live': 'polite', children: t(lang, 'formRequiredFilled', { done: requiredFilled, total: required.length }) }) : null,
-              ans.draft?.values ? jsx('span', { role: 'status', children: t(lang, 'formDraftSaved') }) : null,
-              tried && hasErrors ? jsx('span', { className: 'huic-err', children: t(lang, 'errFix') }) : null
-            ] })
-          ]
-        }),
-        // Quiet until every required field has a value, then the primary action; clicking
-        // early still works (it marks what is missing).
+        // What to fix once Send was tried, and how much of what is required is in.
+        hint: jsxs('span', { className: 'huic-form-status', children: [
+          tried && hasErrors ? jsx('span', { className: 'huic-err', children: t(lang, 'errFix') }) : null,
+          required.length ? jsx('span', { 'aria-live': 'polite', children: t(lang, 'formRequiredFilled', { done: requiredFilled, total: required.length }) }) : null,
+          ans.draft?.values ? jsx('span', { role: 'status', children: t(lang, 'formDraftSaved') }) : null
+        ] }),
+        // Filled from the start: pressing it is how you find out what is missing.
         children: jsx('button', {
           type: 'submit',
           form: formId,
-          className: cx('huic-btn huic-form-submit', requiredFilled === required.length && 'huic-btn-primary'),
+          className: 'huic-btn huic-btn-primary huic-form-submit',
           'data-ready': requiredFilled === required.length ? 'true' : 'false',
           children: card.submitLabel || t(lang, 'submit')
         })
@@ -3303,7 +3330,7 @@ function FormCard({ card, sessionId, display, lang }) {
 // prompts for dangerous commands still apply when the model then runs the command.
 
 const RISK_KEY = { low: 'riskLow', medium: 'riskMedium', high: 'riskHigh' }
-const RISK_BARS = { low: 1, medium: 2, high: 3 }
+const RISK_ICON = { low: 'info', medium: 'alert', high: 'octagon' }
 
 Object.assign(STRINGS.en, {
   confirmApprovalHint: 'Hermes may still ask for its own approval before running it.',
@@ -3322,64 +3349,33 @@ Object.assign(STRINGS.de, {
   confirmPending: 'Freigegeben · wird in {s} s gesendet', confirmUndo: 'Rückgängig'
 })
 
-// Escalation ladder: low = calm accent, medium = orange outline, high = red fill and a
-// tinted panel. The exact command sits in a terminal-like block right above the decision.
+// Reads top to bottom like an alert: question, what and why, the exact command, the risk, then
+// the answer. Risk is one line whose icon changes shape with the level. Yes is filled only at
+// low risk, tinted at medium and red-tinted at high: a risky action is never the loudest thing.
 const CONFIRM_CSS = `
-.huic[data-card-type="confirm"]{--risk:var(--huic-accent)}
-.huic[data-card-type="confirm"]:has(.huic-risk-medium){--risk:var(--ui-orange,var(--ui-yellow,var(--huic-accent)))}
-.huic[data-card-type="confirm"]:has(.huic-risk-high){--risk:var(--ui-red,var(--huic-accent))}
-.huic[data-card-type="confirm"]{--huic-on-risk:var(--huic-on-accent);--risk-hover:color-mix(in srgb,var(--risk) 86%,var(--ui-text-primary))}
-.huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{--fill:var(--ui-text-tertiary);--on-fill:var(--huic-on-accent)}
-${HUIC_RELATIVE}{
- .huic[data-card-type="confirm"]{--huic-on-risk:${huicOnColor('var(--risk)')};--risk-hover:color-mix(in srgb,var(--risk) 86%,${huicOnColor('var(--risk)', true)})}
- .huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{--on-fill:${huicOnColor('var(--fill)')}}
-}
-.huic[data-card-type="confirm"] .huic-confirm-action{margin:0;font-size:13.5px;line-height:20px;color:var(--ui-text-primary)}
-.huic[data-card-type="confirm"] .huic-confirm-reason{margin:-8px 0 0;color:var(--ui-text-tertiary);font-size:12.5px;line-height:18px}
-.huic[data-card-type="confirm"] .huic-confirm-command{display:flex;flex-direction:column;gap:6px}
-.huic[data-card-type="confirm"] .huic-confirm-command .huic-code-block{box-shadow:inset 0 0 0 1px var(--huic-line),inset 2px 0 0 color-mix(in srgb,var(--risk) 70%,transparent)}
-.huic[data-card-type="confirm"] .huic-risk{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;font-size:12.5px;line-height:18px}
-.huic[data-card-type="confirm"] .huic-risk>b{font-weight:600}
-.huic[data-card-type="confirm"] .huic-risk-text{color:var(--ui-text-secondary);flex:1 1 12em;min-width:0}
-.huic[data-card-type="confirm"] .huic-risk-low{color:var(--ui-text-secondary)}
-.huic[data-card-type="confirm"] .huic-risk-medium,.huic[data-card-type="confirm"] .huic-risk-high{padding:10px 12px;border-radius:var(--huic-r-md);color:var(--risk);background:color-mix(in srgb,var(--risk) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--risk) 22%,transparent)}
-.huic[data-card-type="confirm"] .huic-risk-meter{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
-.huic[data-card-type="confirm"] .huic-risk-meter>i{display:block;width:4px;border-radius:1px;background:color-mix(in srgb,currentColor 22%,transparent)}
-.huic[data-card-type="confirm"] .huic-risk-meter>i:nth-child(1){height:6px}
-.huic[data-card-type="confirm"] .huic-risk-meter>i:nth-child(2){height:9px}
-.huic[data-card-type="confirm"] .huic-risk-meter>i:nth-child(3){height:12px}
-.huic[data-card-type="confirm"] .huic-risk-meter>i.on{background:currentColor}
-.huic[data-card-type="confirm"] .huic-risk-low .huic-risk-meter{color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="confirm"] .huic-confirm-foot .huic-foot{flex-wrap:wrap-reverse}
-.huic[data-card-type="confirm"] .huic-confirm-foot .huic-foot>.huic-btn-ghost:first-child{margin-right:auto}
+.huic[data-card-type="confirm"] .huic-confirm-what{display:flex;flex-direction:column;gap:2px}
+.huic[data-card-type="confirm"] .huic-confirm-action{margin:0;color:var(--ui-text-primary)}
+.huic[data-card-type="confirm"] .huic-confirm-reason{margin:0;color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic[data-card-type="confirm"] .huic-risk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:18px;color:var(--huic-label-2)}
+.huic[data-card-type="confirm"] .huic-risk>.huic-ico{flex:none;font-size:16px;margin-top:1px}
+.huic[data-card-type="confirm"] .huic-risk b{font-weight:600}
+.huic[data-card-type="confirm"] .huic-risk-medium>.huic-ico,.huic[data-card-type="confirm"] .huic-risk-medium b{color:var(--huic-orange-ink)}
+.huic[data-card-type="confirm"] .huic-risk-high>.huic-ico,.huic[data-card-type="confirm"] .huic-risk-high b{color:var(--huic-red-ink)}
 .huic[data-card-type="confirm"] .huic-confirm-decide{display:flex;gap:8px;margin-left:auto;max-width:100%}
 .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{min-width:0}
-.huic[data-card-type="confirm"] .huic-btn-danger-outline{background:transparent;color:var(--risk);box-shadow:inset 0 0 0 1px var(--risk)}
-.huic[data-card-type="confirm"] .huic-btn-danger-outline:hover:not([disabled]){background:color-mix(in srgb,var(--risk) 10%,transparent)}
-.huic[data-card-type="confirm"] .huic-btn-danger{background:var(--risk);color:var(--huic-on-risk)}
-.huic[data-card-type="confirm"] .huic-btn-danger:hover:not([disabled]){background:var(--risk-hover)}
-.huic[data-card-type="confirm"] .huic-confirm-approval{display:flex;gap:6px;align-items:flex-start;margin:0;padding:0 var(--huic-pad) 12px;color:var(--ui-text-tertiary);font-size:11.5px;line-height:16px}
-.huic[data-card-type="confirm"] .huic-confirm-approval svg{flex:none;width:13px;height:13px;margin-top:1px}
-.huic[data-card-type="confirm"] .huic-confirm-receipt{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;padding:3px 12px 3px 3px;border-radius:999px;font-size:13px;font-weight:600;line-height:20px;color:var(--ui-text-primary);background:var(--ui-bg-tertiary,var(--ui-bg-quaternary));animation:huic-pop .3s var(--huic-ease) both}
-.huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;background:var(--fill);color:var(--on-fill)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-yes{background:color-mix(in srgb,var(--ui-green,var(--huic-accent)) 14%,transparent)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-yes>span:first-child{--fill:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-change{background:color-mix(in srgb,var(--huic-accent) 14%,transparent)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt.is-change>span:first-child{--fill:var(--huic-accent)}
-.huic[data-card-type="confirm"] .huic-confirm-receipt .huic-ico{width:12px;height:12px;stroke-width:2}
-.huic[data-card-type="confirm"] .huic-confirm-edit{scroll-margin:16px 0 120px;display:flex;flex-direction:column;gap:8px;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line);background:color-mix(in srgb,var(--huic-accent) 5%,transparent);box-shadow:inset 3px 0 0 var(--huic-accent);animation:huic-fade .2s var(--huic-ease) both}
-.huic[data-card-type="confirm"] .huic-confirm-edit .huic-label{display:flex;align-items:center;gap:6px}
-.huic[data-card-type="confirm"] .huic-confirm-edit .huic-label .huic-ico{color:var(--huic-accent);font-size:14px}
-.huic[data-card-type="confirm"] .huic-confirm-edit textarea{min-height:76px;background:var(--ui-chat-surface-background,var(--ui-base))}
-.huic[data-card-type="confirm"] .huic-confirm-edit-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.huic[data-card-type="confirm"] .huic-confirm-approval{align-items:flex-start}
+.huic[data-card-type="confirm"] .huic-confirm-approval>svg{margin-top:1.5px}
+.huic[data-card-type="confirm"] .huic-foot+.huic-confirm-approval{margin-top:-6px}
+.huic[data-card-type="confirm"] .huic-confirm-receipt{display:inline-flex;gap:6px;align-items:center;font-size:13px;line-height:22px;font-weight:600;color:var(--huic-label-2);animation:huic-fade .35s var(--huic-ease) both}
+.huic[data-card-type="confirm"] .huic-confirm-receipt>span:first-child{display:inline-flex}
+.huic[data-card-type="confirm"] .huic-confirm-receipt.is-yes{color:var(--huic-green-ink)}
+.huic[data-card-type="confirm"] .huic-confirm-receipt.is-change{color:var(--huic-accent-ink)}
+.huic[data-card-type="confirm"] .huic-confirm-receipt .huic-ico{font-size:14px;stroke-width:2}
+.huic[data-card-type="confirm"] .huic-confirm-edit{scroll-margin:16px 0 120px}
 .huic[data-card-type="confirm"] .huic-confirm-edit-row>.huic-help{margin-right:auto}
-.huic[data-card-type="confirm"] .huic-confirm-pending{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line);background:color-mix(in srgb,var(--risk) 8%,transparent);color:var(--ui-text-primary)}
-.huic[data-card-type="confirm"] .huic-confirm-pending>span:first-child{flex:1 1 12em;min-width:0;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.huic[data-card-type="confirm"] .huic-confirm-pending>span:first-child>.huic-ico{color:var(--risk);font-size:15px}
-.huic[data-card-type="confirm"] .huic-confirm-drain{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--risk);transform-origin:left;animation:huic-confirm-drain var(--undo-ms) linear both}
-@keyframes huic-confirm-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @container (max-width: 440px){
- .huic[data-card-type="confirm"] .huic-risk-text{flex-basis:100%}
+ .huic[data-card-type="confirm"] .huic-confirm-decide{flex:1 1 auto}
+ .huic[data-card-type="confirm"] .huic-confirm-decide>.huic-btn{flex:1 1 0}
 }
 `
 
@@ -3438,16 +3434,21 @@ function ConfirmCard({ card, sessionId, display, lang }) {
 
   const decision = ans.answer?.data?.decision
   const receipt = { yes: ['check', 'confirmApproved'], no: ['cross', 'confirmDeclined'], change: ['pencil', 'confirmChanged'] }[decision]
+  // Approved, Declined or Change requested: a status word beside the title.
+  const status = receipt ? jsxs('span', { className: cx('huic-confirm-receipt', `is-${decision}`), children: [
+    jsx('span', { 'aria-hidden': true, children: jsx(Icon, { name: receipt[0] }) }),
+    jsx('span', { children: t(lang, receipt[1]) })
+  ] }) : null
   const body = [
     jsx('style', { children: CONFIRM_CSS }, 'style'),
-    receipt ? jsxs('div', { className: cx('huic-confirm-receipt', `is-${decision}`), children: [
-      jsx('span', { 'aria-hidden': true, children: jsx(Icon, { name: receipt[0] }) }),
-      jsx('span', { children: t(lang, receipt[1]) })
-    ] }, 'receipt') : null,
-    jsx('p', { className: 'huic-confirm-action', children: card.action }, 'action'),
-    card.reason ? jsx('p', { className: 'huic-confirm-reason', children: card.reason }, 'reason') : null,
+    !card.title && status ? jsx('div', { children: status }, 'receipt') : null,
+    jsxs('div', { className: 'huic-confirm-what', children: [
+      jsx('p', { className: 'huic-confirm-action', children: card.action }),
+      card.reason ? jsx('p', { className: 'huic-confirm-reason', children: card.reason }) : null
+    ] }, 'what'),
     card.command ? jsxs('div', { className: 'huic-confirm-command', children: [
-      jsx('span', { className: 'huic-eyebrow', children: t(lang, 'confirmCommand') }),
+      // The monospace block with its $ prompt needs no visible label; screen readers keep it.
+      jsx('span', { className: 'huic-sr', children: t(lang, 'confirmCommand') }),
       jsx(CodeBlock, { code: card.command, lang, prompt: true })
     ] }, 'cmd') : null,
     card.details && card.details.length
@@ -3459,9 +3460,11 @@ function ConfirmCard({ card, sessionId, display, lang }) {
           {
             className: cx('huic-risk', `huic-risk-${risk.level}`),
             children: [
-              jsx('span', { className: 'huic-risk-meter', 'aria-hidden': true, children: [1, 2, 3].map(n => jsx('i', { className: n <= RISK_BARS[risk.level] ? 'on' : undefined }, n)) }),
-              jsx('b', { children: t(lang, RISK_KEY[risk.level]) }),
-              risk.text ? jsx('span', { className: 'huic-risk-text', children: risk.text }) : null
+              jsx(Icon, { name: RISK_ICON[risk.level] }),
+              jsxs('span', { children: [
+                jsx('b', { children: t(lang, RISK_KEY[risk.level]) }),
+                risk.text ? jsxs('span', { className: 'huic-risk-text', children: [' · ', risk.text] }) : null
+              ] })
             ]
           },
           'risk'
@@ -3470,8 +3473,8 @@ function ConfirmCard({ card, sessionId, display, lang }) {
   ]
 
   // The change request takes the footer's place: a labelled box right where Change… was.
-  const editor = jsxs('div', { className: 'huic-confirm-edit', children: [
-    jsxs('label', { className: 'huic-label', id: changeLabelId, htmlFor: changeId + '-area', children: [jsx(Icon, { name: 'pencil' }), t(lang, 'changePlaceholder')] }),
+  const editor = jsxs('div', { className: 'huic-editor huic-confirm-edit', children: [
+    jsx('label', { className: 'huic-label', id: changeLabelId, htmlFor: changeId + '-area', children: t(lang, 'changePlaceholder') }),
     jsx('textarea', {
       id: changeId + '-area',
       ref: changeRef,
@@ -3492,40 +3495,35 @@ function ConfirmCard({ card, sessionId, display, lang }) {
         }
       }
     }),
-    jsxs('div', { className: 'huic-confirm-edit-row', children: [
+    jsxs('div', { className: 'huic-editor-actions huic-confirm-edit-row', children: [
       jsx(KeyHint, { id: changeId, text: t(lang, 'confirmChangeHint'), className: 'huic-help' }),
-      jsx(Btn, { variant: 'ghost', onClick: () => setChanging(false), children: t(lang, 'cancel') }),
+      jsx(Btn, { onClick: () => setChanging(false), children: t(lang, 'cancel') }),
       jsx(Btn, { variant: 'primary', disabled: !change.trim(), onClick: sendChange, children: t(lang, 'sendChange') })
     ] })
   ] })
 
-  const pendingBar = pending ? jsxs('div', { className: 'huic-confirm-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${pending.ms}ms` }, children: [
-    jsxs('span', { children: [jsx(Icon, { name: 'check' }), jsx(Countdown, { ms: pending.ms, say: s => t(lang, 'confirmPending', { s }) })] }),
+  const pendingBar = pending ? jsxs('div', { className: 'huic-pending huic-confirm-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${pending.ms}ms` }, children: [
+    jsx('span', { children: jsx(Countdown, { ms: pending.ms, say: s => t(lang, 'confirmPending', { s }) }) }),
     jsx(Btn, { ref: undoRef, variant: 'secondary', onClick: undo, children: jsxs(Fragment, { children: [jsx(Icon, { name: 'undo' }), t(lang, 'confirmUndo')] }) }),
-    jsx('span', { className: 'huic-confirm-drain', 'aria-hidden': true })
+    jsx('span', { className: 'huic-pending-drain huic-confirm-drain', 'aria-hidden': true })
   ] }) : null
 
-  const buttons = [
-    card.allowChange !== false
-      ? jsx(Btn, { ref: changeButtonRef, variant: 'ghost', onClick: () => setChanging(true), children: t(lang, 'change') }, 'change')
-      : null,
-    // No and Yes stay together; when the row is too narrow, Change… moves below them.
-    jsxs('span', { className: 'huic-confirm-decide', children: [
-      jsx(Btn, { variant: 'secondary', onClick: () => ans.submit({ decision: 'no' }), children: card.cancelLabel || t(lang, 'no') }),
-      jsx(Btn, {
-        ref: yesRef,
-        variant: risk?.level === 'high' ? 'danger' : risk?.level === 'medium' ? 'danger-outline' : 'primary',
-        onClick: approve,
-        children: card.confirmLabel || t(lang, 'yes')
-      })
-    ] }, 'decide')
-  ]
+  const changeButton = card.allowChange !== false
+    ? jsx(Btn, { ref: changeButtonRef, variant: 'plain', onClick: () => setChanging(true), children: t(lang, 'change') })
+    : null
+  // No and Yes stay together as two capsules; Change… is the quiet way out at the left edge.
+  const buttons = jsxs('span', { className: 'huic-confirm-decide', children: [
+    jsx(Btn, { variant: 'secondary', onClick: () => ans.submit({ decision: 'no' }), children: card.cancelLabel || t(lang, 'no') }),
+    jsx(Btn, {
+      ref: yesRef,
+      variant: risk?.level === 'high' ? 'danger' : risk?.level === 'medium' ? 'tinted' : 'primary',
+      onClick: approve,
+      children: card.confirmLabel || t(lang, 'yes')
+    })
+  ] })
 
-  const approval = card.command ? jsxs('p', { className: 'huic-confirm-approval', children: [
-    jsxs('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, 'aria-hidden': true, children: [
-      jsx('path', { d: 'M8 1.75 3 3.5v4c0 3.1 2.1 5.4 5 6.75 2.9-1.35 5-3.65 5-6.75v-4z', strokeLinejoin: 'round' }),
-      jsx('path', { d: 'm5.75 8 1.6 1.6 2.9-3.2', strokeLinecap: 'round', strokeLinejoin: 'round' })
-    ] }),
+  const approval = card.command ? jsxs('p', { className: 'huic-foot-sub huic-confirm-approval', children: [
+    jsx(Icon, { name: 'shield' }),
     jsx('span', { children: t(lang, 'confirmApprovalHint') })
   ] }) : null
 
@@ -3534,9 +3532,10 @@ function ConfirmCard({ card, sessionId, display, lang }) {
     display,
     labelId,
     title: card.title,
+    aside: card.title ? status : undefined,
     children: body,
     footer: ans.showActions ? jsxs('div', { className: 'huic-confirm-foot', children: [
-      pending ? pendingBar : changing ? editor : jsx(Footer, { children: buttons }),
+      pending ? pendingBar : changing ? editor : jsx(Footer, { lead: changeButton, children: buttons }),
       approval
     ] }) : null,
     after: ans.status

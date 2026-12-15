@@ -59,8 +59,8 @@ test('confirm: long details stack and an absolute path copies in full', async t 
   assert.equal(copied, path)
 })
 
-test('confirm: risk levels choose quiet, outlined or filled danger actions', async t => {
-  for (const [level, variant] of [['low', 'primary'], ['medium', 'danger-outline'], ['high', 'danger']]) {
+test('confirm: Yes is filled only at low risk, tinted at medium, red-tinted at high', async t => {
+  for (const [level, variant] of [['low', 'primary'], ['medium', 'tinted'], ['high', 'danger']]) {
     const { container } = await render(t, { ...confirm, risk: { level, text: 'Consider the impact.' } })
     assert.ok(buttonByText(container, 'Yes, go ahead').classList.contains(`huic-btn-${variant}`))
     assert.ok(container.querySelector(`.huic-risk-${level}`))
