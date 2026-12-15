@@ -20,35 +20,32 @@ Object.assign(STRINGS.de, {
 
 const QUIZ_CSS = `
 .huic[data-card-type="quiz"] h4[tabindex="-1"]:focus{outline:0}
-.huic[data-card-type="quiz"] .huic-qsegs{display:flex;gap:4px;margin:2px 0 6px}
-.huic[data-card-type="quiz"] .huic-qseg{flex:1 1 0;height:4px;border-radius:999px;background:var(--huic-line-strong);transition:background .2s var(--huic-ease)}
+.huic[data-card-type="quiz"] .huic-quiz{display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic[data-card-type="quiz"] .huic-qsegs{display:flex;gap:4px}
+.huic[data-card-type="quiz"] .huic-qseg{flex:1 1 0;height:4px;border-radius:2px;background:var(--huic-fill-2);transition:background .2s var(--huic-ease)}
 .huic[data-card-type="quiz"] .huic-qseg-cur{background:var(--huic-accent)}
-.huic[data-card-type="quiz"] .huic-qseg-ok{background:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-qseg-bad{background:var(--ui-red,var(--ui-text-tertiary))}
-.huic[data-card-type="quiz"] .huic-opt-correct{border-color:var(--ui-green,var(--huic-accent));background:color-mix(in srgb,var(--ui-green,var(--huic-accent)) 14%,transparent)}
-.huic[data-card-type="quiz"] .huic-opt-wrong{border-color:var(--ui-red,var(--ui-text-tertiary));background:color-mix(in srgb,var(--ui-red,var(--ui-text-tertiary)) 12%,transparent)}
-.huic[data-card-type="quiz"] .huic-num-state .huic-ico{width:11px;height:11px;stroke-width:2.2}
-.huic[data-card-type="quiz"] .huic-opt-correct .huic-num-state{background:var(--ui-green,var(--huic-accent));border-color:var(--ui-green,var(--huic-accent));color:${huicOnColor('var(--ui-green, var(--huic-accent))')}}
-.huic[data-card-type="quiz"] .huic-opt-wrong .huic-num-state{background:var(--ui-red,var(--ui-text-tertiary));border-color:var(--ui-red,var(--ui-text-tertiary));color:${huicOnColor('var(--ui-red, var(--ui-text-tertiary))')}}
+.huic[data-card-type="quiz"] .huic-qseg-ok{background:var(--huic-green)}
+.huic[data-card-type="quiz"] .huic-qseg-bad{background:var(--huic-red)}
+.huic[data-card-type="quiz"] .huic-opt-correct{background:color-mix(in srgb,var(--huic-green) 13%,transparent)}
+.huic[data-card-type="quiz"] .huic-opt-wrong{background:color-mix(in srgb,var(--huic-red) 11%,transparent)}
+.huic[data-card-type="quiz"] .huic-opt-correct .huic-opt-label{font-weight:600}
+.huic[data-card-type="quiz"] .huic-num-state .huic-ico,.huic[data-card-type="quiz"] .huic-review-mark .huic-ico{width:12px;height:12px;stroke-width:2.4}
+.huic[data-card-type="quiz"] .huic-opt-correct .huic-num-state,.huic[data-card-type="quiz"] .huic-review-ok .huic-review-mark{background:var(--huic-green);border-color:var(--huic-green);color:var(--huic-on-green,#fff)}
+.huic[data-card-type="quiz"] .huic-opt-wrong .huic-num-state,.huic[data-card-type="quiz"] .huic-review-bad .huic-review-mark{background:var(--huic-red);border-color:var(--huic-red);color:var(--huic-on-red,#fff)}
 .huic[data-card-type="quiz"] .huic-quiz-done .huic-opt{cursor:default}
-.huic[data-card-type="quiz"] .huic-quiz-done .huic-opt:not(.huic-opt-correct):not(.huic-opt-wrong){opacity:.6}
+.huic[data-card-type="quiz"] .huic-quiz-done .huic-opt:not(.huic-opt-correct):not(.huic-opt-wrong){color:var(--huic-label-3)}
 .huic[data-card-type="quiz"] .huic-quiz-done .huic-opt:not(.huic-opt-correct):not(.huic-opt-wrong):hover{background:transparent}
-.huic[data-card-type="quiz"] .huic-callout{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:9px;background:var(--ui-bg-quaternary);border-left:3px solid var(--ui-text-tertiary)}
-.huic[data-card-type="quiz"] .huic-callout-ok{border-left-color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-callout-bad{border-left-color:var(--ui-red,var(--ui-text-tertiary))}
-.huic[data-card-type="quiz"] .huic-callout b{display:flex;align-items:center;gap:6px}
-.huic[data-card-type="quiz"] .huic-callout b .huic-ico{stroke-width:2}
-.huic[data-card-type="quiz"] .huic-callout-ok b .huic-ico{color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-callout-bad b .huic-ico{color:var(--ui-red,var(--ui-text-primary))}
-.huic[data-card-type="quiz"] .huic-callout p{margin:0;color:var(--ui-text-secondary)}
-.huic[data-card-type="quiz"] .huic-score{display:flex;align-items:baseline;gap:8px;margin:2px 0 0}
-.huic[data-card-type="quiz"] .huic-score-big{font-size:30px;font-weight:700;line-height:1.1;color:var(--huic-accent-ink);font-variant-numeric:tabular-nums}
-.huic[data-card-type="quiz"] .huic-review{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
-.huic[data-card-type="quiz"] .huic-review li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:9px;border:1px solid var(--ui-stroke-tertiary)}
-.huic[data-card-type="quiz"] .huic-review-mark{flex:none;display:grid;place-items:center;width:18px;height:20px;font-size:14px}
-.huic[data-card-type="quiz"] .huic-review-mark .huic-ico{stroke-width:2}
-.huic[data-card-type="quiz"] .huic-review-ok .huic-review-mark{color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-review-bad .huic-review-mark{color:var(--ui-red,var(--ui-text-primary))}
+.huic[data-card-type="quiz"] .huic-quiz-done .huic-opt[aria-checked="true"]:not(.huic-opt-correct):not(.huic-opt-wrong){background:transparent}
+.huic[data-card-type="quiz"] .huic-callout{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:18px}
+.huic[data-card-type="quiz"] .huic-callout b{font-weight:600}
+.huic[data-card-type="quiz"] .huic-callout p{margin:0;color:var(--huic-label-2)}
+.huic[data-card-type="quiz"] .huic-score{display:flex;align-items:baseline;gap:6px;margin:0}
+.huic[data-card-type="quiz"] .huic-score-big{font-family:var(--huic-round);font-size:34px;font-weight:600;line-height:40px;letter-spacing:.004em;font-variant-numeric:tabular-nums}
+.huic[data-card-type="quiz"] .huic-score .huic-title{font-size:17px;line-height:22px;font-weight:500;letter-spacing:-.02em;color:var(--huic-label-2)}
+.huic[data-card-type="quiz"] .huic-review{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-radius:var(--huic-r-group);background:var(--huic-fill);overflow:hidden}
+.huic[data-card-type="quiz"] .huic-review li{position:relative;display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px}
+.huic[data-card-type="quiz"] .huic-review li+li::before{content:"";position:absolute;top:0;right:0;left:42px;border-top:1px solid var(--huic-line)}
+.huic[data-card-type="quiz"] .huic-review-mark{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%}
 `
 
 function QuizCard({ card, sessionId, display, lang }) {
@@ -156,11 +153,10 @@ function QuizCard({ card, sessionId, display, lang }) {
     ]
   } else {
     body = [
-      jsx('h4', { id: questionId, ref: headingRef, tabIndex: -1, className: 'huic-title', children: q.question }),
+      jsx('h4', { id: questionId, ref: headingRef, tabIndex: -1, className: 'huic-step-title', children: q.question }),
       jsx('div', {
         role: 'radiogroup', 'aria-labelledby': questionId,
-        className: done ? 'huic-quiz-done' : undefined,
-        style: { display: 'flex', flexDirection: 'column', gap: 6 },
+        className: cx('huic-list huic-list-lead', done && 'huic-quiz-done'),
         children: q.options.map((option, i) => jsx(OptionTile, {
           option: { label: option }, index: i, num: i < 9 ? i + 1 : undefined,
           checked: chosen[index] === i, multiple: false,
@@ -174,7 +170,8 @@ function QuizCard({ card, sessionId, display, lang }) {
       done ? jsxs('div', {
         role: 'status', className: cx('huic-callout', isRight(index) ? 'huic-callout-ok' : 'huic-callout-bad'),
         children: [
-          jsxs('b', { children: [jsx(Icon, { name: isRight(index) ? 'check' : 'cross' }), t(lang, isRight(index) ? 'correct' : 'wrong')] }),
+          // The verdict in words; the tick and cross are on the rows.
+          jsx('b', { children: t(lang, isRight(index) ? 'correct' : 'wrong') }),
           q.explanation ? jsx('p', { children: q.explanation }) : null
         ]
       }) : null
@@ -184,10 +181,11 @@ function QuizCard({ card, sessionId, display, lang }) {
   const hintKey = inResult ? 'keySend' : done ? 'keyNext' : 'keyCheck'
   return jsx(Shell, {
     card, display, labelId, title: card.title,
-    subtitle: inResult ? t(lang, 'quizResult') : t(lang, 'questionOf', { n: index + 1, total }),
+    // Position beside the title; without a title it is the header's only line.
+    [card.title ? 'aside' : 'subtitle']: inResult ? t(lang, 'quizResult') : t(lang, 'questionOf', { n: index + 1, total }),
     children: jsxs('div', {
       onKeyDown: ans.showActions ? onKeyDown : undefined,
-      style: { display: 'flex', flexDirection: 'column', gap: 8 },
+      className: 'huic-quiz',
       children: [jsx('style', { children: KEYS_CSS + QUIZ_CSS }), bar, ...body]
     }),
     footer: ans.showActions ? jsx(Footer, {

@@ -1517,102 +1517,132 @@ const HUIC_RELATIVE = '@supports (color: color(from red xyz-d65 x y z))'
 Object.assign(STRINGS.en, { copyResult: 'Copy result', copiedResult: 'Copied' })
 Object.assign(STRINGS.de, { copyResult: 'Ergebnis kopieren', copiedResult: 'Kopiert' })
 
-// Design tokens: --huic-accent-ink is accent-tinted text that stays readable on the light
-// presets (raw purple/orange text on white is under 3:1). 4/8 spacing, three radii, one easing, hairlines from the theme strokes.
-// Uppercase "eyebrow" labels echo the Desktop sidebar headings; accent rails mark state.
+// Design tokens (redesign/PROPOSAL.md §4). Every colour comes from the host's --ui-* theme
+// variables and the accent setting, so themes, light/dark and accent presets keep working:
+//   surface   the card: the host's elevated background, opaque, one hairline, a faint shadow in light
+//   fill      groups, fields and grey buttons: the theme's base colour at 5 % / 9 %
+//   line      hairlines: base at 10 %
+//   labels    primary / secondary from the host; label-3 is base at 66 % (the host's tertiary is
+//             3.5:1 on a light card; 66 % keeps 4.5:1 on surface, fills and tints); label-4 only
+//             for disabled text; control outlines use the host's tertiary (≥ 3:1)
+//   inks      accent, green, orange and red as TEXT are mixed with the primary text colour so they
+//             keep 4.5:1 on the card and on their own tint (raw orange on white is 3.2:1)
+// 4-pt spacing, concentric radii (card 16, group 12, control 8, capsule buttons), one easing.
 const CARD_CSS = `
-.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-line:var(--ui-stroke-tertiary);--huic-line-strong:var(--ui-stroke-secondary);--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--ui-chat-surface-background,transparent);color:var(--ui-text-primary);font-size:13px;line-height:1.5;text-align:left;transition:border-color .4s var(--huic-ease)}
-${HUIC_RELATIVE}{.huic{--huic-on-accent:${huicOnColor('var(--huic-accent)')};--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,${huicOnColor('var(--huic-accent)', true)})}}
-.huic>:first-child{border-top-left-radius:11px;border-top-right-radius:11px}
-.huic>:last-child{border-bottom-left-radius:11px;border-bottom-right-radius:11px}
+.huic{--huic-accent:var(--ui-accent);--huic-pad:16px;--huic-gap:12px;--huic-base:var(--ui-base,var(--ui-text-primary));--huic-surface:var(--ui-bg-elevated,var(--ui-chat-surface-background,Canvas));--huic-fill:color-mix(in srgb,var(--huic-base) 5%,transparent);--huic-fill-2:color-mix(in srgb,var(--huic-base) 9%,transparent);--huic-line:color-mix(in srgb,var(--huic-base) 10%,transparent);--huic-line-strong:var(--ui-text-tertiary);--huic-label-2:var(--ui-text-secondary);--huic-label-3:color-mix(in srgb,var(--huic-base) 66%,transparent);--huic-label-4:var(--ui-text-quaternary,var(--ui-text-tertiary));--huic-on-accent:var(--huic-on-fallback,var(--dt-primary-foreground,#fff));--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,var(--ui-text-primary));--huic-accent-ink:color-mix(in srgb,var(--huic-accent) 50%,var(--ui-text-primary));--huic-accent-tint:color-mix(in srgb,var(--huic-accent) 11%,transparent);--huic-green:var(--ui-green,var(--huic-accent));--huic-red:var(--ui-red,var(--ui-text-primary));--huic-orange:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)));--huic-green-ink:color-mix(in srgb,var(--huic-green) 70%,var(--ui-text-primary));--huic-orange-ink:color-mix(in srgb,var(--huic-orange) 50%,var(--ui-text-primary));--huic-red-ink:color-mix(in srgb,var(--huic-red) 70%,var(--ui-text-primary));--huic-red-tint:color-mix(in srgb,var(--huic-red) 14%,transparent);--huic-mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);--huic-round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--huic-ease:cubic-bezier(.2,.8,.2,1);--huic-r:16px;--huic-r-group:12px;--huic-r-md:8px;--huic-r-sm:6px;container-type:inline-size;box-sizing:border-box;width:100%;max-width:680px;margin:8px 0;border:1px solid var(--huic-line);border-radius:var(--huic-r);background:var(--huic-surface);color:var(--ui-text-primary);box-shadow:0 1px 2px light-dark(rgb(0 0 0 / .04),transparent),0 10px 28px -18px light-dark(rgb(0 0 0 / .18),transparent);font-size:14px;line-height:20px;letter-spacing:-.006em;text-align:left}
+${HUIC_RELATIVE}{.huic{--huic-on-accent:${huicOnColor('var(--huic-accent)')};--huic-accent-hover:color-mix(in srgb,var(--huic-accent) 86%,${huicOnColor('var(--huic-accent)', true)});--huic-on-green:${huicOnColor('var(--huic-green)')};--huic-on-red:${huicOnColor('var(--huic-red)')}}}
+.huic>:first-child{border-top-left-radius:15px;border-top-right-radius:15px}
+.huic>:last-child{border-bottom-left-radius:15px;border-bottom-right-radius:15px}
 .huic *{box-sizing:border-box;overflow-wrap:anywhere}
 .huic-body>*{min-width:0}
-.huic.huic-compact{--huic-pad:12px;font-size:12.5px}
+.huic.huic-compact{--huic-pad:12px;--huic-gap:8px;font-size:13px;line-height:18px}
 .huic :focus-visible{outline:2px solid var(--huic-accent);outline-offset:2px}
-.huic-head{padding:var(--huic-pad) var(--huic-pad) 0;display:flex;flex-direction:column;gap:2px}
-.huic-title{font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.005em;margin:0;color:var(--ui-text-primary)}
-.huic-sub{color:var(--ui-text-tertiary);font-size:12.5px;line-height:18px;margin:0}
-.huic-eyebrow{margin:0;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary);font-variant-numeric:tabular-nums}
-.huic-body{padding:12px var(--huic-pad) var(--huic-pad);display:flex;flex-direction:column;gap:12px}
-.huic-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line)}
+.huic-head{padding:var(--huic-pad) var(--huic-pad) 0;display:flex;gap:2px 12px;align-items:flex-start}
+.huic-head-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.huic-head-aside{flex:none;font-size:13px;line-height:22px;color:var(--huic-label-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.huic-title{font-weight:600;font-size:16px;line-height:22px;letter-spacing:-.016em;margin:0;color:var(--ui-text-primary)}
+.huic-sub{color:var(--huic-label-2);font-size:13px;line-height:18px;margin:0}
+.huic-eyebrow{margin:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2);font-variant-numeric:tabular-nums}
+.huic-body{padding:var(--huic-gap) var(--huic-pad) var(--huic-pad);display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:0 var(--huic-pad) var(--huic-pad)}
 .huic-foot-group{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto;max-width:100%}
-.huic-hint{margin-right:auto;color:var(--ui-text-tertiary);font-size:12px;line-height:18px;font-variant-numeric:tabular-nums}
-.huic .huic-kbd{display:inline-block;min-width:18px;margin:0 1px;padding:0 4px;border:1px solid var(--huic-line-strong);border-bottom-width:2px;border-radius:4px;background:color-mix(in srgb,var(--ui-bg-quaternary) 55%,transparent);color:var(--ui-text-secondary);font:inherit;font-size:10.5px;font-weight:500;line-height:14px;text-align:center;vertical-align:1px;white-space:nowrap}
-.huic-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;border-radius:var(--huic-r-md);border:1px solid var(--huic-line);background:transparent;color:inherit;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .08s}
-.huic-opt:hover:not([disabled]){background:var(--ui-row-hover-background,var(--ui-control-hover-background));border-color:var(--huic-line-strong)}
-.huic-opt:active:not([disabled]){transform:scale(.995)}
-.huic-opt[aria-checked="true"],.huic-opt[aria-pressed="true"]{border-color:var(--huic-accent);background:color-mix(in srgb,var(--huic-accent) 10%,transparent)}
+.huic-foot-lead{margin-right:auto;display:inline-flex;min-width:0}
+.huic-foot-lead>.huic-btn-ghost,.huic-foot-lead>.huic-btn-plain{margin-left:-8px}
+.huic-hint-end{margin-right:0 !important}
+.huic-step-title{margin:0;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.012em;color:var(--ui-text-primary)}
+.huic-hint{margin-right:auto;color:var(--huic-label-3);font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.huic .huic-kbd{display:inline-block;min-width:18px;margin:0 1px;padding:0 4px;border:1px solid var(--huic-line);border-bottom-width:2px;border-radius:4px;background:var(--huic-fill);color:var(--huic-label-2);font:inherit;font-size:10.5px;font-weight:500;line-height:14px;text-align:center;vertical-align:1px;white-space:nowrap}
+.huic-list{display:flex;flex-direction:column;border-radius:var(--huic-r-group);background:var(--huic-fill);overflow:hidden;--huic-inset:12px}
+.huic-list.huic-list-lead{--huic-inset:42px}
+.huic-opt{position:relative;display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;padding:10px 12px;border:0;border-radius:0;background:transparent;color:inherit;cursor:pointer;font:inherit;transition:background .2s var(--huic-ease)}
+.huic-opt+.huic-opt::before,.huic-list>*+*>.huic-opt::before{content:"";position:absolute;top:0;right:0;left:var(--huic-inset);border-top:1px solid var(--huic-line)}
+.huic-opt:hover:not([disabled]){background:var(--huic-fill)}
+.huic-opt[aria-checked="true"],.huic-opt[aria-pressed="true"]{background:var(--huic-accent-tint)}
 .huic-opt[disabled]{cursor:default}
-.huic-opt-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.huic-opt-label{font-weight:500}
-.huic-opt-desc{color:var(--ui-text-tertiary);font-size:12px;line-height:17px}
-.huic-icon{font-size:18px;line-height:1.2;flex:none}
-.huic-dot{flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;border:1.5px solid var(--ui-stroke-secondary);display:grid;place-items:center;transition:background .15s,border-color .15s}
-.huic-dot.huic-square{border-radius:4px}
+.huic-opt[disabled]:not([aria-checked="true"]):not(.huic-opt-correct):not(.huic-opt-wrong),.huic-opt[disabled]:not([aria-checked="true"]):not(.huic-opt-correct):not(.huic-opt-wrong) .huic-opt-desc{color:var(--huic-label-3)}
+.huic .huic-opt:focus-visible{outline-offset:-2px;border-radius:var(--huic-r-md)}
+.huic-opt-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.huic-opt-label{font-weight:400}
+[aria-checked="true"] .huic-opt-label{font-weight:600}
+.huic-opt-desc{color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic-icon{font-size:18px;line-height:20px;width:20px;text-align:center;flex:none}
+.huic-dot{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--huic-line-strong);display:grid;place-items:center;transition:background .2s var(--huic-ease),border-color .2s var(--huic-ease)}
+.huic-dot.huic-square{border-radius:6px}
 [aria-checked="true"]>.huic-dot{border-color:var(--huic-accent);background:var(--huic-accent)}
-[aria-checked="true"]>.huic-dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--huic-on-accent)}
-[aria-checked="true"]>.huic-dot.huic-square::after{width:8px;height:4px;border-radius:0;background:none;border-left:2px solid var(--huic-on-accent);border-bottom:2px solid var(--huic-on-accent);transform:translateY(-1px) rotate(-45deg)}
+[aria-checked="true"]>.huic-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--huic-on-accent)}
+[aria-checked="true"]>.huic-dot.huic-square::after{width:10px;height:5px;border-radius:0;background:none;border-left:2px solid var(--huic-on-accent);border-bottom:2px solid var(--huic-on-accent);transform:translateY(-1px) rotate(-45deg)}
 .huic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
-.huic-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--huic-r-md);background:var(--ui-bg-quaternary)}
+.huic-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--huic-r-md);background:var(--huic-fill)}
 .huic-compact .huic-img{aspect-ratio:3/1}
-.huic-input{width:100%;min-height:34px;padding:6px 10px;border-radius:var(--huic-r-md);border:1px solid var(--huic-line-strong);background:color-mix(in srgb,var(--ui-bg-quaternary) 70%,transparent);color:inherit;font:inherit;transition:border-color .15s,box-shadow .15s}
-.huic-input::placeholder{color:var(--ui-text-quaternary,var(--ui-text-tertiary));opacity:1}
-.huic-input:hover:not(:disabled){border-color:var(--ui-stroke-primary,var(--huic-line-strong))}
-.huic .huic-input:focus-visible{outline:none;border-color:var(--huic-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--huic-accent) 22%,transparent)}
-.huic-input[aria-invalid="true"]{border-color:var(--ui-red)}
-.huic .huic-input[aria-invalid="true"]:focus-visible{border-color:var(--ui-red);box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-red) 20%,transparent)}
+.huic-input{width:100%;min-height:34px;padding:6px 10px;border-radius:var(--huic-r-md);border:1px solid transparent;background:var(--huic-fill);color:inherit;font:inherit;transition:border-color .2s var(--huic-ease),box-shadow .2s var(--huic-ease),background .2s var(--huic-ease)}
+.huic-input::placeholder{color:var(--huic-label-3);opacity:1}
+.huic-input:hover:not(:disabled){background:var(--huic-fill-2)}
+.huic .huic-input:focus-visible{outline:none;border-color:var(--huic-accent);background:transparent;box-shadow:0 0 0 3px color-mix(in srgb,var(--huic-accent) 22%,transparent)}
+.huic-input[aria-invalid="true"]{border-color:var(--huic-red)}
+.huic .huic-input[aria-invalid="true"]:focus-visible{border-color:var(--huic-red);box-shadow:0 0 0 3px color-mix(in srgb,var(--huic-red) 20%,transparent)}
 .huic-input:disabled{cursor:default;opacity:.75}
-textarea.huic-input{min-height:72px;resize:vertical;line-height:1.5}
-.huic-field{display:flex;flex-direction:column;gap:4px}
-.huic-label{font-weight:500;font-size:13px}
-.huic-req{color:var(--ui-text-tertiary);font-weight:400}
-.huic-help{color:var(--ui-text-tertiary);font-size:12px;line-height:17px}
-.huic-err{color:var(--ui-red);font-size:12px;line-height:17px}
+textarea.huic-input{min-height:68px;resize:vertical;line-height:20px}
+.huic-field{display:flex;flex-direction:column;gap:6px}
+.huic-label{font-weight:500;font-size:13px;line-height:18px}
+.huic-req{color:var(--huic-label-3);font-weight:400}
+.huic-help{color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic-err{color:var(--huic-red-ink);font-size:12px;line-height:16px}
 .huic-row{display:flex;gap:8px;align-items:center}
-.huic-badge{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;font-size:11px;line-height:16px;font-weight:500;padding:1px 8px;border-radius:999px;background:var(--ui-bg-tertiary,var(--ui-bg-quaternary));color:var(--ui-text-secondary);white-space:nowrap}
-.huic-best{background:color-mix(in srgb,var(--huic-accent) 14%,transparent);color:var(--huic-accent-ink)}
-.huic-progress{height:4px;border-radius:999px;background:var(--ui-bg-tertiary,var(--ui-bg-quaternary));overflow:hidden}
+.huic-badge{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;font-size:12px;line-height:16px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--huic-fill-2);color:var(--huic-label-2);white-space:nowrap;flex:none}
+.huic-best{background:var(--huic-accent-tint);color:var(--huic-accent-ink)}
+.huic-progress{height:4px;border-radius:2px;background:var(--huic-fill-2);overflow:hidden}
 .huic-progress>span{display:block;height:100%;border-radius:inherit;background:var(--huic-accent);transition:width .35s var(--huic-ease)}
-.huic-code{margin:0;font-family:var(--huic-mono);font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;padding:8px 10px;border-radius:var(--huic-r-md);background:var(--ui-inline-code-background,var(--ui-bg-quaternary));color:var(--ui-inline-code-foreground,inherit)}
-.huic-answer{display:flex;gap:10px;align-items:center;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line);background:color-mix(in srgb,var(--huic-accent) 6%,transparent);box-shadow:inset 3px 0 0 var(--huic-accent);color:var(--ui-text-primary);font-size:13px;outline:none}
+.huic-code{margin:0;font-family:var(--huic-mono);font-size:12.5px;line-height:18px;letter-spacing:0;white-space:pre-wrap;word-break:break-word;padding:9px 12px;border-radius:10px;background:var(--huic-fill);color:inherit}
+.huic-answer{display:flex;gap:10px;align-items:center;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line);color:var(--ui-text-primary);outline:none}
 .huic .huic-answer:focus-visible{outline:2px solid var(--huic-accent);outline-offset:-2px}
 .huic-answer-mark{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--huic-accent);color:var(--huic-on-accent);font-size:11px;font-weight:700;line-height:1}
+.huic-answer-mark.huic-answer-no{background:var(--huic-fill-2);color:var(--huic-label-2)}
 .huic-answer-mark svg{width:12px;height:12px;display:block}
-.huic-answer-mark .huic-ico{stroke-width:2}
-.huic-answer-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.huic-answer-summary{color:var(--ui-text-primary);line-height:18px}
+.huic-answer-mark .huic-ico{stroke-width:2.2}
+.huic-answer-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.huic-answer .huic-eyebrow{font-size:12px;line-height:16px;font-weight:400;color:var(--huic-label-3)}
+.huic-answer-summary{color:var(--ui-text-primary)}
 .huic-answer>.huic-copy{flex:none}
-.huic-answer.is-fresh{animation:huic-rise .32s var(--huic-ease) both}
-.huic-answer.is-fresh .huic-answer-mark{animation:huic-pop .36s var(--huic-ease) both}
+.huic-answer.is-fresh{animation:huic-rise .35s var(--huic-ease) both}
+.huic-answer.is-fresh .huic-answer-mark{animation:huic-pop .35s var(--huic-ease) both}
 .huic-answer.is-fresh .huic-answer-mark path{animation:huic-draw .32s .14s var(--huic-ease) both}
-.huic:has(>.huic-answer){border-color:color-mix(in srgb,var(--huic-accent) 30%,var(--huic-line))}
 @keyframes huic-rise{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @keyframes huic-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
 @keyframes huic-draw{from{stroke-dasharray:16;stroke-dashoffset:16}to{stroke-dasharray:16;stroke-dashoffset:0}}
 @keyframes huic-fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.huic-notice{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px var(--huic-pad);border-top:1px solid var(--huic-line);background:var(--ui-bg-quinary,transparent);color:var(--ui-text-secondary);font-size:12.5px}
-.huic-notice>svg{flex:none;width:16px;height:16px;color:var(--ui-text-tertiary)}
+@keyframes huic-spin{to{transform:rotate(360deg)}}
+.huic-notice{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px var(--huic-pad);border-top:1px solid var(--huic-line);color:var(--huic-label-2);font-size:13px;line-height:18px}
+.huic-notice>svg{flex:none;width:16px;height:16px;color:var(--huic-label-3)}
+.huic-notice.huic-notice-error>svg{color:var(--huic-red-ink)}
 .huic-notice>span{flex:1;min-width:12em}
-.huic-risk{display:inline-flex;gap:6px;align-items:baseline;font-size:12.5px}
-.huic-risk-low{color:var(--ui-green,var(--ui-text-secondary))}
-.huic-risk-medium{color:var(--ui-orange,var(--ui-yellow,var(--ui-text-secondary)))}
-.huic-risk-high{color:var(--ui-red,var(--ui-text-primary))}
+.huic-spinner{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--huic-fill-2);border-top-color:var(--huic-label-3);animation:huic-spin .8s linear infinite}
+.huic-risk{display:inline-flex;gap:6px;align-items:baseline;font-size:13px;line-height:18px}
+.huic-risk-low{color:var(--huic-label-2)}
+.huic-risk-medium{color:var(--huic-orange-ink)}
+.huic-risk-high{color:var(--huic-red-ink)}
 .huic-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.huic-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;border:0;border-radius:var(--huic-r-md);padding:6px 14px;font:inherit;font-size:13px;font-weight:500;line-height:18px;cursor:pointer;color:var(--ui-text-primary);background:var(--ui-bg-tertiary,var(--ui-bg-quaternary));box-shadow:inset 0 0 0 1px var(--huic-line);transition:background .15s,box-shadow .15s,color .15s,transform .08s}
-.huic-btn:hover:not([disabled]){background:var(--ui-bg-secondary,var(--ui-control-hover-background))}
-.huic-btn:active:not([disabled]){transform:translateY(1px)}
-.huic-btn-primary{background:var(--huic-accent);color:var(--huic-on-accent);box-shadow:none}
+.huic-btn{appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;border:0;border-radius:999px;padding:5px 14px;font:inherit;font-weight:500;line-height:20px;cursor:pointer;color:var(--ui-text-primary);background:var(--huic-fill-2);transition:background .2s var(--huic-ease),color .2s var(--huic-ease),transform .1s var(--huic-ease)}
+.huic-btn:hover:not([disabled]){background:color-mix(in srgb,var(--huic-base) 13%,transparent)}
+.huic-btn:active:not([disabled]){transform:scale(.97)}
+.huic-btn-primary{background:var(--huic-accent);color:var(--huic-on-accent)}
 .huic-btn-primary:hover:not([disabled]){background:var(--huic-accent-hover)}
-.huic-btn-ghost{background:transparent;box-shadow:none;color:var(--ui-text-secondary)}
-.huic-btn-ghost:hover:not([disabled]){background:var(--ui-control-hover-background);color:var(--ui-text-primary)}
-.huic-btn-danger{background:color-mix(in srgb,var(--ui-red) 16%,transparent);color:var(--ui-red);box-shadow:none}
-.huic-btn[disabled]{opacity:.5;cursor:default}
-.huic-btn-primary[disabled]{opacity:1;background:var(--ui-bg-quaternary);color:var(--ui-text-quaternary,var(--ui-text-tertiary))}
+.huic-btn-tinted{background:var(--huic-accent-tint);color:var(--huic-accent-ink);font-weight:600}
+.huic-btn-tinted:hover:not([disabled]){background:color-mix(in srgb,var(--huic-accent) 18%,transparent)}
+.huic-btn-ghost{background:transparent;color:var(--huic-label-2);padding-left:8px;padding-right:8px}
+.huic-btn-ghost:hover:not([disabled]){background:var(--huic-fill);color:var(--ui-text-primary)}
+.huic-btn-plain{background:transparent;color:var(--huic-accent-ink);padding-left:8px;padding-right:8px}
+.huic-btn-plain:hover:not([disabled]){background:var(--huic-fill)}
+.huic-btn-danger{background:var(--huic-red-tint);color:var(--huic-red-ink);font-weight:600}
+.huic-btn-danger:hover:not([disabled]){background:color-mix(in srgb,var(--huic-red) 21%,transparent)}
+.huic-btn[disabled]{background:var(--huic-fill);color:var(--huic-label-4);cursor:default}
+.huic-btn-ghost[disabled],.huic-btn-plain[disabled]{background:transparent}
+.huic-btn .huic-ico{font-size:16px}
+@media (pointer: coarse){.huic-btn::after,.huic .huic-copy::after{content:"";position:absolute;inset:-7px 0}}
 @container (max-width: 440px){
   .huic-grid{grid-template-columns:1fr}
   .huic-hint{flex:1 1 9em;min-width:0}
-  .huic .huic-copy-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .huic .huic-keys,.huic .huic-keys-sep{display:none}
+  .huic-foot>.huic-btn-primary:last-child,.huic-foot>.huic-btn-tinted:last-child,.huic-foot>.huic-btn-danger:last-child{flex:1}
 }
 /* keyboard hints help only with a keyboard: gone on touch screens and in narrow views */
 @media (hover: none) and (pointer: coarse){.huic .huic-keys,.huic .huic-keys-sep{display:none}}
@@ -1621,21 +1651,23 @@ textarea.huic-input{min-height:72px;resize:vertical;line-height:1.5}
 /* one line-icon style for chrome (check, cross, pencil, question, picture) */
 .huic-ico{display:block;flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* code + key-values */
-.huic .huic-code-block{position:relative;min-width:0;border-radius:var(--huic-r-md);background:var(--ui-inline-code-background,var(--ui-bg-quaternary));box-shadow:inset 0 0 0 1px var(--ui-stroke-quaternary,transparent)}
-.huic .huic-code-block .huic-code{position:relative;padding:10px 44px 10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:transparent;line-height:1.6}
+.huic .huic-code-block{position:relative;min-width:0;border-radius:10px;background:var(--huic-fill)}
+.huic .huic-code-block .huic-code{position:relative;padding:9px 44px 9px 12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:transparent}
 .huic .huic-code-block[data-prompt] .huic-code{padding-left:28px}
-.huic .huic-code-block[data-prompt] .huic-code::before{content:"$";position:absolute;left:12px;top:10px;color:var(--ui-text-quaternary,var(--ui-text-tertiary));user-select:none;pointer-events:none}
-.huic .huic-copy{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:28px;min-height:28px;padding:4px 6px;border:1px solid transparent;border-radius:var(--huic-r-sm);background:transparent;color:var(--ui-text-tertiary);cursor:pointer;font:inherit;font-size:12px;line-height:1;transition:color .15s,background .15s,border-color .15s}
-.huic .huic-copy:hover{color:var(--ui-text-primary);background:var(--ui-control-hover-background);border-color:var(--huic-line)}
-.huic .huic-copy svg{width:14px;height:14px;flex:none}
-.huic .huic-code-block>.huic-copy{position:absolute;right:6px;top:6px}
-.huic .huic-copy[data-copied="true"]{color:var(--ui-green,var(--ui-text-primary))}
+.huic .huic-code-block[data-prompt] .huic-code::before{content:"$";position:absolute;left:12px;top:9px;color:var(--huic-label-3);user-select:none;pointer-events:none}
+.huic .huic-copy{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:28px;min-height:28px;padding:4px 6px;border:0;border-radius:var(--huic-r-md);background:transparent;color:var(--huic-label-3);cursor:pointer;font:inherit;font-size:13px;font-weight:500;line-height:18px;transition:color .2s var(--huic-ease),background .2s var(--huic-ease)}
+.huic .huic-copy:hover{color:var(--ui-text-primary);background:var(--huic-fill)}
+.huic .huic-copy svg{width:16px;height:16px;flex:none}
+.huic .huic-copy-text{color:var(--huic-label-2)}
+.huic .huic-code-block>.huic-copy{position:absolute;right:4px;top:4px}
+.huic .huic-copy[data-copied="true"]{color:var(--huic-green-ink)}
 .huic .huic-copy[data-copied="true"] svg{animation:huic-pop .25s var(--huic-ease) both}
+.huic .huic-kv{font-size:13px;line-height:18px}
 .huic .huic-kv dd{font-variant-numeric:tabular-nums}
 .huic .huic-kv-value{display:flex;align-items:center;gap:6px;min-width:0}
 .huic .huic-kv-value>span{min-width:0;flex:1}
-.huic .huic-kv-value>.huic-copy{flex:none}
-.huic .huic-kv-path{font-family:var(--huic-mono);font-size:12px;line-height:1.55;word-break:break-all;overflow-wrap:anywhere}
+.huic .huic-kv-value>.huic-copy{flex:none;margin:-5px 0}
+.huic .huic-kv-path{font-family:var(--huic-mono);font-size:12px;line-height:18px;letter-spacing:0;word-break:break-all;overflow-wrap:anywhere}
 .huic .huic-kv-value:has(.huic-kv-path){align-items:flex-start}
 @media (prefers-reduced-motion: reduce){.huic,.huic *,.huic *::before,.huic *::after{transition:none !important;animation:none !important}}
 `
@@ -1678,7 +1710,7 @@ function CardImage({ src }) {
   })
 }
 
-function Shell({ card, display, title, subtitle, children, footer, after, labelId }) {
+function Shell({ card, display, title, subtitle, aside, children, footer, after, labelId }) {
   const preset = display && Object.hasOwn(ACCENT_VARS, display.accent) ? display.accent : 'app'
   return jsxs('section', {
     className: cx('huic', display && display.compact && 'huic-compact'),
@@ -1691,12 +1723,16 @@ function Shell({ card, display, title, subtitle, children, footer, after, labelI
     lang: typeof card.lang === 'string' && /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(card.lang) ? card.lang : undefined,
     children: [
       jsx(Style, {}),
-      title || subtitle
+      title || subtitle || aside
         ? jsxs('header', {
             className: 'huic-head',
             children: [
-              title ? jsx('h3', { className: 'huic-title', id: labelId, style: { margin: 0 }, children: title }) : null,
-              subtitle ? jsx('p', { className: 'huic-sub', style: { margin: '2px 0 0' }, children: subtitle }) : null
+              jsxs('div', { className: 'huic-head-main', children: [
+                title ? jsx('h3', { className: 'huic-title', id: labelId, style: { margin: 0 }, children: title }) : null,
+                subtitle ? jsx('p', { className: 'huic-sub', style: { margin: 0 }, children: subtitle }) : null
+              ] }),
+              // Position in a sequence ("Step 1 of 3", "2 of 5 done"), right of the title.
+              aside ? jsx('div', { className: 'huic-head-aside', children: aside }) : null
             ]
           })
         : null,
@@ -1719,13 +1755,15 @@ function KeyHint({ text, as = 'span', className, id }) {
 }
 
 // hint: for everyone (counts, what's missing); keys: keyboard shortcuts, see KeyHint.
-function Footer({ hint, keys, children }) {
+// lead: a side path ("None of these", "Stuck here") at the left edge, away from the main action.
+function Footer({ hint, keys, lead, children }) {
   const keyHint = keys ? jsx(KeyHint, { text: keys }) : null
   return jsxs('div', {
     className: 'huic-foot',
     children: [
+      lead ? jsx('span', { className: 'huic-foot-lead', children: lead }) : null,
       hint || keyHint
-        ? jsxs('span', { className: 'huic-hint', children: [
+        ? jsxs('span', { className: cx('huic-hint', lead && 'huic-hint-end'), children: [
             hint || null,
             hint && keyHint ? jsx('span', { className: 'huic-keys-sep', 'aria-hidden': true, children: ' · ' }) : null,
             keyHint
@@ -1769,7 +1807,7 @@ function AnsweredBar({ lang, record, focus }) {
     role: 'status', ref, tabIndex: -1,
     children: [
       jsx('span', {
-        className: 'huic-answer-mark', 'aria-hidden': true,
+        className: cx('huic-answer-mark', mark === '✗' && 'huic-answer-no'), 'aria-hidden': true,
         children: mark === '✓'
           ? jsx('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, children: jsx('path', { d: CHECK_PATH, strokeLinecap: 'round', strokeLinejoin: 'round' }) })
           : MARK_ICONS[mark] ? jsx(Icon, { name: MARK_ICONS[mark] }) : mark
@@ -1781,7 +1819,7 @@ function AnsweredBar({ lang, record, focus }) {
           jsx('span', { className: 'huic-answer-summary', children: record.summary })
         ]
       }),
-      record.summary ? jsx(CopyButton, { text: record.summary, lang, label: t(lang, 'copyResult'), doneLabel: t(lang, 'copiedResult'), showLabel: true }) : null
+      record.summary ? jsx(CopyButton, { text: record.summary, lang, label: t(lang, 'copyResult'), doneLabel: t(lang, 'copiedResult'), showLabel: true, shortLabel: t(lang, 'copy'), shortDoneLabel: t(lang, 'copied') }) : null
     ]
   })
 }
@@ -1930,22 +1968,28 @@ function Countdown({ ms, say }) {
   ] })
 }
 
-function NoticeBar({ text, action }) {
+// kind: 'error' draws the warning triangle in red, 'busy' a spinner; default the info mark.
+function NoticeBar({ text, action, kind }) {
   return jsxs('div', {
-    className: 'huic-notice',
+    className: cx('huic-notice', kind && `huic-notice-${kind}`),
     role: 'status',
     children: [
-      jsxs('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, 'aria-hidden': true, children: [
-        jsx('circle', { cx: 8, cy: 8, r: 6.25 }),
-        jsx('path', { d: 'M8 7.25v3.5M8 5.1v.1', strokeLinecap: 'round' })
-      ] }),
+      kind === 'busy'
+        ? jsx('span', { className: 'huic-spinner', 'aria-hidden': true })
+        : kind === 'error'
+          ? jsx(Icon, { name: 'alert' })
+          : jsxs('svg', { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, 'aria-hidden': true, children: [
+              jsx('circle', { cx: 8, cy: 8, r: 6.25 }),
+              jsx('path', { d: 'M8 7.25v3.5M8 5.1v.1', strokeLinecap: 'round' })
+            ] }),
       jsx('span', { children: text }),
       action || null
     ]
   })
 }
 
-function CopyButton({ text, lang, label: idleLabel, doneLabel, showLabel }) {
+// shortLabel: the visible word when the accessible name says more ("Copy" for "Copy result").
+function CopyButton({ text, lang, label: idleLabel, doneLabel, showLabel, shortLabel, shortDoneLabel }) {
   const [copied, setCopied] = useState(false)
   const timer = useRef(null)
   useEffect(() => {
@@ -1982,7 +2026,7 @@ function CopyButton({ text, lang, label: idleLabel, doneLabel, showLabel }) {
               jsx('path', { d: 'M10 3V2H2v9h1', strokeLinecap: 'round', strokeLinejoin: 'round' })
             ] })
       }),
-      jsx('span', { className: showLabel ? 'huic-copy-text' : copied ? undefined : 'huic-sr', children: label })
+      jsx('span', { className: showLabel ? 'huic-copy-text' : copied ? undefined : 'huic-sr', children: showLabel && shortLabel ? (copied ? shortDoneLabel || label : shortLabel) : label })
     ]
   })
 }
@@ -1991,8 +2035,8 @@ function CopyButton({ text, lang, label: idleLabel, doneLabel, showLabel }) {
 // action must never be hidden behind an ellipsis.
 // Label/value pairs. The app's Markdown styles reach dl/dt/dd inside messages, so the
 // layout-critical properties are inline; each pair is one flex row (dl > div > dt + dd).
-const KV_ROW = { display: 'flex', gap: 12, justifyContent: 'space-between', alignItems: 'baseline', padding: '6px 0', borderTop: '1px solid var(--ui-stroke-tertiary)' }
-const KV_DT = { margin: 0, padding: 0, float: 'none', fontWeight: 400, color: 'var(--ui-text-tertiary)', flex: 'none', maxWidth: '50%' }
+const KV_ROW = { display: 'flex', gap: 16, justifyContent: 'space-between', alignItems: 'baseline', padding: '3px 0' }
+const KV_DT = { margin: 0, padding: 0, float: 'none', fontWeight: 400, color: 'var(--huic-label-3)', flex: 'none', maxWidth: '50%' }
 const KV_DD = { margin: 0, padding: 0, textAlign: 'right', minWidth: 0, overflowWrap: 'anywhere' }
 
 function KeyValues({ rows, lang }) {
@@ -2005,7 +2049,7 @@ function KeyValues({ rows, lang }) {
       const path = /^(?:\/|[A-Za-z]:[\\/]|\\\\)/.test(value)
       return jsxs('div', {
         className: stacked ? 'huic-kv-stacked' : undefined,
-        style: { ...KV_ROW, ...(stacked ? { flexDirection: 'column', alignItems: 'stretch', gap: 2, padding: '8px 0' } : {}) },
+        style: { ...KV_ROW, ...(stacked ? { flexDirection: 'column', alignItems: 'stretch', gap: 0, padding: '4px 0' } : {}) },
         children: [
           jsx('dt', { style: { ...KV_DT, ...(stacked ? { maxWidth: '100%' } : {}) }, children: row.label }),
           jsx('dd', {
@@ -2124,13 +2168,14 @@ function useCardAnswer(card, sessionId, lang) {
     ? jsx(AnsweredBar, { lang, record: record.answer, focus: focusAnswer })
     : !sessionId || problem === 'failed'
       ? jsx(NoticeBar, {
+          kind: sessionId ? 'error' : undefined,
           text: t(lang, sessionId ? 'sendFailed' : 'inactive'),
           action: jsx(Btn, { variant: 'ghost', onClick: () => setProblem(null), children: t(lang, 'retry') })
         })
       : problem === 'oversize'
-        ? jsx(NoticeBar, { text: t(lang, 'oversize') })
+        ? jsx(NoticeBar, { kind: 'error', text: t(lang, 'oversize') })
       : syncing && slowCheck
-        ? jsx(NoticeBar, { text: t(lang, 'checkingAnswer') })
+        ? jsx(NoticeBar, { kind: 'busy', text: t(lang, 'checkingAnswer') })
       : server.failed && !syncing
         ? jsx(NoticeBar, {
             text: t(lang, 'checkFailed'),
@@ -2177,10 +2222,13 @@ Object.assign(STRINGS.de, {
   keySend: '[Enter] zum Senden'
 })
 
+// The option number lives inside the control: a circle for "pick one", a rounded square for
+// "pick several". People answer in words too ("option 2"), the digit keys pick by the same number
+// and the text version is a numbered list, so the figure stays; picked = accent fill.
 const KEYS_CSS = `
-.huic .huic-num{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:50%;border:1px solid var(--ui-stroke-secondary);color:var(--ui-text-tertiary);font-size:11px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;background:transparent}
-.huic .huic-num.huic-num-multi{border-radius:5px}
-.huic [aria-checked="true"] .huic-num,.huic [aria-checked="true"]>.huic-num{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent,var(--ui-chat-surface-background,var(--ui-base,Canvas)))}
+.huic .huic-num{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--huic-line-strong);color:var(--huic-label-3);font-size:11px;font-weight:600;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;background:transparent;transition:background .2s var(--huic-ease),border-color .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic .huic-num.huic-num-multi{border-radius:6px}
+.huic [aria-checked="true"] .huic-num,.huic [aria-checked="true"]>.huic-num{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent)}
 `
 
 // "1–3" for three options, "1" for one, capped at the nine digit keys.
@@ -2246,28 +2294,26 @@ function useRovingFocus(count) {
 }
 
 const CHOICE_CSS = `
-.huic[data-card-type="choice"] .huic-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px;padding:2px}
-.huic[data-card-type="choice"] .huic-tile{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;border-radius:11px;border:1px solid var(--ui-stroke-tertiary);background:var(--ui-bg-quaternary);transition:transform .14s,box-shadow .14s,border-color .14s}
-.huic[data-card-type="choice"] .huic-tile:hover:not([disabled]){border-color:var(--ui-stroke-secondary)}
-.huic[data-card-type="choice"] .huic-tile[aria-checked="true"]{border-color:var(--huic-accent);box-shadow:0 0 0 2px var(--huic-accent);transform:translateY(-2px)}
+.huic[data-card-type="choice"] .huic-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:8px;padding:2px}
+.huic[data-card-type="choice"] .huic-tile{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;border-radius:var(--huic-r-group);border:0;background:var(--huic-fill);transition:box-shadow .2s var(--huic-ease)}
+.huic[data-card-type="choice"] .huic-tile:hover:not([disabled]){box-shadow:0 0 0 1px var(--huic-line-strong)}
+.huic[data-card-type="choice"] .huic-tile[aria-checked="true"]{box-shadow:0 0 0 2px var(--huic-accent)}
 .huic[data-card-type="choice"] .huic-tile[disabled]{cursor:default}
 .huic[data-card-type="choice"] .huic-tile[disabled]:not([aria-checked="true"]){opacity:.6}
 .huic[data-card-type="choice"] .huic-tile-media{position:absolute;inset:0;display:block}
 .huic[data-card-type="choice"] .huic-tile-media>img{display:block;width:100%;height:100%;object-fit:cover}
-.huic[data-card-type="choice"] .huic-tile-ph{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30%;background:radial-gradient(circle,color-mix(in srgb,var(--ui-text-primary) 10%,transparent) 0.8px,transparent 1.3px) 0 0/11px 11px,linear-gradient(155deg,color-mix(in srgb,var(--huic-accent) 9%,var(--ui-bg-quaternary)),var(--ui-bg-quaternary) 70%)}
-.huic[data-card-type="choice"] .huic-tile-ph>span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--ui-chat-surface-background,var(--ui-base,Canvas)) 78%,transparent);box-shadow:0 0 0 1px var(--huic-line),0 6px 18px -8px rgb(0 0 0 / .35);font-size:26px;line-height:1;color:var(--ui-text-tertiary)}
-.huic[data-card-type="choice"] .huic-tile-ph .huic-ico{font-size:24px;stroke-width:1.4}
-.huic[data-card-type="choice"] .huic-tile[aria-checked="true"] .huic-tile-ph>span{color:var(--huic-accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--huic-accent) 45%,transparent),0 6px 18px -8px rgb(0 0 0 / .35)}
-.huic[data-card-type="choice"] .huic-icon-line{display:grid;place-items:center;width:20px;height:20px;color:var(--ui-text-tertiary);font-size:16px}
-.huic[data-card-type="choice"] .huic-tile-cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:1px;padding:22px 10px 8px;background:linear-gradient(to top,color-mix(in srgb,var(--ui-chat-surface-background,var(--ui-base,Canvas)) 90%,transparent),color-mix(in srgb,var(--ui-chat-surface-background,var(--ui-base,Canvas)) 72%,transparent) 55%,transparent)}
-.huic[data-card-type="choice"] .huic-tile-label{font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.huic[data-card-type="choice"] .huic-tile-desc{color:var(--ui-text-secondary);font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.huic[data-card-type="choice"] .huic-tile>.huic-num{position:absolute;top:8px;left:8px;background:color-mix(in srgb,var(--ui-chat-surface-background,var(--ui-base,Canvas)) 82%,transparent)}
-.huic[data-card-type="choice"] .huic-tile>.huic-badge{position:absolute;top:8px;right:8px;max-width:70%;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--ui-chat-surface-background,var(--ui-base,Canvas)) 82%,transparent)}
-.huic[data-card-type="choice"] .huic-tile[aria-checked="true"]>.huic-num{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent,var(--ui-chat-surface-background,var(--ui-base,Canvas)))}
-.huic[data-card-type="choice"] .huic-opt-row{align-items:center}
+.huic[data-card-type="choice"] .huic-tile-ph{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30%}
+.huic[data-card-type="choice"] .huic-tile-ph>span{display:grid;place-items:center;font-size:30px;line-height:1;color:var(--huic-label-3)}
+.huic[data-card-type="choice"] .huic-tile-ph .huic-ico{font-size:28px;stroke-width:1.3}
+.huic[data-card-type="choice"] .huic-icon-line{display:grid;place-items:center;width:20px;height:20px;color:var(--huic-label-3);font-size:16px}
+.huic[data-card-type="choice"] .huic-tile-cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:22px 10px 8px;background:linear-gradient(to top,color-mix(in srgb,var(--huic-surface) 92%,transparent),color-mix(in srgb,var(--huic-surface) 74%,transparent) 55%,transparent)}
+.huic[data-card-type="choice"] .huic-tile-label{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.huic[data-card-type="choice"] .huic-tile-desc{color:var(--huic-label-2);font-size:13px;line-height:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.huic[data-card-type="choice"] .huic-tile>.huic-num{position:absolute;top:8px;left:8px;background:var(--huic-surface)}
+.huic[data-card-type="choice"] .huic-tile>.huic-badge{position:absolute;top:8px;right:8px;max-width:70%;overflow:hidden;text-overflow:ellipsis;background:var(--huic-surface)}
+.huic[data-card-type="choice"] .huic-tile[aria-checked="true"]>.huic-num{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent)}
+.huic[data-card-type="choice"] .huic-choice-body{display:flex;flex-direction:column;gap:8px}
 @container (max-width: 440px){.huic[data-card-type="choice"] .huic-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="choice"] .huic-tile[aria-checked="true"]{transform:none}}
 `
 
 // A tile whose picture failed or is missing keeps its shape: a quiet dotted placeholder with
@@ -2321,7 +2367,7 @@ function OptionTile({ option, num, checked, multiple, disabled, ariaDisabled, on
     children: [
       jsxs('span', {
         className: 'huic-row huic-opt-row',
-        style: { width: '100%', alignItems: 'flex-start' },
+        style: { width: '100%', gap: 10 },
         children: [
           state
             ? jsx('span', { className: 'huic-num huic-num-state', 'aria-hidden': true, children: jsx(Icon, { name: state === 'correct' ? 'check' : 'cross' }) })
@@ -2338,7 +2384,7 @@ function OptionTile({ option, num, checked, multiple, disabled, ariaDisabled, on
               option.description ? jsx('span', { className: 'huic-opt-desc', children: option.description }) : null
             ]
           }),
-          option.badge ? jsx('span', { className: 'huic-badge huic-best', children: option.badge }) : null
+          option.badge ? jsx('span', { className: 'huic-badge', children: option.badge }) : null
         ]
       })
     ]
@@ -2418,15 +2464,15 @@ function ChoiceCard({ card, sessionId, display, lang }) {
     }
     // "Other" has no picture: in an image grid it becomes a full-width row.
     if (withImages && option.id === OTHER_ID) {
-      return jsx('div', { style: { gridColumn: '1 / -1' }, children: jsx(OptionTile, props) }, option.id)
+      return jsx('div', { className: 'huic-list', style: { gridColumn: '1 / -1' }, children: jsx(OptionTile, props) }, option.id)
     }
     return jsx(withImages ? ImageTile : OptionTile, props, option.id)
   })
   const list = jsx('div', {
     role: card.multiple ? 'group' : 'radiogroup',
     'aria-labelledby': labelId,
-    className: withImages ? 'huic-tiles' : undefined,
-    style: withImages ? undefined : { display: 'flex', flexDirection: 'column', gap: 6 },
+    // One grouped list with inset hairlines (a picture grid keeps separate tiles).
+    className: withImages ? 'huic-tiles' : 'huic-list huic-list-lead',
     children: tiles
   })
 
@@ -2456,7 +2502,7 @@ function ChoiceCard({ card, sessionId, display, lang }) {
     title: card.question,
     children: jsxs('div', {
       onKeyDown: ans.showActions ? keyed : undefined,
-      style: { display: 'flex', flexDirection: 'column', gap: 8 },
+      className: 'huic-choice-body',
       children: [jsx('style', { children: KEYS_CSS + CHOICE_CSS }), list, otherInput]
     }),
     footer: !ans.showActions
@@ -2486,42 +2532,45 @@ Object.assign(STRINGS.de, {
   checklistResumed: 'Hier geht’s weiter, wo du aufgehört hast'
 })
 
-// Long lists stay calm: eyebrow group headings with live counts, custom ticks that draw
-// in, done items fade back. Header and Done pin while a tall list scrolls past.
+// A list you own: round ticks, quiet rows divided by hairlines, done items dim (no strike-through).
+// The count sits beside the title, the bar under it. A category shows its tally and chevron only
+// when collapsed (or on hover and focus): while it is open the ticks are right there.
+// Header and Done pin while a tall list scrolls past.
 const CHECKLIST_CSS = `
-.huic[data-card-type="checklist"]{overflow:visible;background:var(--ui-chat-surface-background,var(--ui-base))}
-.huic[data-card-type="checklist"]>.huic-check-head{padding:var(--huic-pad) var(--huic-pad) 8px;background:inherit;border-radius:11px 11px 0 0;display:flex;flex-direction:column;gap:8px}
-.huic[data-card-type="checklist"]>.huic-foot{background:inherit;border-radius:0 0 11px 11px}
-.huic[data-card-type="checklist"].huic-check-sticky>.huic-check-head{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--huic-line)}
-.huic[data-card-type="checklist"].huic-check-sticky>.huic-foot{position:sticky;bottom:0;z-index:2}
-.huic[data-card-type="checklist"] .huic-check-count{flex:none;color:var(--ui-text-tertiary);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
-.huic[data-card-type="checklist"] .huic-check-list{display:flex;flex-direction:column;gap:4px}
+.huic[data-card-type="checklist"]{overflow:visible}
+.huic[data-card-type="checklist"]>.huic-check-head{padding:var(--huic-pad) var(--huic-pad) 0;background:inherit;border-radius:15px 15px 0 0;display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic[data-card-type="checklist"] .huic-check-top{display:flex;gap:12px;align-items:flex-start}
+.huic[data-card-type="checklist"] .huic-check-top>.huic-title{flex:1;min-width:0}
+.huic[data-card-type="checklist"]>.huic-foot{background:inherit;border-radius:0 0 15px 15px}
+.huic[data-card-type="checklist"].huic-check-sticky>.huic-check-head{position:sticky;top:0;z-index:3;padding-bottom:var(--huic-gap);box-shadow:0 1px 0 var(--huic-line)}
+.huic[data-card-type="checklist"].huic-check-sticky>.huic-foot{position:sticky;bottom:0;z-index:2;padding-top:var(--huic-gap);box-shadow:0 -1px 0 var(--huic-line)}
+.huic[data-card-type="checklist"] .huic-check-count{flex:none;margin-left:auto;color:var(--huic-label-3);font-size:13px;line-height:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.huic[data-card-type="checklist"] .huic-check-list{display:flex;flex-direction:column;gap:var(--huic-gap)}
 .huic[data-card-type="checklist"] .huic-check-group{border:0;margin:0;padding:0;min-width:0}
-.huic[data-card-type="checklist"] .huic-check-group+.huic-check-group{margin-top:4px}
 .huic[data-card-type="checklist"] .huic-check-group>legend{padding:0;width:100%}
-.huic[data-card-type="checklist"] .huic-check-heading{display:flex;align-items:center;gap:6px;min-height:32px;width:100%;margin:0 -8px;width:calc(100% + 16px);border:0;border-radius:var(--huic-r-sm);padding:6px 8px 4px;background:transparent;color:var(--ui-text-tertiary);font:inherit;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:left;cursor:pointer;transition:background .15s,color .15s}
-.huic[data-card-type="checklist"] .huic-check-heading:hover{color:var(--ui-text-secondary);background:var(--ui-row-hover-background,var(--ui-control-hover-background))}
-.huic[data-card-type="checklist"] .huic-check-chevron{width:12px;height:12px;flex:none;transition:transform .18s var(--huic-ease)}
-.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"] .huic-check-chevron{transform:rotate(90deg)}
+.huic[data-card-type="checklist"] .huic-check-heading{display:flex;align-items:center;gap:4px;width:100%;margin:0;border:0;border-radius:var(--huic-r-sm);padding:0 0 4px;background:transparent;color:var(--huic-label-2);font:inherit;font-size:13px;line-height:18px;font-weight:600;text-align:left;cursor:pointer;transition:color .2s var(--huic-ease)}
+.huic[data-card-type="checklist"] .huic-check-heading:hover{color:var(--ui-text-primary)}
+.huic[data-card-type="checklist"] .huic-check-chevron{width:12px;height:12px;flex:none;color:var(--huic-label-3);transition:transform .2s var(--huic-ease),opacity .2s var(--huic-ease)}
+.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"] .huic-check-chevron{transform:rotate(90deg);opacity:0}
+.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"]:hover .huic-check-chevron,.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"]:focus-visible .huic-check-chevron{opacity:1}
 .huic[data-card-type="checklist"] .huic-check-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.huic[data-card-type="checklist"] .huic-check-gcount{margin-left:auto;padding-left:8px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.huic[data-card-type="checklist"] .huic-check-gcount.is-done{color:var(--ui-green,var(--huic-accent))}
+.huic[data-card-type="checklist"] .huic-check-gcount{margin-left:auto;padding-left:8px;font-weight:400;color:var(--huic-label-3);font-variant-numeric:tabular-nums}
+.huic[data-card-type="checklist"] .huic-check-heading[aria-expanded="true"] .huic-check-gcount{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.huic[data-card-type="checklist"] .huic-check-gcount.is-done{color:var(--huic-green-ink)}
 .huic[data-card-type="checklist"] .huic-check-gcount.is-done::before{content:"✓ "}
-.huic[data-card-type="checklist"] .huic-check-row{align-items:flex-start;gap:10px;min-height:32px;margin:0 -8px;padding:6px 8px;border-radius:var(--huic-r-sm);cursor:pointer;transition:background .12s}
-.huic[data-card-type="checklist"] .huic-check-row:hover:has(input:not(:disabled)),.huic[data-card-type="checklist"] .huic-check-heading:hover{background:var(--ui-row-hover-background,var(--ui-control-hover-background))}
+.huic[data-card-type="checklist"] .huic-check-row{align-items:flex-start;gap:10px;min-height:32px;padding:6px 0;cursor:pointer}
+.huic[data-card-type="checklist"] .huic-check-row+.huic-check-row{border-top:1px solid var(--huic-line)}
 .huic[data-card-type="checklist"] .huic-check-row:has(input:disabled){cursor:default}
-.huic[data-card-type="checklist"] .huic-check-box{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:16px;height:16px;margin:2px 0 0;border:1.5px solid var(--ui-text-quaternary,var(--huic-line-strong));border-radius:5px;background:transparent;cursor:inherit;transition:background .15s,border-color .15s}
+.huic[data-card-type="checklist"] .huic-check-box{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:18px;height:18px;margin:1px 0 0;border:1.5px solid var(--huic-line-strong);border-radius:50%;background:transparent;cursor:inherit;transition:background .2s var(--huic-ease),border-color .2s var(--huic-ease)}
 .huic[data-card-type="checklist"] .huic-check-box::after{content:"";width:8px;height:4px;border-left:2px solid var(--huic-on-accent);border-bottom:2px solid var(--huic-on-accent);transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .2s var(--huic-ease)}
 .huic[data-card-type="checklist"] .huic-check-row:hover .huic-check-box:not(:checked):not(:disabled){border-color:var(--huic-accent)}
 .huic[data-card-type="checklist"] .huic-check-box:checked{background:var(--huic-accent);border-color:var(--huic-accent)}
 .huic[data-card-type="checklist"] .huic-check-box:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
-.huic[data-card-type="checklist"] .huic-check-box:disabled{opacity:.7}
-.huic[data-card-type="checklist"] .huic-check-text{transition:color .2s}
-.huic[data-card-type="checklist"] .huic-check-row.is-checked .huic-check-text{color:var(--ui-text-tertiary);text-decoration:line-through;text-decoration-color:var(--ui-text-quaternary,currentColor)}
-.huic[data-card-type="checklist"] .huic-check-row.is-checked .huic-opt-desc{opacity:.7}
-.huic[data-card-type="checklist"] .huic-check-resumed{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:6px 10px;border-radius:var(--huic-r-sm);background:color-mix(in srgb,var(--huic-accent) 7%,transparent);color:var(--ui-text-secondary);font-size:12px;animation:huic-fade .3s var(--huic-ease) both}
-.huic[data-card-type="checklist"] .huic-check-resumed::before{content:"↻";color:var(--huic-accent)}
-.huic[data-card-type="checklist"] .huic-foot>.huic-hint::before{content:"✓ ";color:var(--ui-green,var(--huic-accent))}
+.huic[data-card-type="checklist"] .huic-check-text{transition:color .2s var(--huic-ease)}
+.huic[data-card-type="checklist"] .huic-check-row .huic-opt-desc{font-size:12px;line-height:16px;color:var(--huic-label-3)}
+.huic[data-card-type="checklist"] .huic-check-row.is-checked .huic-check-text{color:var(--huic-label-3)}
+.huic[data-card-type="checklist"] .huic-check-resumed{margin:0;color:var(--huic-label-3);font-size:12px;line-height:16px;animation:huic-fade .35s var(--huic-ease) both}
+@media (pointer: coarse){.huic[data-card-type="checklist"] .huic-check-row{min-height:44px;padding:12px 0}}
 `
 
 function groupItems(items) {
@@ -2610,17 +2659,12 @@ function ChecklistCard({ card, sessionId, display, lang }) {
   const total = card.items.length
   const done = card.items.filter(i => checked.includes(i.id)).length
   const pct = total ? Math.round((done / total) * 100) : 0
-  const progress = jsxs('div', {
-    className: 'huic-row',
-    children: [
-      jsx('div', {
-        className: 'huic-progress', style: { flex: 1 }, role: 'progressbar',
-        'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': done,
-        'aria-label': t(lang, 'progress', { done, total }),
-        children: jsx('span', { style: { width: `${pct}%` } })
-      }),
-      jsx('span', { className: 'huic-check-count', 'aria-hidden': true, children: t(lang, 'progress', { done, total }) })
-    ]
+  const count = jsx('span', { className: 'huic-check-count', 'aria-hidden': true, children: t(lang, 'progress', { done, total }) })
+  const progress = jsx('div', {
+    className: 'huic-progress', role: 'progressbar',
+    'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': done,
+    'aria-label': t(lang, 'progress', { done, total }),
+    children: jsx('span', { style: { width: `${pct}%` } })
   })
 
   const groups = grouped.map((group, gi) => {
@@ -2636,8 +2680,8 @@ function ChecklistCard({ card, sessionId, display, lang }) {
             ref: el => { groupButtons.current[group.name] = el },
             onClick: () => setExpanded(prev => ({ ...prev, [group.name]: !open })),
             children: [
-              jsx('svg', { className: 'huic-check-chevron', viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true, children: jsx('path', { d: 'm4.5 2.5 3.5 3.5-3.5 3.5', strokeLinecap: 'round', strokeLinejoin: 'round' }) }),
               jsx('span', { className: 'huic-check-name', title: group.name, children: group.name }),
+              jsx('svg', { className: 'huic-check-chevron', viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true, children: jsx('path', { d: 'm4.5 2.5 3.5 3.5-3.5 3.5', strokeLinecap: 'round', strokeLinejoin: 'round' }) }),
               jsxs('span', { className: cx('huic-check-gcount', groupDone === group.items.length && 'is-done'), children: [jsx('span', { className: 'huic-sr', children: ' · ' }), `${groupDone}/${group.items.length}`] })
             ]
           })
@@ -2670,16 +2714,19 @@ function ChecklistCard({ card, sessionId, display, lang }) {
   return jsxs('section', {
     ref: frameRef,
     className: cx('huic', display?.compact && 'huic-compact', sticky && 'huic-check-sticky'),
-    style: { '--huic-accent': ACCENT_VARS[display?.accent || 'app'] || ACCENT_VARS.app },
+    style: { '--huic-accent': ACCENT_VARS[display?.accent || 'app'] || ACCENT_VARS.app, '--huic-on-fallback': ON_ACCENT_FALLBACK[display?.accent || 'app'] || ON_ACCENT_FALLBACK.app },
     'data-card-type': card.type, 'aria-labelledby': card.title ? labelId : undefined, 'aria-label': card.title ? undefined : card.type,
     children: [
       jsx(Style, {}), jsx('style', { children: CHECKLIST_CSS }),
       jsxs('header', {
         className: 'huic-check-head',
-        children: [card.title ? jsx('h3', { className: 'huic-title', id: labelId, children: card.title }) : null, progress]
+        children: [
+          jsxs('div', { className: 'huic-check-top', children: [card.title ? jsx('h3', { className: 'huic-title', id: labelId, children: card.title }) : null, count] }),
+          progress
+        ]
       }),
       jsxs('div', {
-        className: 'huic-body', style: { paddingTop: 0 },
+        className: 'huic-body',
         children: [resumed ? jsx('p', { className: 'huic-check-resumed', role: 'status', children: t(lang, 'checklistResumed') }) : null,
           jsx('div', { role: 'group', className: 'huic-check-list', 'aria-labelledby': card.title ? labelId : undefined, children: groups })]
       }),
@@ -3503,30 +3550,28 @@ function ConfirmCard({ card, sessionId, display, lang }) {
 Object.assign(STRINGS.en, { keyRate: '[Enter] to send', keyRate10: '[Enter] to send', rateEcho: '{n} of {max}' })
 Object.assign(STRINGS.de, { keyRate: '[Enter] zum Senden', keyRate10: '[Enter] zum Senden', rateEcho: '{n} von {max}' })
 
+// Stars are the whole card: large, accent when chosen, grey outline when not (an unrated card must
+// not look half-rated). The number scale is a row of separate keys. The rating in words sits
+// beside the title.
 const RATING_CSS = `
-.huic[data-card-type="rating"] .huic-stars{display:grid;grid-template-columns:repeat(var(--huic-n),minmax(0,34px));gap:2px;max-width:100%;margin-left:-3px}
-.huic[data-card-type="rating"] .huic-star{appearance:none;display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:var(--huic-r-md);background:none;color:var(--huic-accent);cursor:pointer;transition:transform .12s var(--huic-ease)}
-.huic[data-card-type="rating"] .huic-star svg{display:block;width:82%;height:82%;fill:color-mix(in srgb,var(--huic-accent) 7%,transparent);stroke:color-mix(in srgb,var(--huic-accent) 55%,var(--ui-text-tertiary));stroke-width:1.4;stroke-linejoin:round;transition:fill .12s,stroke .12s}
-.huic[data-card-type="rating"] .huic-star-on svg{fill:var(--huic-accent);stroke:color-mix(in srgb,var(--huic-accent) 70%,var(--ui-text-primary))}
+.huic[data-card-type="rating"] .huic-rate{display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic[data-card-type="rating"] .huic-stars{display:grid;grid-template-columns:repeat(var(--huic-n),minmax(0,30px));gap:6px;max-width:100%}
+.huic[data-card-type="rating"] .huic-star{appearance:none;display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:var(--huic-r-md);background:none;cursor:pointer;transition:transform .1s var(--huic-ease)}
+.huic[data-card-type="rating"] .huic-star svg{display:block;width:100%;height:100%;fill:none;stroke:var(--huic-line-strong);stroke-width:1.4;stroke-linejoin:round;transition:fill .2s var(--huic-ease),stroke .2s var(--huic-ease)}
+.huic[data-card-type="rating"] .huic-star-on svg{fill:var(--huic-accent);stroke:var(--huic-accent)}
 .huic[data-card-type="rating"] .huic-star-pre svg{fill:color-mix(in srgb,var(--huic-accent) 40%,transparent);stroke:var(--huic-accent)}
-.huic[data-card-type="rating"] .huic-star:hover:not([disabled]){transform:scale(1.1)}
-.huic[data-card-type="rating"] .huic-star:focus-visible{outline-offset:0}
+.huic[data-card-type="rating"] .huic-star:active:not([disabled]){transform:scale(.92)}
 .huic[data-card-type="rating"] .huic-star[disabled]{cursor:default}
-.huic[data-card-type="rating"] .huic-star[disabled]:not(.huic-star-on) svg{fill:transparent;stroke:var(--huic-line-strong)}
-.huic[data-card-type="rating"] .huic-segs{display:flex;width:100%;border:1px solid var(--ui-stroke-secondary);border-radius:9px;overflow:hidden}
-.huic[data-card-type="rating"] .huic-segbtn{appearance:none;flex:1 1 0;min-width:0;padding:7px 0;border:0;border-right:1px solid var(--ui-stroke-tertiary);background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
-.huic[data-card-type="rating"] .huic-segbtn:last-child{border-right:0}
-.huic[data-card-type="rating"] .huic-segbtn:hover:not([disabled]):not([aria-checked="true"]){background:var(--ui-control-hover-background)}
-.huic[data-card-type="rating"] .huic-segbtn:focus-visible{outline-offset:-2px}
-.huic[data-card-type="rating"] .huic-segbtn[aria-checked="true"]{background:var(--huic-accent);color:var(--huic-on-accent,var(--ui-chat-surface-background,var(--ui-base,Canvas)));font-weight:600}
+.huic[data-card-type="rating"] .huic-segs{display:grid;grid-template-columns:repeat(var(--huic-n),minmax(0,1fr));gap:4px;width:100%}
+.huic[data-card-type="rating"] .huic-segbtn{appearance:none;min-width:0;height:34px;padding:0;border:0;border-radius:var(--huic-r-md);background:var(--huic-fill);color:inherit;font:inherit;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic[data-card-type="rating"] .huic-segbtn:hover:not([disabled]):not([aria-checked="true"]){background:var(--huic-fill-2)}
+.huic[data-card-type="rating"] .huic-segbtn[aria-checked="true"]{background:var(--huic-accent);color:var(--huic-on-accent);font-weight:600}
 .huic[data-card-type="rating"] .huic-segbtn[disabled]{cursor:default}
-.huic[data-card-type="rating"] .huic-rate-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 14px}
-.huic[data-card-type="rating"] .huic-rate-scale{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:100%}
-.huic[data-card-type="rating"] .huic-rate-scale.is-numbers{flex:1 1 100%}
-.huic[data-card-type="rating"] .huic-rate-ends{display:flex;justify-content:space-between;gap:12px;color:var(--ui-text-tertiary);font-size:12px;line-height:16px}
-.huic[data-card-type="rating"] .huic-stars+.huic-rate-ends{padding-right:3px}
-.huic[data-card-type="rating"] .huic-rate-echo{display:flex;align-items:center;min-height:34px;font-weight:600;font-variant-numeric:tabular-nums;animation:huic-fade .2s var(--huic-ease) both}
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="rating"] .huic-star:hover:not([disabled]){transform:none}}
+.huic[data-card-type="rating"] .huic-segbtn[disabled]:not([aria-checked="true"]){color:var(--huic-label-3)}
+.huic[data-card-type="rating"] .huic-rate-scale{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;align-self:flex-start}
+.huic[data-card-type="rating"] .huic-rate-scale.is-numbers{align-self:stretch}
+.huic[data-card-type="rating"] .huic-rate-ends{display:flex;justify-content:space-between;gap:12px;color:var(--huic-label-3);font-size:12px;line-height:16px}
+.huic[data-card-type="rating"] .huic-rate-echo{animation:huic-fade .2s var(--huic-ease) both}
 `
 
 const STAR_PATH = 'M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z'
@@ -3599,22 +3644,20 @@ function RatingCard({ card, sessionId, display, lang }) {
 
   return jsx(Shell, {
     card, display, labelId, title: card.question,
+    aside: echo ? jsx('span', { className: 'huic-rate-echo', children: echo }, echo) : undefined,
     children: jsxs('div', {
       onKeyDown,
-      style: { display: 'flex', flexDirection: 'column', gap: 8 },
+      className: 'huic-rate',
       children: [
         jsx('style', { children: RATING_CSS }),
         // The end labels sit under the first and last star; screen readers get "1 = …, 5 = …".
         jsxs('div', {
-          className: 'huic-rate-row',
-          children: [
-            jsxs('div', {
               className: cx('huic-rate-scale', numbers && 'is-numbers'),
               children: [
                 jsx('div', {
                   role: 'radiogroup', 'aria-labelledby': labelId, 'aria-describedby': ends ? endsId : undefined,
                   className: numbers ? 'huic-segs' : 'huic-stars',
-                  style: numbers ? undefined : { '--huic-n': scale },
+                  style: { '--huic-n': scale },
                   onMouseLeave: () => setHover(null),
                   children: Array.from({ length: scale }, (_, i) => star(i))
                 }),
@@ -3627,16 +3670,15 @@ function RatingCard({ card, sessionId, display, lang }) {
                   ]
                 }) : null
               ]
-            }),
-            jsx('span', { className: 'huic-rate-echo', children: echo }, echo ? 'on' : 'off')
-          ]
         }),
-        card.comment ? jsxs('label', {
+        // One optional field: its label is the placeholder and stays the accessible name. An
+        // answered card shows the comment only if one was sent.
+        card.comment && !(ans.locked && !(sent && sent.comment)) ? jsxs('label', {
           className: 'huic-field',
           children: [
-            jsx('span', { className: 'huic-label', children: t(lang, 'comment') }),
+            jsx('span', { className: 'huic-sr', children: t(lang, 'comment') }),
             jsx('textarea', {
-              className: 'huic-input', disabled: ans.locked, maxLength: 2000,
+              className: 'huic-input', disabled: ans.locked, maxLength: 2000, placeholder: t(lang, 'comment'),
               value: sent ? sent.comment || '' : comment, onChange: e => {
                 const next = limitText(e.target.value, 1000)
                 setComment(next)
@@ -3685,23 +3727,26 @@ function sliderParse(text) {
   return Number.isFinite(n) ? n : null
 }
 
+// One number, large, in rounded tabular figures with the unit small beside it, over a thin track
+// with a white knob (white in every theme, like the shadow under it: it is an object, not ink).
+// The figure is a text field: the footer hint says so, focus underlines it.
 const SLIDER_CSS = `
-.huic[data-card-type="slider"] .huic-slider-value{display:flex;justify-content:center;align-items:baseline;gap:6px;padding-top:4px}
-.huic[data-card-type="slider"] .huic-slider-num{appearance:textfield;-moz-appearance:textfield;min-width:3ch;max-width:100%;padding:0 2px 2px;border:0;border-bottom:1.5px dashed var(--ui-stroke-secondary);border-radius:0;background:transparent;color:inherit;font:inherit;font-size:28px;font-weight:600;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.huic[data-card-type="slider"] .huic-slider-value{display:flex;justify-content:center;align-items:baseline;gap:4px}
+.huic[data-card-type="slider"] .huic-slider-num{appearance:textfield;-moz-appearance:textfield;min-width:3ch;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:0 1.5px 0 transparent;color:inherit;font:inherit;font-family:var(--huic-round);font-size:34px;font-weight:600;line-height:40px;letter-spacing:.004em;text-align:center;font-variant-numeric:tabular-nums;cursor:text;transition:box-shadow .2s var(--huic-ease)}
 .huic[data-card-type="slider"] .huic-slider-num::-webkit-inner-spin-button,.huic[data-card-type="slider"] .huic-slider-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.huic[data-card-type="slider"] .huic-slider-num:hover:not(:disabled){border-bottom-color:var(--ui-text-tertiary)}
-.huic[data-card-type="slider"] .huic-slider-num:focus{outline:0;border-bottom:1.5px solid var(--huic-accent)}
-.huic[data-card-type="slider"] .huic-slider-num:disabled{border-bottom-color:transparent;opacity:1;-webkit-text-fill-color:currentColor}
-.huic[data-card-type="slider"] .huic-slider-unit{font-size:16px;font-weight:500;color:var(--ui-text-secondary)}
-.huic[data-card-type="slider"] .huic-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:12px 0 6px;padding:0;border-radius:999px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--ui-bg-quaternary) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
-.huic[data-card-type="slider"] .huic-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent);transition:transform .1s}
-.huic[data-card-type="slider"] .huic-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--huic-accent);border:3px solid var(--ui-chat-surface-background,var(--ui-base,Canvas));box-shadow:0 0 0 1px var(--huic-accent)}
+.huic[data-card-type="slider"] .huic-slider-num:hover:not(:disabled){box-shadow:0 1.5px 0 var(--huic-line-strong)}
+.huic[data-card-type="slider"] .huic-slider-num:focus{outline:0;box-shadow:0 1.5px 0 var(--huic-accent)}
+.huic[data-card-type="slider"] .huic-slider-num:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+.huic[data-card-type="slider"] .huic-slider-unit{font-size:17px;line-height:22px;font-weight:500;letter-spacing:-.02em;color:var(--huic-label-2)}
+.huic[data-card-type="slider"] .huic-slider-track{display:flex;flex-direction:column;gap:4px}
+.huic[data-card-type="slider"] .huic-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;margin:9px 0;padding:0;border-radius:2px;background:linear-gradient(to right,var(--huic-accent) var(--fill),var(--huic-fill-2) var(--fill));accent-color:var(--huic-accent);cursor:pointer}
+.huic[data-card-type="slider"] .huic-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08);transition:transform .1s var(--huic-ease)}
+.huic[data-card-type="slider"] .huic-range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgb(0 0 0 / .14),0 3px 8px rgb(0 0 0 / .16),0 0 0 .5px rgb(0 0 0 / .08)}
 .huic[data-card-type="slider"] .huic-range::-moz-range-track{background:transparent}
-.huic[data-card-type="slider"] .huic-range:hover:not(:disabled)::-webkit-slider-thumb{transform:scale(1.12)}
+.huic[data-card-type="slider"] .huic-range:active:not(:disabled)::-webkit-slider-thumb{transform:scale(1.08)}
 .huic[data-card-type="slider"] .huic-range:disabled{cursor:default}
-.huic[data-card-type="slider"] .huic-range:focus-visible{outline-offset:6px}
-.huic[data-card-type="slider"] .huic-slider-ends{display:flex;justify-content:space-between;gap:12px;margin:0}
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="slider"] .huic-range::-webkit-slider-thumb{transition:none}}
+.huic[data-card-type="slider"] .huic-range:focus-visible{outline-offset:10px}
+.huic[data-card-type="slider"] .huic-slider-ends{display:flex;justify-content:space-between;gap:12px;margin:0;color:var(--huic-label-3);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
 `
 
 function SliderCard({ card, sessionId, display, lang }) {
@@ -3749,7 +3794,7 @@ function SliderCard({ card, sessionId, display, lang }) {
             min: card.min, max: card.max, step: card.step || 1,
             value: ans.locked ? String(value) : (text ?? String(value)),
             disabled: ans.locked, 'aria-labelledby': labelId,
-            style: { width: `${Math.max(2, (text ?? String(value)).length) + 0.6}ch` },
+            style: { width: `${Math.max(2, (text ?? String(value)).length) + 0.2}ch` },
             onChange: e => { if (!ans.locked) setText(e.target.value) },
             onBlur: () => { if (!ans.locked) commit() },
             onKeyDown: e => {
@@ -3762,17 +3807,19 @@ function SliderCard({ card, sessionId, display, lang }) {
           card.unit ? jsx('span', { className: 'huic-slider-unit', children: card.unit }) : null
         ]
       }),
-      jsx('input', {
-        type: 'range', className: 'huic-range', min: card.min, max: card.max, step: card.step || 1, value: live,
-        disabled: ans.locked, 'aria-labelledby': labelId, 'aria-valuetext': valueText,
-        style: { '--fill': `${fill}%` },
-        onChange: change,
-        onKeyDown: e => { if (e.key === 'Enter' && ans.showActions) { e.preventDefault(); send(value) } }
-      }),
-      jsxs('div', {
-        className: 'huic-sub huic-slider-ends',
-        children: [jsx('span', { children: card.minLabel || withUnit(card.min) }), jsx('span', { style: { textAlign: 'right' }, children: card.maxLabel || withUnit(card.max) })]
-      })
+      jsxs('div', { className: 'huic-slider-track', children: [
+        jsx('input', {
+          type: 'range', className: 'huic-range', min: card.min, max: card.max, step: card.step || 1, value: live,
+          disabled: ans.locked, 'aria-labelledby': labelId, 'aria-valuetext': valueText,
+          style: { '--fill': `${fill}%` },
+          onChange: change,
+          onKeyDown: e => { if (e.key === 'Enter' && ans.showActions) { e.preventDefault(); send(value) } }
+        }),
+        jsxs('div', {
+          className: 'huic-slider-ends',
+          children: [jsx('span', { children: card.minLabel || withUnit(card.min) }), jsx('span', { style: { textAlign: 'right' }, children: card.maxLabel || withUnit(card.max) })]
+        })
+      ] })
     ],
     footer: ans.showActions ? jsx(Footer, {
       hint: t(lang, 'sliderHint'),
@@ -3839,27 +3886,33 @@ function scheduleDays(card, lang) {
   })
 }
 
+// Days are headings, slots are tiles. A free slot keeps its number in the tile's corner (bare
+// figure for "pick one", inside the checkbox for "pick several"); an unavailable slot is a
+// dashed ghost without a number, so the figures match what the digit keys count.
 const SCHEDULE_CSS = `
+.huic[data-card-type="schedule"] .huic-sched{display:flex;flex-direction:column;gap:var(--huic-gap)}
 .huic[data-card-type="schedule"] .huic-day{display:flex;flex-direction:column;gap:6px}
-.huic[data-card-type="schedule"] .huic-day+.huic-day{margin-top:4px}
-.huic[data-card-type="schedule"] .huic-day-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:4px 0 0;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-.huic[data-card-type="schedule"] .huic-day-head::after{content:"";flex:1 1 24px;align-self:center;height:1px;background:var(--huic-line)}
-.huic[data-card-type="schedule"] .huic-day-rel{color:var(--ui-text-primary)}
-.huic[data-card-type="schedule"] .huic-day-date{font-weight:500}
-.huic[data-card-type="schedule"] .huic-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.huic[data-card-type="schedule"] .huic-chip{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ui-stroke-tertiary);background:transparent;transition:background .12s,border-color .12s,box-shadow .12s}
-.huic[data-card-type="schedule"] .huic-chip:hover:not([disabled]){background:var(--ui-control-hover-background);border-color:var(--ui-stroke-secondary)}
-.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"]{border-color:var(--huic-accent);background:color-mix(in srgb,var(--huic-accent) 10%,transparent);box-shadow:0 0 0 1px var(--huic-accent)}
+.huic[data-card-type="schedule"] .huic-day-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+.huic[data-card-type="schedule"] .huic-day-date{font-weight:400}
+.huic[data-card-type="schedule"] .huic-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.huic[data-card-type="schedule"] .huic-chip{position:relative;display:flex;flex-direction:column;gap:1px;min-width:0;padding:9px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1.5px solid transparent;background:var(--huic-fill);transition:background .2s var(--huic-ease),border-color .2s var(--huic-ease)}
+.huic[data-card-type="schedule"] .huic-chip:hover:not([disabled]){background:var(--huic-fill-2)}
+.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"]{border-color:var(--huic-accent);background:var(--huic-accent-tint)}
 .huic[data-card-type="schedule"] .huic-chip[disabled]{cursor:default}
-.huic[data-card-type="schedule"] .huic-chip[disabled]:not([aria-checked="true"]){opacity:.45}
 .huic[data-card-type="schedule"] .huic-chip-time{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.huic[data-card-type="schedule"] .huic-chip-off .huic-chip-time{text-decoration:line-through}
-.huic[data-card-type="schedule"] .huic-chip-note{color:var(--ui-text-tertiary);font-size:12px;line-height:1.3}
-.huic[data-card-type="schedule"] .huic-chip-main{display:flex;align-items:center;gap:7px}
+.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"] .huic-chip-time{color:var(--huic-accent-ink)}
+.huic[data-card-type="schedule"] .huic-chip[disabled]:not([aria-checked="true"]) .huic-chip-time{font-weight:500;color:var(--huic-label-3)}
+.huic[data-card-type="schedule"] .huic-chip-off{background:transparent;border:1px dashed var(--huic-line);padding:9.5px 12.5px}
+.huic[data-card-type="schedule"] .huic-chip-off .huic-chip-note{color:var(--huic-label-3)}
+.huic[data-card-type="schedule"] .huic-chip-note{color:var(--huic-label-2);font-size:12px;line-height:16px}
+.huic[data-card-type="schedule"] .huic-chip-main{display:flex;align-items:center;gap:8px;padding-right:22px}
+.huic[data-card-type="schedule"] .huic-chip .huic-num{position:absolute;top:8px;right:10px}
+.huic[data-card-type="schedule"] .huic-chip .huic-num:not(.huic-num-multi){width:auto;height:20px;border:0;border-radius:0;background:none}
+.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"] .huic-num:not(.huic-num-multi){background:none;color:var(--huic-accent-ink)}
 `
 
 function SlotChip({ slot, card, lang, num, multiple, checked, disabled, tabIndex, refCb, onKeyDown, onToggle, index }) {
-  const note = [slot.label, slot.note].filter(Boolean).join(' · ')
+  const note = [slot.label, slot.note, slot.unavailable ? t(lang, 'unavailable') : ''].filter(Boolean).join(' · ')
   return jsxs('button', {
     type: 'button',
     role: multiple ? 'checkbox' : 'radio',
@@ -3871,12 +3924,11 @@ function SlotChip({ slot, card, lang, num, multiple, checked, disabled, tabIndex
       jsxs('span', {
         className: 'huic-chip-main',
         children: [
-          num ? jsx(NumBadge, { n: num, multiple }) : null,
-          jsx('span', { className: 'huic-chip-time', children: formatSlot(slot, card, lang, { withDay: false }) })
+          jsx('span', { className: 'huic-chip-time', children: formatSlot(slot, card, lang, { withDay: false }) }),
+          num ? jsx(NumBadge, { n: num, multiple }) : null
         ]
       }),
-      note ? jsx('span', { className: 'huic-chip-note', children: note }) : null,
-      slot.unavailable ? jsx('span', { className: 'huic-chip-note', children: t(lang, 'unavailable') }) : null
+      note ? jsx('span', { className: 'huic-chip-note', children: note }) : null
     ]
   })
 }
@@ -3916,7 +3968,7 @@ function ScheduleCard({ card, sessionId, display, lang }) {
       role: card.multiple ? 'group' : 'radiogroup',
       'aria-labelledby': card.title ? labelId : undefined, 'aria-label': card.title ? undefined : t(lang, 'pick'),
       onKeyDown: ans.showActions ? keyed : undefined,
-      style: { display: 'flex', flexDirection: 'column', gap: 8 },
+      className: 'huic-sched',
       children: [
         jsx('style', { children: KEYS_CSS + SCHEDULE_CSS }),
         ...groups.map(group => jsxs('div', {
@@ -3951,10 +4003,8 @@ function ScheduleCard({ card, sessionId, display, lang }) {
     }),
     footer: ans.showActions ? jsx(Footer, {
       keys: available.length ? t(lang, card.multiple ? 'keyToggle' : 'keyChoose', { keys: keyRange(available.length) }) : undefined,
-      children: jsxs('span', { className: 'huic-foot-group', children: [
-        card.noneLabel ? jsx(Btn, { variant: 'ghost', onClick: () => ans.submit({ none: true }), children: card.noneLabel }) : null,
-        jsx(Btn, { variant: 'primary', disabled: !selected.length, onClick: send, children: t(lang, 'send') })
-      ] })
+      lead: card.noneLabel ? jsx(Btn, { variant: 'ghost', onClick: () => ans.submit({ none: true }), children: card.noneLabel }) : null,
+      children: jsx(Btn, { variant: 'primary', disabled: !selected.length, onClick: send, children: t(lang, 'send') })
     }) : null,
     after: ans.status
   })
@@ -3972,44 +4022,31 @@ Object.assign(STRINGS.de, {
   stepsSentStuck: 'Gesendet: komme bei Schritt {n} nicht weiter'
 })
 
-// A calm guide: one connected track (the progress bar is its line), the current step as
-// an eyebrow + title, content that fades in per step, Next carries an arrow.
+// The step is the content. The map of steps is a segmented bar whose segments are still the
+// buttons to go back (a 4 px bar inside a 20 px target); "Step 1 of 3" sits beside the title.
 const STEPS_CSS = `
-.huic[data-card-type="steps"] .huic-steps-track{--dot:26px;position:relative;margin:0 0 4px}
-.huic[data-card-type="steps"] .huic-steps-track>.huic-progress{position:absolute;left:calc(var(--dot) / 2);right:calc(var(--dot) / 2);top:calc(var(--dot) / 2 - 1px);height:2px}
-.huic[data-card-type="steps"] .huic-steps-map{position:relative;display:flex;justify-content:space-between;gap:4px;margin:0;padding:0;list-style:none}
-.huic[data-card-type="steps"] .huic-steps-map li{display:block;padding:0;margin:0}
-.huic[data-card-type="steps"] .huic-steps-dot{position:relative;display:grid;place-items:center;width:var(--dot);height:var(--dot);padding:0;border:1px solid var(--huic-line-strong);border-radius:999px;background:var(--ui-chat-surface-background,var(--ui-base));color:var(--ui-text-tertiary);font:inherit;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
-.huic[data-card-type="steps"] .huic-steps-dot:hover:not(:disabled){border-color:var(--huic-accent);color:var(--ui-text-primary)}
-.huic[data-card-type="steps"] .huic-steps-dot[aria-current="step"]{background:var(--huic-accent);border-color:var(--huic-accent);color:var(--huic-on-accent);font-weight:600;box-shadow:0 0 0 4px color-mix(in srgb,var(--huic-accent) 16%,transparent)}
+.huic[data-card-type="steps"] .huic-steps-track{position:relative;margin:-8px 0}
+.huic[data-card-type="steps"] .huic-steps-map{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.huic[data-card-type="steps"] .huic-steps-map li{display:block;flex:1 1 0;min-width:0;padding:0;margin:0}
+.huic[data-card-type="steps"] .huic-steps-dot{display:block;width:100%;height:20px;padding:8px 0;border:0;border-radius:4px;background:var(--huic-fill-2);background-clip:content-box;color:transparent;font-size:0;cursor:pointer;transition:background-color .2s var(--huic-ease)}
+.huic[data-card-type="steps"] .huic-steps-dot:hover:not(:disabled){background-color:var(--huic-accent)}
+.huic[data-card-type="steps"] .huic-steps-dot.huic-steps-done{background-color:color-mix(in srgb,var(--huic-accent) 45%,transparent)}
+.huic[data-card-type="steps"] .huic-steps-dot[aria-current="step"]{background-color:var(--huic-accent)}
 .huic[data-card-type="steps"] .huic-steps-dot:disabled{cursor:default}
-.huic[data-card-type="steps"] .huic-steps-dot.huic-steps-done{border-color:color-mix(in srgb,var(--huic-accent) 45%,var(--huic-line));color:var(--huic-accent);background:color-mix(in srgb,var(--huic-accent) 10%,var(--ui-chat-surface-background,var(--ui-base)));font-size:0}
-.huic[data-card-type="steps"] .huic-steps-done::before{content:"";width:8px;height:4px;border-left:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:translate(0,-1px) rotate(-45deg)}
-.huic[data-card-type="steps"] .huic-steps-content{display:flex;flex-direction:column;gap:8px;animation:huic-fade .28s var(--huic-ease) both}
-.huic[data-card-type="steps"] .huic-steps-content>.huic-code-block,.huic[data-card-type="steps"] .huic-steps-content>.huic-img{margin-top:4px}
-.huic[data-card-type="steps"] .huic-steps-title{margin:-6px 0 0;font-size:15px;line-height:22px;font-weight:600;letter-spacing:-.01em;outline:none}
-.huic[data-card-type="steps"] .huic-steps-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ui-text-secondary);line-height:1.6}
-.huic[data-card-type="steps"] .huic-steps-left{margin-right:auto;min-width:0}
-.huic[data-card-type="steps"] .huic-steps-left .huic-ico{font-size:16px;stroke-width:1.4}
+.huic[data-card-type="steps"] .huic-steps-content{display:flex;flex-direction:column;gap:var(--huic-gap);animation:huic-fade .35s var(--huic-ease) both}
+.huic[data-card-type="steps"] .huic-steps-text{display:flex;flex-direction:column;gap:4px}
+.huic[data-card-type="steps"] .huic-steps-title{outline:none}
+.huic[data-card-type="steps"] .huic-steps-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--huic-label-2)}
 .huic[data-card-type="steps"] .huic-steps-nav{display:flex;gap:8px;align-items:center;margin-left:auto}
-.huic[data-card-type="steps"] .huic-steps-next::after{content:"→";transition:transform .15s var(--huic-ease)}
-.huic[data-card-type="steps"] .huic-steps-next:hover::after{transform:translateX(2px)}
-.huic[data-card-type="steps"] .huic-steps-report{scroll-margin:16px 0 120px;padding:12px var(--huic-pad);border-top:1px solid var(--huic-line);background:color-mix(in srgb,var(--ui-orange,var(--huic-accent)) 5%,transparent);box-shadow:inset 3px 0 0 var(--ui-orange,var(--huic-accent));display:flex;flex-direction:column;gap:8px;animation:huic-fade .2s var(--huic-ease) both}
+.huic[data-card-type="steps"] .huic-steps-report{scroll-margin:16px 0 120px;padding:12px var(--huic-pad) var(--huic-pad);border-top:1px solid var(--huic-line);display:flex;flex-direction:column;gap:10px;animation:huic-fade .2s var(--huic-ease) both}
 .huic[data-card-type="steps"] .huic-steps-report-actions{display:flex;justify-content:flex-end;gap:8px}
-.huic[data-card-type="steps"] .huic-steps-sent{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto;padding:3px 12px 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--huic-accent) 12%,transparent);font-size:12.5px;line-height:18px;animation:huic-pop .3s var(--huic-ease) both}
-.huic[data-card-type="steps"] .huic-steps-sent>i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--huic-accent);color:var(--huic-on-accent);font-size:12px}
-.huic[data-card-type="steps"] .huic-steps-sent>i .huic-ico{stroke-width:2.2}
+.huic[data-card-type="steps"] .huic-steps-sent{display:flex;align-items:flex-start;gap:8px;min-width:0;margin-right:auto;font-size:13px;line-height:18px}
+.huic[data-card-type="steps"] .huic-steps-sent>i{flex:none;display:grid;place-items:center;width:18px;height:18px;color:var(--huic-label-3);font-size:16px}
 .huic[data-card-type="steps"] .huic-steps-sent b{font-weight:600}
-.huic[data-card-type="steps"] .huic-steps-sent q{color:var(--ui-text-secondary);quotes:"“" "”";overflow-wrap:anywhere}
-.huic[data-card-type="steps"] .huic-steps-sent.is-stuck{background:color-mix(in srgb,var(--ui-orange,var(--huic-accent)) 12%,transparent);border-radius:var(--huic-r-md);padding:5px 12px 5px 5px;align-items:flex-start}
-.huic[data-card-type="steps"] .huic-steps-sent.is-stuck>i{background:var(--ui-orange,var(--huic-accent));color:${huicOnColor('var(--ui-orange, var(--huic-accent))')}}
-.huic[data-card-type="steps"] .huic-steps-sent-text{display:flex;flex-direction:column;min-width:0;padding-top:2px}
-@container (max-width: 440px){
- .huic[data-card-type="steps"] .huic-steps-track{--dot:22px}
- .huic-steps-frame[data-many] .huic-steps-map{gap:2px}
- .huic[data-card-type="steps"] .huic-steps-left .huic-btn{padding-inline:8px}
-}
-@container (max-width: 340px){.huic-steps-frame[data-many] .huic-steps-track{--dot:18px}.huic-steps-frame[data-many] .huic-steps-dot{font-size:9.5px}}
+.huic[data-card-type="steps"] .huic-steps-sent q{color:var(--huic-label-2);quotes:"“" "”";overflow-wrap:anywhere}
+.huic[data-card-type="steps"] .huic-steps-sent-text{display:flex;flex-direction:column;min-width:0}
+@container (max-width: 440px){.huic-steps-frame[data-many] .huic-steps-map{gap:2px}}
+@media (pointer: coarse){.huic[data-card-type="steps"] .huic-steps-track{margin:-20px 0}.huic[data-card-type="steps"] .huic-steps-dot{height:44px;padding:20px 0}}
 `
 
 function StepsCard({ card, sessionId, display, lang }) {
@@ -4066,11 +4103,12 @@ function StepsCard({ card, sessionId, display, lang }) {
       ] })
   return jsx('div', { onKeyDown: navigate, 'data-many': card.steps.length > 8 ? '' : undefined, className: 'huic-steps-frame', children: jsx(Shell, {
     card, display, labelId, title: card.title,
+    [card.title ? 'aside' : 'subtitle']: progressText,
     children: [
       jsx('style', { children: STEPS_CSS }),
       jsxs('div', { className: 'huic-steps-track', children: [
         jsx('div', {
-          className: 'huic-progress', role: 'progressbar', 'aria-label': progressText,
+          className: 'huic-sr', role: 'progressbar', 'aria-label': progressText,
           'aria-valuemin': 0, 'aria-valuemax': card.steps.length, 'aria-valuenow': index + 1,
           children: jsx('span', { style: { width: `${(index / (card.steps.length - 1)) * 100}%` } })
         }),
@@ -4085,16 +4123,17 @@ function StepsCard({ card, sessionId, display, lang }) {
         ) })
       ] }),
       jsxs('div', { className: 'huic-steps-content', children: [
-        jsx('span', { className: 'huic-eyebrow', children: progressText }),
-        jsx('h4', { ref: headingRef, tabIndex: -1, className: 'huic-title huic-steps-title', children: step.title }),
-        step.body ? jsx('p', { className: 'huic-steps-body', children: step.body }) : null,
+        jsxs('div', { className: 'huic-steps-text', children: [
+          jsx('h4', { ref: headingRef, tabIndex: -1, className: 'huic-step-title huic-steps-title', children: step.title }),
+          step.body ? jsx('p', { className: 'huic-steps-body', children: step.body }) : null
+        ] }),
         step.command ? jsx(CodeBlock, { code: step.command, lang, prompt: true }) : null,
         step.image ? jsx(CardImage, { src: step.image }, index) : null
       ] }, index)
     ],
     footer: canNavigate ? (reporting && ans.showActions
       ? jsxs('div', { className: 'huic-steps-report', children: [
-          jsxs('label', { htmlFor: noteId, className: 'huic-label', children: [t(lang, 'stepsWhatHappened'), ' ', jsx('span', { className: 'huic-req', children: `(${t(lang, 'stepsOptional')})` })] }),
+          jsxs('label', { htmlFor: noteId, className: 'huic-label', children: [t(lang, 'stepsWhatHappened'), ' ', jsx('span', { className: 'huic-req', children: t(lang, 'stepsOptional') })] }),
           jsx('input', {
             id: noteId, ref: noteRef, className: 'huic-input', type: 'text', value: note, maxLength: 600,
             placeholder: t(lang, 'stepsNotePlaceholder'), onChange: e => setNote(limitText(e.target.value, 300)),
@@ -4105,13 +4144,14 @@ function StepsCard({ card, sessionId, display, lang }) {
             }
           }),
           jsxs('div', { className: 'huic-steps-report-actions', children: [
-            jsx(Btn, { variant: 'ghost', onClick: () => setReporting(false), children: t(lang, 'cancel') }),
+            jsx(Btn, { onClick: () => setReporting(false), children: t(lang, 'cancel') }),
             jsx(Btn, { variant: 'primary', onClick: sendStuck, children: t(lang, 'send') })
           ] })
         ] })
-      : jsx(Footer, { children: jsxs(Fragment, { children: [
+      : jsx(Footer, {
+          lead: ans.showActions ? jsx(Btn, { ref: stuckRef, label: t(lang, 'stuck'), variant: 'ghost', onClick: () => setReporting(true), children: jsxs(Fragment, { children: [jsx(Icon, { name: 'help' }), t(lang, 'stuck')] }) }) : null,
+          children: jsxs(Fragment, { children: [
           sentReceipt,
-          ans.showActions ? jsx('span', { className: 'huic-steps-left', children: jsx(Btn, { ref: stuckRef, label: t(lang, 'stuck'), variant: 'ghost', onClick: () => setReporting(true), children: jsxs(Fragment, { children: [jsx(Icon, { name: 'help' }), t(lang, 'stuck')] }) }) }) : null,
           jsxs('div', { className: 'huic-steps-nav', children: [
             index > 0 ? jsx(Btn, { onClick: () => move(index - 1), children: t(lang, 'back') }) : null,
             index === card.steps.length - 1
@@ -4146,35 +4186,32 @@ Object.assign(STRINGS.de, {
 
 const QUIZ_CSS = `
 .huic[data-card-type="quiz"] h4[tabindex="-1"]:focus{outline:0}
-.huic[data-card-type="quiz"] .huic-qsegs{display:flex;gap:4px;margin:2px 0 6px}
-.huic[data-card-type="quiz"] .huic-qseg{flex:1 1 0;height:4px;border-radius:999px;background:var(--huic-line-strong);transition:background .2s var(--huic-ease)}
+.huic[data-card-type="quiz"] .huic-quiz{display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic[data-card-type="quiz"] .huic-qsegs{display:flex;gap:4px}
+.huic[data-card-type="quiz"] .huic-qseg{flex:1 1 0;height:4px;border-radius:2px;background:var(--huic-fill-2);transition:background .2s var(--huic-ease)}
 .huic[data-card-type="quiz"] .huic-qseg-cur{background:var(--huic-accent)}
-.huic[data-card-type="quiz"] .huic-qseg-ok{background:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-qseg-bad{background:var(--ui-red,var(--ui-text-tertiary))}
-.huic[data-card-type="quiz"] .huic-opt-correct{border-color:var(--ui-green,var(--huic-accent));background:color-mix(in srgb,var(--ui-green,var(--huic-accent)) 14%,transparent)}
-.huic[data-card-type="quiz"] .huic-opt-wrong{border-color:var(--ui-red,var(--ui-text-tertiary));background:color-mix(in srgb,var(--ui-red,var(--ui-text-tertiary)) 12%,transparent)}
-.huic[data-card-type="quiz"] .huic-num-state .huic-ico{width:11px;height:11px;stroke-width:2.2}
-.huic[data-card-type="quiz"] .huic-opt-correct .huic-num-state{background:var(--ui-green,var(--huic-accent));border-color:var(--ui-green,var(--huic-accent));color:${huicOnColor('var(--ui-green, var(--huic-accent))')}}
-.huic[data-card-type="quiz"] .huic-opt-wrong .huic-num-state{background:var(--ui-red,var(--ui-text-tertiary));border-color:var(--ui-red,var(--ui-text-tertiary));color:${huicOnColor('var(--ui-red, var(--ui-text-tertiary))')}}
+.huic[data-card-type="quiz"] .huic-qseg-ok{background:var(--huic-green)}
+.huic[data-card-type="quiz"] .huic-qseg-bad{background:var(--huic-red)}
+.huic[data-card-type="quiz"] .huic-opt-correct{background:color-mix(in srgb,var(--huic-green) 13%,transparent)}
+.huic[data-card-type="quiz"] .huic-opt-wrong{background:color-mix(in srgb,var(--huic-red) 11%,transparent)}
+.huic[data-card-type="quiz"] .huic-opt-correct .huic-opt-label{font-weight:600}
+.huic[data-card-type="quiz"] .huic-num-state .huic-ico,.huic[data-card-type="quiz"] .huic-review-mark .huic-ico{width:12px;height:12px;stroke-width:2.4}
+.huic[data-card-type="quiz"] .huic-opt-correct .huic-num-state,.huic[data-card-type="quiz"] .huic-review-ok .huic-review-mark{background:var(--huic-green);border-color:var(--huic-green);color:var(--huic-on-green,#fff)}
+.huic[data-card-type="quiz"] .huic-opt-wrong .huic-num-state,.huic[data-card-type="quiz"] .huic-review-bad .huic-review-mark{background:var(--huic-red);border-color:var(--huic-red);color:var(--huic-on-red,#fff)}
 .huic[data-card-type="quiz"] .huic-quiz-done .huic-opt{cursor:default}
-.huic[data-card-type="quiz"] .huic-quiz-done .huic-opt:not(.huic-opt-correct):not(.huic-opt-wrong){opacity:.6}
+.huic[data-card-type="quiz"] .huic-quiz-done .huic-opt:not(.huic-opt-correct):not(.huic-opt-wrong){color:var(--huic-label-3)}
 .huic[data-card-type="quiz"] .huic-quiz-done .huic-opt:not(.huic-opt-correct):not(.huic-opt-wrong):hover{background:transparent}
-.huic[data-card-type="quiz"] .huic-callout{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:9px;background:var(--ui-bg-quaternary);border-left:3px solid var(--ui-text-tertiary)}
-.huic[data-card-type="quiz"] .huic-callout-ok{border-left-color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-callout-bad{border-left-color:var(--ui-red,var(--ui-text-tertiary))}
-.huic[data-card-type="quiz"] .huic-callout b{display:flex;align-items:center;gap:6px}
-.huic[data-card-type="quiz"] .huic-callout b .huic-ico{stroke-width:2}
-.huic[data-card-type="quiz"] .huic-callout-ok b .huic-ico{color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-callout-bad b .huic-ico{color:var(--ui-red,var(--ui-text-primary))}
-.huic[data-card-type="quiz"] .huic-callout p{margin:0;color:var(--ui-text-secondary)}
-.huic[data-card-type="quiz"] .huic-score{display:flex;align-items:baseline;gap:8px;margin:2px 0 0}
-.huic[data-card-type="quiz"] .huic-score-big{font-size:30px;font-weight:700;line-height:1.1;color:var(--huic-accent-ink);font-variant-numeric:tabular-nums}
-.huic[data-card-type="quiz"] .huic-review{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
-.huic[data-card-type="quiz"] .huic-review li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:9px;border:1px solid var(--ui-stroke-tertiary)}
-.huic[data-card-type="quiz"] .huic-review-mark{flex:none;display:grid;place-items:center;width:18px;height:20px;font-size:14px}
-.huic[data-card-type="quiz"] .huic-review-mark .huic-ico{stroke-width:2}
-.huic[data-card-type="quiz"] .huic-review-ok .huic-review-mark{color:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="quiz"] .huic-review-bad .huic-review-mark{color:var(--ui-red,var(--ui-text-primary))}
+.huic[data-card-type="quiz"] .huic-quiz-done .huic-opt[aria-checked="true"]:not(.huic-opt-correct):not(.huic-opt-wrong){background:transparent}
+.huic[data-card-type="quiz"] .huic-callout{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:18px}
+.huic[data-card-type="quiz"] .huic-callout b{font-weight:600}
+.huic[data-card-type="quiz"] .huic-callout p{margin:0;color:var(--huic-label-2)}
+.huic[data-card-type="quiz"] .huic-score{display:flex;align-items:baseline;gap:6px;margin:0}
+.huic[data-card-type="quiz"] .huic-score-big{font-family:var(--huic-round);font-size:34px;font-weight:600;line-height:40px;letter-spacing:.004em;font-variant-numeric:tabular-nums}
+.huic[data-card-type="quiz"] .huic-score .huic-title{font-size:17px;line-height:22px;font-weight:500;letter-spacing:-.02em;color:var(--huic-label-2)}
+.huic[data-card-type="quiz"] .huic-review{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-radius:var(--huic-r-group);background:var(--huic-fill);overflow:hidden}
+.huic[data-card-type="quiz"] .huic-review li{position:relative;display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px}
+.huic[data-card-type="quiz"] .huic-review li+li::before{content:"";position:absolute;top:0;right:0;left:42px;border-top:1px solid var(--huic-line)}
+.huic[data-card-type="quiz"] .huic-review-mark{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%}
 `
 
 function QuizCard({ card, sessionId, display, lang }) {
@@ -4282,11 +4319,10 @@ function QuizCard({ card, sessionId, display, lang }) {
     ]
   } else {
     body = [
-      jsx('h4', { id: questionId, ref: headingRef, tabIndex: -1, className: 'huic-title', children: q.question }),
+      jsx('h4', { id: questionId, ref: headingRef, tabIndex: -1, className: 'huic-step-title', children: q.question }),
       jsx('div', {
         role: 'radiogroup', 'aria-labelledby': questionId,
-        className: done ? 'huic-quiz-done' : undefined,
-        style: { display: 'flex', flexDirection: 'column', gap: 6 },
+        className: cx('huic-list huic-list-lead', done && 'huic-quiz-done'),
         children: q.options.map((option, i) => jsx(OptionTile, {
           option: { label: option }, index: i, num: i < 9 ? i + 1 : undefined,
           checked: chosen[index] === i, multiple: false,
@@ -4300,7 +4336,8 @@ function QuizCard({ card, sessionId, display, lang }) {
       done ? jsxs('div', {
         role: 'status', className: cx('huic-callout', isRight(index) ? 'huic-callout-ok' : 'huic-callout-bad'),
         children: [
-          jsxs('b', { children: [jsx(Icon, { name: isRight(index) ? 'check' : 'cross' }), t(lang, isRight(index) ? 'correct' : 'wrong')] }),
+          // The verdict in words; the tick and cross are on the rows.
+          jsx('b', { children: t(lang, isRight(index) ? 'correct' : 'wrong') }),
           q.explanation ? jsx('p', { children: q.explanation }) : null
         ]
       }) : null
@@ -4310,10 +4347,11 @@ function QuizCard({ card, sessionId, display, lang }) {
   const hintKey = inResult ? 'keySend' : done ? 'keyNext' : 'keyCheck'
   return jsx(Shell, {
     card, display, labelId, title: card.title,
-    subtitle: inResult ? t(lang, 'quizResult') : t(lang, 'questionOf', { n: index + 1, total }),
+    // Position beside the title; without a title it is the header's only line.
+    [card.title ? 'aside' : 'subtitle']: inResult ? t(lang, 'quizResult') : t(lang, 'questionOf', { n: index + 1, total }),
     children: jsxs('div', {
       onKeyDown: ans.showActions ? onKeyDown : undefined,
-      style: { display: 'flex', flexDirection: 'column', gap: 8 },
+      className: 'huic-quiz',
       children: [jsx('style', { children: KEYS_CSS + QUIZ_CSS }), bar, ...body]
     }),
     footer: ans.showActions ? jsx(Footer, {

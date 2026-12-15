@@ -51,27 +51,33 @@ function scheduleDays(card, lang) {
   })
 }
 
+// Days are headings, slots are tiles. A free slot keeps its number in the tile's corner (bare
+// figure for "pick one", inside the checkbox for "pick several"); an unavailable slot is a
+// dashed ghost without a number, so the figures match what the digit keys count.
 const SCHEDULE_CSS = `
+.huic[data-card-type="schedule"] .huic-sched{display:flex;flex-direction:column;gap:var(--huic-gap)}
 .huic[data-card-type="schedule"] .huic-day{display:flex;flex-direction:column;gap:6px}
-.huic[data-card-type="schedule"] .huic-day+.huic-day{margin-top:4px}
-.huic[data-card-type="schedule"] .huic-day-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:4px 0 0;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-text-tertiary)}
-.huic[data-card-type="schedule"] .huic-day-head::after{content:"";flex:1 1 24px;align-self:center;height:1px;background:var(--huic-line)}
-.huic[data-card-type="schedule"] .huic-day-rel{color:var(--ui-text-primary)}
-.huic[data-card-type="schedule"] .huic-day-date{font-weight:500}
-.huic[data-card-type="schedule"] .huic-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.huic[data-card-type="schedule"] .huic-chip{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ui-stroke-tertiary);background:transparent;transition:background .12s,border-color .12s,box-shadow .12s}
-.huic[data-card-type="schedule"] .huic-chip:hover:not([disabled]){background:var(--ui-control-hover-background);border-color:var(--ui-stroke-secondary)}
-.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"]{border-color:var(--huic-accent);background:color-mix(in srgb,var(--huic-accent) 10%,transparent);box-shadow:0 0 0 1px var(--huic-accent)}
+.huic[data-card-type="schedule"] .huic-day-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0;font-size:13px;line-height:18px;font-weight:600;color:var(--huic-label-2)}
+.huic[data-card-type="schedule"] .huic-day-date{font-weight:400}
+.huic[data-card-type="schedule"] .huic-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.huic[data-card-type="schedule"] .huic-chip{position:relative;display:flex;flex-direction:column;gap:1px;min-width:0;padding:9px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1.5px solid transparent;background:var(--huic-fill);transition:background .2s var(--huic-ease),border-color .2s var(--huic-ease)}
+.huic[data-card-type="schedule"] .huic-chip:hover:not([disabled]){background:var(--huic-fill-2)}
+.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"]{border-color:var(--huic-accent);background:var(--huic-accent-tint)}
 .huic[data-card-type="schedule"] .huic-chip[disabled]{cursor:default}
-.huic[data-card-type="schedule"] .huic-chip[disabled]:not([aria-checked="true"]){opacity:.45}
 .huic[data-card-type="schedule"] .huic-chip-time{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.huic[data-card-type="schedule"] .huic-chip-off .huic-chip-time{text-decoration:line-through}
-.huic[data-card-type="schedule"] .huic-chip-note{color:var(--ui-text-tertiary);font-size:12px;line-height:1.3}
-.huic[data-card-type="schedule"] .huic-chip-main{display:flex;align-items:center;gap:7px}
+.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"] .huic-chip-time{color:var(--huic-accent-ink)}
+.huic[data-card-type="schedule"] .huic-chip[disabled]:not([aria-checked="true"]) .huic-chip-time{font-weight:500;color:var(--huic-label-3)}
+.huic[data-card-type="schedule"] .huic-chip-off{background:transparent;border:1px dashed var(--huic-line);padding:9.5px 12.5px}
+.huic[data-card-type="schedule"] .huic-chip-off .huic-chip-note{color:var(--huic-label-3)}
+.huic[data-card-type="schedule"] .huic-chip-note{color:var(--huic-label-2);font-size:12px;line-height:16px}
+.huic[data-card-type="schedule"] .huic-chip-main{display:flex;align-items:center;gap:8px;padding-right:22px}
+.huic[data-card-type="schedule"] .huic-chip .huic-num{position:absolute;top:8px;right:10px}
+.huic[data-card-type="schedule"] .huic-chip .huic-num:not(.huic-num-multi){width:auto;height:20px;border:0;border-radius:0;background:none}
+.huic[data-card-type="schedule"] .huic-chip[aria-checked="true"] .huic-num:not(.huic-num-multi){background:none;color:var(--huic-accent-ink)}
 `
 
 function SlotChip({ slot, card, lang, num, multiple, checked, disabled, tabIndex, refCb, onKeyDown, onToggle, index }) {
-  const note = [slot.label, slot.note].filter(Boolean).join(' · ')
+  const note = [slot.label, slot.note, slot.unavailable ? t(lang, 'unavailable') : ''].filter(Boolean).join(' · ')
   return jsxs('button', {
     type: 'button',
     role: multiple ? 'checkbox' : 'radio',
@@ -83,12 +89,11 @@ function SlotChip({ slot, card, lang, num, multiple, checked, disabled, tabIndex
       jsxs('span', {
         className: 'huic-chip-main',
         children: [
-          num ? jsx(NumBadge, { n: num, multiple }) : null,
-          jsx('span', { className: 'huic-chip-time', children: formatSlot(slot, card, lang, { withDay: false }) })
+          jsx('span', { className: 'huic-chip-time', children: formatSlot(slot, card, lang, { withDay: false }) }),
+          num ? jsx(NumBadge, { n: num, multiple }) : null
         ]
       }),
-      note ? jsx('span', { className: 'huic-chip-note', children: note }) : null,
-      slot.unavailable ? jsx('span', { className: 'huic-chip-note', children: t(lang, 'unavailable') }) : null
+      note ? jsx('span', { className: 'huic-chip-note', children: note }) : null
     ]
   })
 }
@@ -128,7 +133,7 @@ function ScheduleCard({ card, sessionId, display, lang }) {
       role: card.multiple ? 'group' : 'radiogroup',
       'aria-labelledby': card.title ? labelId : undefined, 'aria-label': card.title ? undefined : t(lang, 'pick'),
       onKeyDown: ans.showActions ? keyed : undefined,
-      style: { display: 'flex', flexDirection: 'column', gap: 8 },
+      className: 'huic-sched',
       children: [
         jsx('style', { children: KEYS_CSS + SCHEDULE_CSS }),
         ...groups.map(group => jsxs('div', {
@@ -163,10 +168,8 @@ function ScheduleCard({ card, sessionId, display, lang }) {
     }),
     footer: ans.showActions ? jsx(Footer, {
       keys: available.length ? t(lang, card.multiple ? 'keyToggle' : 'keyChoose', { keys: keyRange(available.length) }) : undefined,
-      children: jsxs('span', { className: 'huic-foot-group', children: [
-        card.noneLabel ? jsx(Btn, { variant: 'ghost', onClick: () => ans.submit({ none: true }), children: card.noneLabel }) : null,
-        jsx(Btn, { variant: 'primary', disabled: !selected.length, onClick: send, children: t(lang, 'send') })
-      ] })
+      lead: card.noneLabel ? jsx(Btn, { variant: 'ghost', onClick: () => ans.submit({ none: true }), children: card.noneLabel }) : null,
+      children: jsx(Btn, { variant: 'primary', disabled: !selected.length, onClick: send, children: t(lang, 'send') })
     }) : null,
     after: ans.status
   })

@@ -134,7 +134,7 @@ test('steps: optional stuck note is passed intact as answer.note without navigat
   const { container } = await render(t, steps, { registration })
   await click(buttonByText(container, 'Next'))
   const stuck = buttonByText(container, 'Stuck here')
-  assert.ok(stuck.closest('.huic-steps-left'))
+  assert.ok(stuck.closest('.huic-foot-lead'), 'the side path sits at the footer\'s left edge, away from Next')
   await click(stuck)
   const input = container.querySelector('input')
   assert.ok((document.activeElement) === (input))
