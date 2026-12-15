@@ -67,77 +67,57 @@ Object.assign(STRINGS.de, {
 
 const REVIEW_NOTE_MAX = 200
 
+// An inbox: each item is a message row (title, then detail and tag on one quiet line, then the
+// text). Keep or drop is a two-part control at the right edge; a dropped item fades back but
+// stays readable. The counts sit in the footer, next to the button they affect.
 const REVIEW_CSS = `
-.huic[data-card-type="review"] .huic-rev-pending{flex:1;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--huic-accent) 8%,transparent)}
-.huic[data-card-type="review"] .huic-rev-pending span{flex:1}
-.huic[data-card-type="review"] .huic-btn-danger-outline{color:var(--ui-orange,var(--ui-yellow,var(--huic-accent)));box-shadow:inset 0 0 0 1px currentColor}
-
-.huic[data-card-type="review"]>.huic-pin-head{padding:var(--huic-pad) var(--huic-pad) 10px;background:inherit;border-radius:11px 11px 0 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--ui-stroke-tertiary)}
-.huic[data-card-type="review"].huic-pinned>.huic-pin-head{position:sticky;top:0;z-index:3;box-shadow:0 10px 14px -14px var(--ui-text-primary)}
-.huic[data-card-type="review"] .huic-rev-tally{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.huic[data-card-type="review"] .huic-rev-bar{display:flex;flex:1 1 140px;height:6px;border-radius:999px;overflow:hidden;background:var(--ui-bg-quaternary)}
-.huic[data-card-type="review"] .huic-rev-bar>span{display:block;height:100%;transition:width .2s}
-.huic[data-card-type="review"] .huic-rev-bar>.is-keep{background:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="review"] .huic-rev-bar>.is-drop{background:var(--ui-red,var(--ui-text-secondary))}
-.huic[data-card-type="review"] .huic-rev-counts{display:flex;gap:10px;font-size:12px;color:var(--ui-text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
-.huic[data-card-type="review"] .huic-rev-counts b{font-weight:600;color:var(--ui-text-primary)}
-.huic[data-card-type="review"] .huic-rev-counts>span{display:inline-flex;align-items:center;gap:4px}
-.huic[data-card-type="review"] .huic-rev-counts i{margin-right:1px}
-.huic[data-card-type="review"] .huic-rev-counts i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;font-style:normal}
-.huic[data-card-type="review"] .huic-rev-counts .is-keep i{background:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="review"] .huic-rev-counts .is-drop i{background:var(--ui-red,var(--ui-text-secondary))}
-.huic[data-card-type="review"] .huic-rev-counts .is-open i{border:1.5px solid var(--ui-stroke-secondary)}
-.huic[data-card-type="review"] .huic-rev-bulk{display:flex;gap:6px;flex-wrap:wrap}
-.huic[data-card-type="review"] .huic-rev-bulk .huic-btn{padding:3px 10px;font-size:12px}
+.huic[data-card-type="review"]>.huic-pin-head{padding:var(--huic-pad) var(--huic-pad) 0;background:inherit;border-radius:15px 15px 0 0;display:flex;flex-direction:column;gap:var(--huic-gap)}
+.huic[data-card-type="review"].huic-pinned>.huic-pin-head{position:sticky;top:0;z-index:3;padding-bottom:var(--huic-gap);box-shadow:0 1px 0 var(--huic-line)}
+.huic[data-card-type="review"] .huic-rev-bulk{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.huic[data-card-type="review"] .huic-rev-bulk .huic-btn{min-height:26px;padding:4px 10px;font-size:13px;line-height:18px}
 .huic[data-card-type="review"] .huic-rev-bulk .huic-rev-reset{margin-left:auto}
-.huic[data-card-type="review"]>.huic-body{padding-top:2px}
-.huic[data-card-type="review"] .huic-rev-list{list-style:none;margin:0 calc(var(--huic-pad) * -1);padding:0}
-.huic[data-card-type="review"] .huic-rev-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;margin:0;padding:9px var(--huic-pad) 9px calc(var(--huic-pad) + 2px);border-bottom:1px solid var(--ui-stroke-tertiary);transition:background .15s}
-.huic[data-card-type="review"] .huic-rev-item:last-child{border-bottom:0}
-.huic[data-card-type="review"] .huic-rev-item::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:transparent;transition:background .15s}
-.huic[data-card-type="review"] .huic-rev-item[data-decision="keep"]::before{background:var(--ui-green,var(--huic-accent))}
-.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"]::before{background:var(--ui-red,var(--ui-text-secondary))}
-.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"]{background:color-mix(in srgb,var(--ui-red,var(--ui-text-secondary)) 4%,transparent)}
-.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-title{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ui-red,currentColor) 60%,transparent);color:var(--ui-text-secondary)}
-.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-preview{opacity:.6}
-.huic[data-card-type="review"] .huic-rev-main{display:flex;flex-direction:column;gap:4px;min-width:0}
-.huic[data-card-type="review"] .huic-rev-titlerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.huic[data-card-type="review"] .huic-rev-list{list-style:none;margin:0;padding:0}
+.huic[data-card-type="review"] .huic-rev-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start;margin:0;padding:12px 0;border-top:1px solid var(--huic-line)}
+.huic[data-card-type="review"] .huic-rev-item:first-child{border-top:0;padding-top:0}
+.huic[data-card-type="review"] .huic-rev-item:last-child{padding-bottom:0}
+.huic[data-card-type="review"] .huic-rev-main{display:contents}
+.huic[data-card-type="review"] .huic-rev-titlerow{grid-column:1;grid-row:1;min-width:0}
 .huic[data-card-type="review"] .huic-rev-title{font-weight:600}
-.huic[data-card-type="review"] .huic-rev-detail{margin:0;color:var(--ui-text-secondary);font-size:12.5px;white-space:pre-wrap}
-.huic[data-card-type="review"] .huic-rev-preview{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.huic[data-card-type="review"] .huic-rev-preview.is-prose{padding:1px 0 1px 10px;border-left:2px solid var(--ui-stroke-tertiary);color:var(--ui-text-secondary);font-size:13px;line-height:1.5}
-.huic[data-card-type="review"] .huic-rev-preview.is-code{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);font-size:11.5px;line-height:1.5;padding:6px 9px;border-radius:7px;background:var(--ui-inline-code-background,var(--ui-bg-quaternary));color:var(--ui-inline-code-foreground,var(--ui-text-secondary))}
+.huic[data-card-type="review"] .huic-rev-detail{grid-column:1;grid-row:2;margin:0;color:var(--huic-label-3);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="review"] .huic-rev-preview{grid-column:1 / -1;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;transition:color .2s var(--huic-ease)}
+.huic[data-card-type="review"] .huic-rev-preview.is-prose{color:var(--huic-label-2);font-size:13px;line-height:19px}
+.huic[data-card-type="review"] .huic-rev-preview.is-code{font-family:var(--huic-mono);font-size:12px;line-height:18px;letter-spacing:0;padding:8px 10px;border-radius:10px;background:var(--huic-fill)}
 .huic[data-card-type="review"] .huic-rev-preview.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.huic[data-card-type="review"] .huic-rev-link{align-self:flex-start;padding:0;border:0;background:transparent;color:var(--huic-accent);font:inherit;font-size:12px;cursor:pointer}
-.huic[data-card-type="review"] .huic-rev-link:hover{text-decoration:underline}
-.huic[data-card-type="review"] .huic-rev-note{min-height:30px;padding:5px 8px;font-size:12.5px;background:color-mix(in srgb,var(--ui-bg-quaternary) 35%,transparent)}
-.huic[data-card-type="review"] .huic-rev-note-text{margin:0;padding:1px 0 1px 9px;border-left:2px solid var(--huic-accent);color:var(--ui-text-secondary);font-size:12.5px;white-space:pre-wrap}
-.huic[data-card-type="review"] .huic-rev-side{display:flex;align-items:center;gap:4px}
-.huic[data-card-type="review"] .huic-rev-seg{display:inline-flex;padding:2px;gap:2px;border-radius:8px;background:var(--ui-bg-quaternary)}
-.huic[data-card-type="review"] .huic-rev-seg button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:26px;padding:3px 10px;border:0;border-radius:6px;background:transparent;color:var(--ui-text-secondary);font:inherit;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
-.huic[data-card-type="review"] .huic-rev-seg button:hover{color:var(--ui-text-primary)}
-.huic[data-card-type="review"] .huic-rev-seg button[aria-checked="true"].is-keep{background:var(--ui-green,var(--huic-accent));color:var(--prc-on-green)}
-.huic[data-card-type="review"] .huic-rev-seg button[aria-checked="true"].is-drop{background:var(--ui-red,var(--ui-text-secondary));color:var(--prc-on-red)}
-.huic[data-card-type="review"] .huic-rev-seg button:focus-visible{outline:2px solid var(--huic-accent);outline-offset:1px}
+.huic[data-card-type="review"] .huic-rev-link{grid-column:1 / -1;justify-self:start;margin-top:2px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--huic-accent-ink);font:inherit;font-size:12px;line-height:16px;cursor:pointer}
+.huic[data-card-type="review"] .huic-rev-link:hover{text-decoration:underline;text-underline-offset:2px}
+.huic[data-card-type="review"] .huic-rev-note{grid-column:1 / -1;margin-top:8px;min-height:30px;padding:4px 10px;font-size:13px;line-height:18px}
+.huic[data-card-type="review"] .huic-rev-note-text{grid-column:1 / -1;margin:6px 0 0;color:var(--huic-label-2);font-size:13px;line-height:18px;white-space:pre-wrap}
+.huic[data-card-type="review"] .huic-rev-note-text>span{color:var(--huic-label-3)}
+.huic[data-card-type="review"] .huic-rev-side{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:4px}
+.huic[data-card-type="review"] .huic-rev-seg{flex:none}
+.huic[data-card-type="review"] .huic-rev-seg>button{flex:none;padding:4px 10px}
+.huic[data-card-type="review"] .huic-rev-seg>button svg{width:13px;height:13px;stroke-width:2}
+.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-keep{color:var(--huic-green-ink)}
+.huic[data-card-type="review"] .huic-rev-seg>button[aria-checked="true"].is-drop{color:var(--huic-red-ink)}
+.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-title,.huic[data-card-type="review"] .huic-rev-item[data-decision="drop"] .huic-rev-preview{color:var(--huic-label-3)}
+.huic[data-card-type="review"].is-answered .huic-rev-item[data-decision="none"] .huic-rev-title{color:var(--huic-label-2)}
 .huic[data-card-type="review"] .huic-rev-ask{flex-wrap:wrap}
 .huic[data-card-type="review"] .huic-rev-ask-text{flex:1 1 14em;color:var(--ui-text-primary)}
-.huic[data-card-type="review"].is-answered .huic-rev-item[data-decision="none"] .huic-rev-title{color:var(--ui-text-secondary)}
-.huic[data-card-type="review"] .huic-rev-stamp svg{width:12px;height:12px}
-.huic[data-card-type="review"] .huic-rev-icon{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--ui-text-tertiary);cursor:pointer}
-.huic[data-card-type="review"] .huic-rev-icon:hover{background:var(--ui-control-hover-background);color:var(--ui-text-primary)}
-.huic[data-card-type="review"] .huic-rev-icon[aria-expanded="true"],.huic[data-card-type="review"] .huic-rev-icon.has-note{color:var(--huic-accent)}
-.huic[data-card-type="review"] .huic-rev-stamp{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;color:var(--ui-text-tertiary);background:var(--ui-bg-quaternary)}
-.huic[data-card-type="review"] .huic-rev-stamp.is-keep{color:var(--ui-green,var(--huic-accent));background:color-mix(in srgb,var(--ui-green,var(--huic-accent)) 12%,transparent)}
-.huic[data-card-type="review"] .huic-rev-stamp.is-drop{color:var(--ui-red,var(--ui-text-secondary));background:color-mix(in srgb,var(--ui-red,var(--ui-text-secondary)) 12%,transparent)}
-.huic-compact[data-card-type="review"] .huic-rev-item{padding-block:6px}
+.huic[data-card-type="review"] .huic-rev-icon{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--huic-label-3);cursor:pointer;transition:background .2s var(--huic-ease),color .2s var(--huic-ease)}
+.huic[data-card-type="review"] .huic-rev-icon svg{width:16px;height:16px}
+.huic[data-card-type="review"] .huic-rev-icon:hover{background:var(--huic-fill);color:var(--ui-text-primary)}
+.huic[data-card-type="review"] .huic-rev-icon[aria-expanded="true"],.huic[data-card-type="review"] .huic-rev-icon.has-note{color:var(--huic-accent-ink)}
+.huic[data-card-type="review"] .huic-rev-stamp{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:20px;font-weight:600;white-space:nowrap;color:var(--huic-label-3)}
+.huic[data-card-type="review"] .huic-rev-stamp svg{width:13px;height:13px;stroke-width:2}
+.huic[data-card-type="review"] .huic-rev-stamp.is-keep{color:var(--huic-green-ink)}
+.huic[data-card-type="review"] .huic-rev-stamp.is-drop{color:var(--huic-label-2)}
 @container (max-width: 440px){
   .huic[data-card-type="review"] .huic-rev-item{grid-template-columns:minmax(0,1fr)}
-  .huic[data-card-type="review"] .huic-rev-side{justify-content:space-between}
+  .huic[data-card-type="review"] .huic-rev-side{grid-column:1;grid-row:auto;margin-top:8px;justify-content:space-between}
   .huic[data-card-type="review"] .huic-rev-seg{flex:1}
-  .huic[data-card-type="review"] .huic-rev-seg button{flex:1}
+  .huic[data-card-type="review"] .huic-rev-seg>button{flex:1 1 0}
   .huic[data-card-type="review"] .huic-rev-bulk .huic-rev-reset{margin-left:0}
 }
-@media (prefers-reduced-motion: reduce){.huic[data-card-type="review"] *{transition:none!important}}
 `
 
 function reviewDefaults(card) {
@@ -275,7 +255,7 @@ function ReviewCard({ card, sessionId, display, lang }) {
       children: [planIcon(icon), label]
     }, value)
     return jsxs('div', {
-      className: 'huic-rev-seg', role: 'radiogroup',
+      className: 'huic-seg huic-rev-seg', role: 'radiogroup',
       'aria-label': t(lang, 'reviewDecision', { x: item.title }),
       'aria-describedby': titleId,
       children: [radio('keep', keepLabel, 'check'), radio('drop', dropLabel, 'cross')]
@@ -297,11 +277,13 @@ function ReviewCard({ card, sessionId, display, lang }) {
       className: 'huic-rev-item', 'data-decision': decision || 'none', 'data-item': item.id,
       children: [
         jsxs('div', { className: 'huic-rev-main', children: [
-          jsxs('div', { className: 'huic-rev-titlerow', children: [
-            jsx('span', { id: titleId, className: 'huic-rev-title', children: item.title }),
-            item.tag ? jsx('span', { className: 'huic-badge', children: item.tag }) : null
-          ] }),
-          item.detail ? jsx('p', { className: 'huic-rev-detail', children: item.detail }) : null,
+          jsx('div', { className: 'huic-rev-titlerow', children: jsx('span', { id: titleId, className: 'huic-rev-title', children: item.title }) }),
+          // Detail and tag share one quiet line ("To: Anna · work").
+          item.detail || item.tag ? jsxs('p', { className: 'huic-rev-detail', children: [
+            item.detail || null,
+            item.detail && item.tag ? ' · ' : null,
+            item.tag ? jsx('span', { className: 'huic-rev-tag', children: item.tag }) : null
+          ] }) : null,
           item.preview ? jsx(code ? 'pre' : 'p', { id: previewId, className: cx('huic-rev-preview', code ? 'is-code' : 'is-prose', long && !isOpen && 'is-clamped'), children: item.preview }) : null,
           long ? jsx('button', {
             type: 'button', className: 'huic-rev-link', 'aria-expanded': isOpen, 'aria-controls': previewId,
@@ -318,7 +300,7 @@ function ReviewCard({ card, sessionId, display, lang }) {
                 }
               })
             : !editable && note
-              ? jsxs('p', { className: 'huic-rev-note-text', children: [jsx('span', { className: 'huic-sr', children: t(lang, 'reviewComment') + ': ' }), note] })
+              ? jsxs('p', { className: 'huic-rev-note-text', children: [jsx('span', { children: t(lang, 'reviewComment') + ': ' }), note] })
               : null
         ] }),
         editable
@@ -360,43 +342,45 @@ function ReviewCard({ card, sessionId, display, lang }) {
     if (asking && e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); back() }
   }
 
-  const pct = n => `${(n / total) * 100}%`
   const head = jsxs('header', { className: 'huic-pin-head', children: [
-    jsxs('div', { children: [
+    jsxs('div', { className: 'huic-head-main', children: [
       jsx('h3', { className: 'huic-title', id: labelId, style: { margin: 0 }, children: card.title }),
-      card.summary ? jsx('p', { className: 'huic-sub', style: { margin: '2px 0 0' }, children: card.summary }) : null
-    ] }),
-    jsxs('div', { className: 'huic-rev-tally', children: [
-      jsxs('div', { className: 'huic-rev-bar', 'aria-hidden': true, children: [
-        jsx('span', { className: 'is-keep', style: { width: pct(keep.length) } }),
-        jsx('span', { className: 'is-drop', style: { width: pct(drop.length) } })
-      ] }),
-      jsxs('div', { className: 'huic-rev-counts', children: [
-        jsxs('span', { className: 'is-keep', children: [jsx('i', {}), keepLabel, ' ', jsx('b', { children: keep.length })] }),
-        jsxs('span', { className: 'is-drop', children: [jsx('i', {}), dropLabel, ' ', jsx('b', { children: drop.length })] }),
-        jsxs('span', { className: 'is-open', children: [jsx('i', {}), t(lang, 'reviewOpen'), ' ', jsx('b', { children: open })] })
-      ] })
+      card.summary ? jsx('p', { className: 'huic-sub', style: { margin: 0 }, children: card.summary }) : null
     ] }),
     editable && total > 1 ? jsxs('div', { className: 'huic-rev-bulk', children: [
       jsx(Btn, { onClick: () => bulk('keep'), children: card.keepLabel ? t(lang, 'reviewAllAs', { x: keepLabel }) : t(lang, 'reviewKeepAll') }),
       jsx(Btn, { onClick: () => bulk('drop'), children: card.dropLabel ? t(lang, 'reviewAllAs', { x: dropLabel }) : t(lang, 'reviewDropAll') }),
-      open && open < total ? jsx(Btn, { variant: 'ghost', onClick: keepRest, children: card.keepLabel ? t(lang, 'reviewRestAs', { x: keepLabel, n: open }) : t(lang, 'reviewKeepRest', { n: open }) }) : null,
+      open && open < total ? jsx(Btn, { variant: 'plain', onClick: keepRest, children: card.keepLabel ? t(lang, 'reviewRestAs', { x: keepLabel, n: open }) : t(lang, 'reviewKeepRest', { n: open }) }) : null,
       changed ? jsx('span', { className: 'huic-rev-reset', children: jsx(Btn, { variant: 'ghost', onClick: reset, children: t(lang, 'reviewReset') }) }) : null
     ] }) : null
   ] })
 
+  // The tally, next to the button it affects: "Keep 1 · Drop 2 · 2 still open".
+  const counts = jsxs('span', { className: 'huic-rev-counts', children: [
+    keep.length || drop.length ? jsxs(Fragment, { children: [
+      jsxs('span', { className: 'is-keep', children: [keepLabel, ' ', keep.length] }), ' · ',
+      jsxs('span', { className: 'is-drop', children: [dropLabel, ' ', drop.length] }),
+      open ? ' · ' : null
+    ] }) : null,
+    open ? jsx('span', { className: 'is-open', children: t(lang, 'reviewStillOpen', { n: open }) }) : null
+  ] })
+
   const askId = `${labelId}-ask`
   const footer = !ans.showActions ? null
-    : undo.pending ? jsx(Footer, { children: jsxs('div', { className: 'huic-rev-pending', role: 'status', 'aria-live': 'polite', children: [jsx('span', { children: jsx(Countdown, { ms: undo.pending.ms, say: s => t(lang, 'reviewPending', { s }) }) }), jsx(Btn, { ref: undo.undoRef, variant: 'ghost', onClick: undo.cancel, children: t(lang, 'planUndo') })] }) })
+    : undo.pending ? jsxs('div', { className: 'huic-pending huic-rev-pending', role: 'status', 'aria-live': 'polite', style: { '--undo-ms': `${undo.pending.ms}ms` }, children: [
+        jsx('span', { children: jsx(Countdown, { ms: undo.pending.ms, say: s => t(lang, 'reviewPending', { s }) }) }),
+        jsx(Btn, { ref: undo.undoRef, onClick: undo.cancel, children: jsxs(Fragment, { children: [jsx(Icon, { name: 'undo' }), t(lang, 'planUndo')] }) }),
+        jsx('span', { className: 'huic-pending-drain', 'aria-hidden': true })
+      ] })
     : asking
       ? jsxs('div', { className: 'huic-foot huic-rev-ask', role: 'group', 'aria-labelledby': askId, children: [
           jsx('span', { id: askId, className: 'huic-hint huic-rev-ask-text', children: t(lang, 'reviewAskOpen', { n: open }) }),
-          jsx(Btn, { variant: 'ghost', onClick: back, children: t(lang, 'reviewBack') }),
-          jsx(Btn, { ref: goRef, variant: destructive ? 'danger-outline' : 'primary', onClick: send, children: t(lang, 'reviewSendAnyway') })
+          jsx(Btn, { onClick: back, children: t(lang, 'reviewBack') }),
+          jsx(Btn, { ref: goRef, variant: destructive ? 'danger' : 'primary', onClick: send, children: t(lang, 'reviewSendAnyway') })
         ] })
       : jsx(Footer, {
-          hint: open ? t(lang, 'reviewStillOpen', { n: open }) : t(lang, 'reviewAllDecided', { n: total }),
-          children: jsx(Btn, { ref: applyRef, variant: destructive ? 'danger-outline' : 'primary', onClick: apply, children: card.applyLabel || t(lang, 'reviewApply') })
+          hint: counts,
+          children: jsx(Btn, { ref: applyRef, variant: destructive ? 'danger' : 'primary', onClick: apply, children: card.applyLabel || t(lang, 'reviewApply') })
         })
 
   return jsx(PlanFrame, {
