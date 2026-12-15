@@ -218,6 +218,12 @@
 .ac-slot.is-off{background:transparent;border:1px dashed var(--ac-sep)}
 .ac-slot.is-off b{font-weight:500;color:var(--ac-label-3)}.ac-slot.is-off small{color:var(--ac-label-3)}
 .ac-slot .ac-check{position:absolute;top:9px;right:10px;width:18px;height:18px}
+/* option numbers: the figure lives inside the control (choice, quiz) or in the tile corner (schedule) */
+.ac-opt-n{font-size:11px;line-height:1;font-weight:600;color:var(--ac-label-3);font-variant-numeric:tabular-nums}
+.is-on>.ac-opt-n,.ac-opt-n.is-on{color:var(--ac-on-accent)}
+.is-on>.ac-radio.ac-opt-n::after{content:none}
+.ac-slot .ac-n{position:absolute;top:10px;right:12px;font-size:11px;line-height:16px;font-weight:600;color:var(--ac-label-3);font-variant-numeric:tabular-nums}
+.ac-slot.is-on .ac-n{color:var(--ac-accent-ink)}
 /* steps */
 .ac-step-title{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.012em}
 .ac-stepbar{display:flex;gap:4px}

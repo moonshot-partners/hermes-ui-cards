@@ -130,7 +130,7 @@
         <div class="frame host" data-theme="light"><div class="af" data-tpl="sys-controls"></div></div>
         <div class="frame host dark" data-theme="dark"><div class="af" data-tpl="sys-controls"></div></div>
       </div>
-      <p class="note"><b>Buttons.</b> Filled accent for the one main action; grey for alternatives; plain text for side paths (Change…, Stuck here); accent text on an accent tint for a medium-risk Yes; red text on a red tint for a high-risk one. A button that cannot act yet is grey, never hidden. <b>Lists.</b> Radio circle for one answer, rounded checkbox for several, round checkbox for to-dos. <b>Status.</b> Risk is a word with its own icon shape per level: plain text for low, triangle for medium, octagon for high.</p>
+      <p class="note"><b>Buttons.</b> Filled accent for the one main action; grey for alternatives; plain text for side paths (Change…, Stuck here); accent text on an accent tint for a medium-risk Yes; red text on a red tint for a high-risk one. A button that cannot act yet is grey, never hidden. <b>Lists.</b> Radio circle for one answer, rounded checkbox for several, round checkbox for to-dos. Where options can be picked by number (choice, schedule, quiz) the figure sits inside the control, small and grey, so a typed “option 2” and the digit keys point at the same row. <b>Status.</b> Risk is a word with its own icon shape per level: plain text for low, triangle for medium, octagon for high.</p>
     </div>
     <div class="tk s12"><h3>States every card shares</h3>
       <div class="demo">
@@ -185,7 +185,7 @@
   <div class="demo-row"><div class="ac-slider" style="--v:38%;max-width:200px"><i></i><b></b></div><div class="ac-progress" style="--v:40%;width:120px"><i></i></div><div class="ac-input" style="width:150px">Mia Berger</div><div class="ac-input is-focus" style="width:150px"><span class="ph">One line</span></div></div>
   <p class="demo-cap">Grouped list, risk, tags</p>
   <div class="demo-row" style="align-items:flex-start">
-    <div class="ac-list has-lead" style="flex:1"><div class="ac-row"><span class="ac-radio"></span><span class="ac-row-text"><span>Lisbon</span><span class="ac-row-desc">Sun, cheap flights, good food</span></span></div><div class="ac-row is-on" aria-checked="true"><span class="ac-radio"></span><span class="ac-row-text"><span class="ac-strong">Berlin</span><span class="ac-row-desc">Easy for everyone by train</span></span><span class="ac-tag">Cheapest</span></div></div>
+    <div class="ac-list has-lead" style="flex:1"><div class="ac-row"><span class="ac-radio ac-opt-n">1</span><span class="ac-row-text"><span>Lisbon</span><span class="ac-row-desc">Sun, cheap flights, good food</span></span></div><div class="ac-row is-on" aria-checked="true"><span class="ac-radio ac-opt-n">2</span><span class="ac-row-text"><span class="ac-strong">Berlin</span><span class="ac-row-desc">Easy for everyone by train</span></span><span class="ac-tag">Cheapest</span></div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="ac-risk is-low"><b>Low risk</b></div><div class="ac-risk is-medium">{{i alert}}<span><b>Medium risk</b> · Deleted files can't be restored</span></div><div class="ac-risk is-high">{{i octagon}}<span><b>High risk</b> · All staging data is lost</span></div><div class="ac-code"><code>ssh-keygen -t ed25519</code>{{copy}}</div></div>
   </div>
 </section></template>

@@ -207,6 +207,15 @@ The `ac-` names are the board's. In production these values would live in the ex
 - **Section headings:** footnote semibold, sentence case.
 - **Lists:** one grouped container, inset hairlines. Radio circle for one answer, rounded checkbox for
   several, round checkbox for to-dos. Selected row gets the accent tint.
+- **Option numbers** (choice, schedule, quiz) stay, quieter. In a chat people answer in words ("option 2",
+  "la 3 y la 5"), the digit keys pick by the same number, and the text version is a numbered list. Choice
+  and quiz: an 11 px semibold tertiary tabular figure inside the radio or checkbox; picked = accent fill,
+  figure in the on-accent colour (no dot, no tick). Picture tiles: the same control in the top-left corner
+  of the tile. Schedule: the bare figure in the tile's top-right corner (inside the checkbox when several
+  slots can be picked); unavailable slots get none and are not counted, as in the plugin
+  (`desktop/src/72-schedule.js:149`) and the text version (`hui_cards/fallback.py:387`). Quiz: after
+  checking, a tick or cross replaces the number on the picked and the right row. Numbers stop at 9, as
+  today.
 - **Buttons:** filled accent capsule for the one main action; grey capsule for alternatives; plain accent
   text for side paths (Change…, Stuck here); accent text on an accent tint for a medium-risk Yes; red text
   on a red tint for a high-risk one. A button that
@@ -233,7 +242,7 @@ The `ac-` names are the board's. In production these values would live in the ex
 Each entry lists what changes and what is removed. The board has the frames.
 
 **01 choice.** Separately bordered boxes become one grouped list. The control on the left says what kind
-of pick it is. *Removed:* number badges on options (digits still select); a border per option; the rule
+of pick it is. *Kept, quieter:* the option number, now inside the control. *Removed:* the badge ring; a border per option; the rule
 above the footer.
 
 **02 checklist.** Round checkboxes, quiet rows, count beside the title with the bar under it. *Removed:*
@@ -263,7 +272,7 @@ stars; the empty comment box on the answered card.
 *Removed:* the dashed underline under the value; the ring around the knob.
 
 **08 schedule.** Days are headings, slots are tiles, times are semibold tabular figures. *Removed:*
-number badges; strike-through on unavailable times (a dashed ghost tile and the words say it); the rule
+the ring around slot numbers (the figure stays, in the tile corner); strike-through on unavailable times (a dashed ghost tile and the words say it); the rule
 and upper-case setting of day headings.
 
 **09 steps.** The step map shrinks to a segmented bar whose segments are still buttons. The step title is
@@ -271,7 +280,7 @@ full-strength. *Removed:* numbered circles joined by a line; the arrow in Next; 
 panel; the upper-case "STEP 1 OF 3" line (it moves beside the title).
 
 **10 quiz.** Question as a heading, options as one list, feedback colours only the picked and the right
-row, each with a tick or cross. *Removed:* number badges; the boxed explanation; a border per result
+row, each with a tick or cross. *Removed:* the ring of the number badges (the number moves inside the radio circle); the boxed explanation; a border per result
 row; grey question text.
 
 **11 plan.** A resting plan is a numbered list with a switch only on optional steps. Note and move
@@ -345,15 +354,25 @@ Out of scope for this branch. Suggested order if the proposal is accepted:
    (order, status word), plan and rank (revealed controls), review (row layout, segmented decision), calc
    (answered summary), decision, recipe, flashcards.
 5. **Rebuild and verify:** `npm run build`, `npm run check`, `npm test`, `pytest`. Tests that assert on
-   removed elements (number badges, "Leader", "LIVE", pills) need updating alongside.
+   removed elements ("Leader", "LIVE", pills) need updating alongside. The option-number tests
+   (`tests/desktop/secondary.test.mjs:21`, `:145`) keep passing if the `huic-num` class stays on the figure.
 6. **Visual QA:** all six accent presets, compact density, 440 px and 360 px widths, German strings,
    maximum sizes per card, Reduce Motion, at least one Hermes theme other than the default, text contrast
    at 4.5:1 for every label level on both surfaces.
 7. **Refresh** the screenshots in `assets/cards/` and the README.
 
+**Separate task, optional (behaviour, not design):** add one line to `DESKTOP_NEXT` in
+`hui_cards/tool.py:652` telling the model that the user may answer an open card by typing instead, and
+to map a typed number or words to the card's options in their displayed order (for schedule: counting
+available slots only). Today that instruction exists only for text surfaces (`TEXT_NEXT`,
+`hui_cards/tool.py:659`; `skills/hui-cards/SKILL.md:68`), while on Desktop the model does have the
+ordered card in the tool result. Needs its own test in `tests/test_tool.py`.
+
 What must not change: the schema, the reply texts, the text fallbacks, `hui_blocks`, the store, DOM order,
 roles, accessible names and keyboard shortcuts. Elements removed visually that carry meaning for screen
-readers (option numbers, "Required, always runs", card side) stay as accessible text.
+readers ("Required, always runs", card side) stay as accessible text. Option numbers are a visual aid
+only: the badge is `aria-hidden` today (`desktop/src/60-choice.js:55`) and the redesigned figure stays
+`aria-hidden`, so accessible names do not change.
 
 No new chrome strings are intended. The mock-ups reuse existing labels; this should be checked against
 `STRINGS` in each card file during implementation, in English and German.
