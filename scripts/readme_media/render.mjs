@@ -60,8 +60,8 @@ const page = (style, body) => `<!doctype html><meta charset="utf-8"><style>${hos
 html,body{margin:0}.host{font:14px/1.45 Inter,system-ui,sans-serif;background:var(--ui-chat-surface-background);color:var(--ui-text-primary)}
 ${style}</style>${body}`
 
-// --- hero: the card at its full width (680), answered -----------------------------------------
-fs.writeFileSync(path.join(out, 'hero.html'), page('.shot{width:680px;padding:14px 14px 18px}', `<div class="host shot" id="shot">${hero.shots[1]}</div>`))
+// --- hero: the card at its full width (compare goes up to 960), answered -----------------------------------------
+fs.writeFileSync(path.join(out, 'hero.html'), page('.shot{width:960px;padding:14px 14px 18px}', `<div class="host shot" id="shot">${hero.shots[1]}</div>`))
 
 // --- GIF: a 720 × 542 chat view; window.at(seconds) sets the whole picture for that moment ------
 const W = 720, H = 542, FPS = 12, SECONDS = 11.5
@@ -160,7 +160,7 @@ async function shoot(file) {
   const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x, y, width, height, scale: 1 } }, s)
   fs.writeFileSync(path.join(out, file), Buffer.from(data, 'base64'))
 }
-await open('hero.html', 900, 1200)
+await open('hero.html', 1100, 1200)
 await shoot('hero.png')
 await open('gif.html', W, H)
 const frames = Math.round(SECONDS * FPS)
@@ -169,7 +169,7 @@ await send('Target.closeTarget', { targetId }); ws.close(); proc.kill()
 
 // --- encode --------------------------------------------------------------------------------------
 const ff = args => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: 'inherit' })
-ff(['-i', path.join(out, 'hero.png'), '-vf', 'scale=1100:-1:flags=lanczos', '-q:v', '5', ROOT + 'assets/hero.jpg'])
+ff(['-i', path.join(out, 'hero.png'), '-vf', 'scale=1482:-1:flags=lanczos', '-q:v', '5', ROOT + 'assets/hero.jpg'])
 ff(['-framerate', String(FPS), '-i', path.join(out, 'frames/%04d.png'), '-vf',
   `scale=${W}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`,
   '-loop', '0', ROOT + 'assets/confirm-demo.gif'])

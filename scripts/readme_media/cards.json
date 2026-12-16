@@ -16,14 +16,14 @@
       {
         "title": "ASUS ProArt P16 (RTX 5060)",
         "subtitle": "Best Windows option, 32 GB RAM and a dedicated GPU",
-        "source": { "label": "PcComponentes DE", "url": "https://www.pccomponentes.de/asus-proart-p16" },
+        "source": { "label": "PcComponentes DE", "url": "https://www.pccomponentes.de/" },
         "pros": ["Dedicated RTX 5060 for 3D", "32 GB RAM, 1 TB SSD", "OLED touch display"],
         "cons": ["€2,110 over for five", "RAM is soldered", "Heavier, shorter battery life"]
       },
       {
         "title": "MacBook Air 15 (M5)",
         "subtitle": "Only one inside budget, but fanless, so weak for heavy 3D",
-        "source": { "label": "heise Preisvergleich", "url": "https://preisvergleich.heise.de/macbook-air-15" },
+        "source": { "label": "heise Preisvergleich", "url": "https://preisvergleich.heise.de/" },
         "pros": ["€1,999 with 24 GB / 1 TB", "Light and quiet", "Long battery life"],
         "cons": ["No active cooling: throttles on long renders", "60 Hz, 500-nit display"]
       }

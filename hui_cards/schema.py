@@ -416,13 +416,13 @@ def _parse_datetime(value: str) -> datetime | None:
     differs between Python versions (3.15 refuses minutes above 59, earlier ones take anything
     under 24 hours), and a card must not be valid on one interpreter and invalid on another.
     """
-    m = _DATETIME.match(value)
+    m = _DATETIME.fullmatch(value)  # fullmatch: `$` alone would let a trailing newline through
     # Hour 24 is not a time of day; Python 3.14's fromisoformat rolls it over to the next day.
     if not m or re.search(r"[T ]24:", value):
         return None
     zone = m.group(3)
     try:
-        dt = datetime.fromisoformat(value[:len(value) - len(zone)] if zone else value)
+        dt = datetime.fromisoformat(value[:m.start(3)] if zone else value)
     except ValueError:
         return None
     if not zone:
