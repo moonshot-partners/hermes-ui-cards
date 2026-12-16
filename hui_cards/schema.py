@@ -17,7 +17,7 @@ from .calc_expr import calc_parse
 import json
 import math
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import ipaddress
 from urllib.parse import urlsplit
@@ -129,13 +129,7 @@ def _check_format(fmt: str, value: str, path: str, ctx: _Ctx) -> bool:
             ctx.errors.append(f"{path}: must be an https:// URL (got \"{value[:60]}\")")
             return False
     elif fmt == "datetime":
-        # Hour 24 is not a time of day; Python 3.14's fromisoformat rolls it over to the next day.
-        ok = bool(_DATETIME.match(value)) and not re.search(r"[T ]24:", value)
-        if ok:
-            try:
-                datetime.fromisoformat(value.replace("Z", "+00:00"))
-            except ValueError:
-                ok = False
+        ok = _parse_datetime(value) is not None
         if not ok:
             ctx.errors.append(f"{path}: must be an ISO 8601 date and time like 2026-11-12T14:00 (got \"{value[:40]}\")")
             return False
@@ -415,8 +409,36 @@ def _rule(name, card, ctx):
                 ctx.errors.append(f"card.questions[{i}].answer: {a} is not an option index (0..{n - 1})")
 
 
+def _parse_datetime(value: str) -> datetime | None:
+    """The date and time a card may carry, or None. Same rule as datetime() in desktop/src/10-validate.js.
+
+    The UTC offset is read here and not by datetime.fromisoformat: what that accepts as an offset
+    differs between Python versions (3.15 refuses minutes above 59, earlier ones take anything
+    under 24 hours), and a card must not be valid on one interpreter and invalid on another.
+    """
+    m = _DATETIME.match(value)
+    # Hour 24 is not a time of day; Python 3.14's fromisoformat rolls it over to the next day.
+    if not m or re.search(r"[T ]24:", value):
+        return None
+    zone = m.group(3)
+    try:
+        dt = datetime.fromisoformat(value[:len(value) - len(zone)] if zone else value)
+    except ValueError:
+        return None
+    if not zone:
+        return dt
+    minutes = 0
+    if zone != "Z":
+        if not zone.isascii():
+            return None
+        minutes = (int(zone[1:3]) * 60 + int(zone[4:6])) * (-1 if zone[0] == "-" else 1)
+        if abs(minutes) >= 1440:
+            return None
+    return dt.replace(tzinfo=timezone(timedelta(minutes=minutes)))
+
+
 def _iso(value: str) -> datetime:
-    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    dt = _parse_datetime(value)
     return dt.replace(tzinfo=None) if dt.tzinfo is None else dt.astimezone().replace(tzinfo=None)
 
 
