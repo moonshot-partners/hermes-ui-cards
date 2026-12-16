@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "type": "compare",
+    "id": "laptops",
+    "title": "Nothing with a real GPU fits €2,000. The MacBook Pro is closest.",
+    "asOf": "2026-11-05",
+    "columns": [
+      {
+        "title": "MacBook Pro 14 (M6)",
+        "subtitle": "Best all-round pick, but €299 over budget per unit",
+        "best": true,
+        "source": { "label": "Apple DE press release", "url": "https://www.apple.com/de/newsroom/" },
+        "pros": ["Ships 6 Nov; 1 TB as standard", "Apple claims up to 24 h battery", "Runs quiet under load"],
+        "cons": ["16 GB RAM is the base; 32 GB costs extra", "€1,495 over for five"]
+      },
+      {
+        "title": "ASUS ProArt P16 (RTX 5060)",
+        "subtitle": "Best Windows option, 32 GB RAM and a dedicated GPU",
+        "source": { "label": "PcComponentes DE", "url": "https://www.pccomponentes.de/asus-proart-p16" },
+        "pros": ["Dedicated RTX 5060 for 3D", "32 GB RAM, 1 TB SSD", "OLED touch display"],
+        "cons": ["€2,110 over for five", "RAM is soldered", "Heavier, shorter battery life"]
+      },
+      {
+        "title": "MacBook Air 15 (M5)",
+        "subtitle": "Only one inside budget, but fanless, so weak for heavy 3D",
+        "source": { "label": "heise Preisvergleich", "url": "https://preisvergleich.heise.de/macbook-air-15" },
+        "pros": ["€1,999 with 24 GB / 1 TB", "Light and quiet", "Long battery life"],
+        "cons": ["No active cooling: throttles on long renders", "60 Hz, 500-nit display"]
+      }
+    ],
+    "rows": [
+      {
+        "label": "Price per unit (Germany, incl. VAT)",
+        "values": ["€2,299", "€2,422 (€2,699 at MediaMarkt)", "€1,999"],
+        "sources": ["https://www.apple.com/de/shop/buy-mac/macbook-pro", "https://www.pccomponentes.de/", "https://preisvergleich.heise.de/"],
+        "best": 2
+      },
+      { "label": "Total for 5 vs €10,000", "values": ["€11,495 (+€1,495)", "€12,110 (+€2,110)", "€9,995 (−€5)"], "best": 2 },
+      { "label": "Configuration priced", "values": ["M6, 16 GB, 1 TB", "Ryzen AI 9 HX 370, 32 GB, 1 TB, RTX 5060", "M5, 24 GB, 1 TB"] },
+      { "label": "Graphics", "values": ["M6 12-core GPU, up to 1.3x faster Blender than M5 (Apple claim)", "Dedicated RTX 5060", "M5 10-core GPU, fanless"] },
+      { "label": "OS", "values": ["macOS", "Windows 11", "macOS"] }
+    ]
+  },
+  "gif": {
+    "pinned": "✓ Checked off 2 of 7. Still open: Send invitations; Toast almonds, warm honey with saffron; Greet guests, seat Apollo and Hermes together; Serve ambrosia; Be out by 19:30",
+    "before": "I wrote the invitation to <code>outbox/invitation.md</code> and it's ready to send. Nothing goes out until you confirm.",
+    "tool": "Ran for g in apollo athena artemis + 3 commands",
+    "reply": [
+      "The invitations went to Apollo, Athena and Artemis, and the three receipts are in <code>outbox/receipts/</code>.",
+      "Dinner is tonight, 18:30–19:30 Athens time, on the Olympus terrace, with ambrosia. Still open on your list: toast the almonds, warm the honey with the saffron, host, serve, and be out by 19:30.",
+      "Zeus and Dionysus weren't invited. You also set 5 servings of ambrosia for 4 diners, so there's one spare portion."
+    ],
+    "card": {
+      "type": "confirm",
+      "id": "invitations",
+      "title": "Send the invitations?",
+      "action": "Send the invitation to Apollo, Athena and Artemis",
+      "reason": "Hera's list asks for one invitation per guest. Zeus and Dionysus are not invited.",
+      "command": "for g in apollo athena artemis; do ./deliver.sh $g outbox/invitation.md; done",
+      "details": [
+        { "label": "When", "value": "Sat 7 Nov, 18:30–19:30 (Athens)" },
+        { "label": "Where", "value": "Olympus terrace" },
+        { "label": "Text", "value": "outbox/invitation.md" }
+      ],
+      "risk": { "level": "low", "text": "Writes 3 local receipts in outbox/receipts/. No network." },
+      "confirmLabel": "Send 3 invitations",
+      "cancelLabel": "Not yet"
+    }
+  }
+}
