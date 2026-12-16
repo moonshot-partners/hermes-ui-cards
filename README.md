@@ -3,9 +3,9 @@
 Hermes answers with cards you act on in its chat (edit a plan, compare options, tick off a list, fill in
 a form, approve a risky step), and when you submit one, your answer goes back as your next message.
 
-![A compare card in Hermes Desktop: three laptops side by side with sourced prices, the best value per row marked, and the answered state "Your answer: Picked: MacBook Pro 14"](assets/hero.jpg)
+![A compare card: three laptops side by side with sourced prices, the best value per row marked, and the answered state "Your answer: Chose: MacBook Pro 14 (M6)"](assets/hero.jpg)
 
-![A confirm card in the Hermes Webapp asks before sending three invitations; after Send 3 invitations it shows Approved, and after a marked wait cut Hermes reports the three local receipts](assets/confirm-demo.gif)
+![A confirm card in a chat asks before sending three invitations; after Send 3 invitations it shows Approved, and after a marked wait cut Hermes reports the three local receipts](assets/confirm-demo.gif)
 
 Demo video (1:28): [on X](https://x.com/CamiAi__/status/2118980850800820604)
 
@@ -265,6 +265,10 @@ timeout 300 .venv/bin/python -m pytest tests -q   # Python: schema, tool, hooks,
 npm install && npm test                            # Desktop: jsdom, capped at 300 s and 1 GB
 
 HERMES_BIN=/path/to/hermes python3 tests/e2e/run_e2e.py   # real Hermes + a scripted model
+
+# The two pictures at the top (assets/hero.jpg, assets/confirm-demo.gif): the built plugin in headless
+# Chromium with Hermes' default theme. The chat text around the card in the GIF is set by the script.
+CHROME=/path/to/chrome node --import ./tests/desktop/register.mjs scripts/readme_media/render.mjs
 hermes plugins validate .
 ```
 

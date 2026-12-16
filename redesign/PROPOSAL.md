@@ -412,7 +412,8 @@ which the board loads from Google Fonts. That is its only external request.
 ## 9. As built
 
 **Checks.** `npm test` 208 passing, `npm run check` clean, `pytest` 486 passing (one parity case,
-`valid/datetime-offset-minute-overflow.json`, already failed before this work). Every card was rendered
+`valid/datetime-offset-minute-overflow.json`, already failed before this work; it failed only under
+Python 3.15 and was fixed afterwards in `hui_cards/schema.py`). Every card was rendered
 from the built `desktop/plugin.js` next to its After frame (`python3 redesign/src/build.py --verify`),
 light and dark, at full width and 360 px, and compared frame by frame.
 
@@ -462,5 +463,8 @@ places where the working card keeps something the mock-up left out.
 **Not verified.** A running Hermes Desktop (the renders use the built plugin with Hermes' default
 theme tokens in headless Chromium), Safari and Firefox, Hermes themes other than the default, and SF
 Pro itself (the capture machine has no Apple fonts, so numerals fall back to the host font).
-`assets/hero.jpg` and `assets/confirm-demo.gif` are recordings of the real app and still show the old style.
+`assets/hero.jpg` and `assets/confirm-demo.gif` were recordings of the real app in the old style. They
+have since been redone in the new one with `scripts/readme_media/render.mjs`, the same way as the
+gallery: the built plugin in headless Chromium, not a running Hermes. In the GIF only the card is the
+plugin; the chat text around it, the pointer and the "wait cut" tag are set by the script.
 
